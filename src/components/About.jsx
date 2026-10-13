@@ -60,15 +60,12 @@ export default function About() {
                 </div>
               </div>
 
-              <div className="space-y-4 text-slate-700 text-base leading-relaxed">
+              <div className="space-y-3 text-slate-700 text-base leading-relaxed">
                 <p>
-                  I am a dedicated <strong className="text-[#2a9d8f] font-semibold">{personalInfo.role}</strong> focused on building robust, scalable digital applications and delivering high-performance full-stack web solutions.
+                  I am a dedicated <strong className="text-[#2a9d8f] font-semibold">{personalInfo.role}</strong> with <strong className="text-slate-900 font-semibold">~1 year</strong> of intensive hands-on experience building scalable, production-grade web applications.
                 </p>
                 <p>
-                  Over the past <strong className="text-slate-900 font-semibold">~1 year</strong> of intensive hands-on development, I have focused on mastering the core principles of building production-grade web applications. I bridge the gap between polished user interfaces and scalable server-side systems.
-                </p>
-                <p>
-                  My philosophy emphasizes clean code architecture, maintainability, performant APIs, responsive layouts, and continuous skill refinement to keep pace with evolving modern standards.
+                  I bridge the gap between polished, responsive user interfaces and performant server-side APIs with clean architecture, maintainable code, and robust database design.
                 </p>
               </div>
 
