@@ -112,15 +112,10 @@ export default function Footer() {
 
         </div>
 
-        {/* Bottom Legal / Tech Credits */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-slate-500">
+        {/* Bottom Legal */}
+        <div className="pt-8 flex items-center justify-center text-xs font-mono text-slate-500 text-center">
           <div>
             © {currentYear} {personalInfo.name}. Built with React.js.
-          </div>
-          <div className="flex items-center gap-1.5">
-            <span className="text-[#2a9d8f] font-semibold">MERN Stack Architecture</span>
-            <span>•</span>
-            <span>Tailwind CSS & Lucide Icons</span>
           </div>
         </div>
 
