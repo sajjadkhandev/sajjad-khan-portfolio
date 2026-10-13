@@ -30,17 +30,11 @@ export default function Hero() {
     // Master Entrance Timeline
     const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
 
-    tl.from('.hero-status-pill', {
-      y: -25,
+    tl.from('.hero-headline', {
+      y: 35,
       opacity: 0,
-      duration: 0.7,
-      ease: 'back.out(1.7)'
+      duration: 0.8
     })
-      .from('.hero-headline', {
-        y: 35,
-        opacity: 0,
-        duration: 0.8
-      }, '-=0.4')
       .from('.hero-subtitle', {
         y: 25,
         opacity: 0,
@@ -51,18 +45,16 @@ export default function Hero() {
         opacity: 0,
         duration: 0.7
       }, '-=0.5')
-      .from('.hero-cta', {
-        y: 20,
-        opacity: 0,
-        duration: 0.6,
-        stagger: 0.1
-      }, '-=0.4')
-      .from('.hero-stat-card', {
-        y: 25,
-        opacity: 0,
-        duration: 0.6,
-        stagger: 0.08
-      }, '-=0.3');
+      .fromTo('.hero-cta', 
+        { y: 20, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.6, stagger: 0.1, clearProps: 'all' }, 
+        '-=0.4'
+      )
+      .fromTo('.hero-stat-card', 
+        { y: 25, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.6, stagger: 0.08, clearProps: 'all' },
+        '-=0.3'
+      );
 
     // Number counters tween
     const counterObj = { val1: 0, val2: 0, val3: 0 };
@@ -225,21 +217,6 @@ export default function Hero() {
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10 flex flex-col items-center text-center">
         
-        {/* Glowing Top Status Badge */}
-        <div className="hero-status-pill inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/90 border border-slate-200/90 shadow-sm backdrop-blur-md mb-4 sm:mb-5 hover:border-[#2a9d8f]/80 transition-all cursor-default group">
-          <span className="relative flex h-2.5 w-2.5">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#2a9d8f] opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#2a9d8f]"></span>
-          </span>
-          <span className="text-xs font-mono font-medium text-slate-700">
-            Available for High-Impact Roles
-          </span>
-          <span className="text-slate-300">|</span>
-          <span className="text-xs font-mono font-semibold text-[#2a9d8f] flex items-center gap-1">
-            <Sparkles className="w-3 h-3 text-[#2a9d8f]" /> MERN Specialist
-          </span>
-        </div>
-
         {/* Headline with High-Impact Typography */}
         <h1 className="hero-headline text-4xl sm:text-6xl lg:text-7xl font-extrabold text-slate-900 tracking-tight leading-[1.1] mb-2 text-center">
           Hi, I'm{' '}
@@ -261,7 +238,7 @@ export default function Hero() {
         </p>
 
         {/* Dual Call-to-Action Buttons */}
-        <div className="flex flex-wrap items-center justify-center gap-3.5 w-full sm:w-auto">
+        <div className="relative z-20 flex flex-wrap items-center justify-center gap-3.5 w-full sm:w-auto">
           <a
             href="#projects"
             onClick={(e) => handleSmoothScroll(e, '#projects')}
