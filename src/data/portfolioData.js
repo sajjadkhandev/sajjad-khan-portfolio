@@ -10,7 +10,7 @@ export const personalInfo = {
     origin: "Waziristan, Pakistan",
     display: "Karachi, Pakistan (Orig. Waziristan)"
   },
-  avatar: "/images/sajjad-khan.jpg",
+  avatar: "/images/sajjad-portrait.jpg",
   tagline:
     "I'm a passionate Full-Stack MERN Developer from Karachi, Pakistan. I build modern, responsive and scalable web applications.",
   aboutSummary:
