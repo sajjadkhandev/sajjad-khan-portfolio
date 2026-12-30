@@ -91,7 +91,7 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="py-24 relative overflow-hidden bg-transparent">
+    <section id="contact" aria-labelledby="contact-heading" className="py-24 relative overflow-hidden bg-transparent">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
@@ -100,7 +100,7 @@ export default function Contact() {
             <MessageSquare className="w-3.5 h-3.5 text-[#2a9d8f]" />
             <span>LET'S CONNECT</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight mb-4">
+          <h2 id="contact-heading" className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight mb-4">
             Get In <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#2a9d8f] via-teal-600 to-[#1bb48c]">Touch</span>
           </h2>
           <p className="text-slate-600 text-base sm:text-lg">
@@ -150,6 +150,7 @@ export default function Contact() {
                     <Phone className="w-4 h-4" />
                   </a>
                   <button
+                    type="button"
                     onClick={handleCopyPhone}
                     className="p-2 rounded-lg bg-slate-100 border border-slate-200 text-slate-700 hover:text-[#2a9d8f] hover:border-[#2a9d8f] transition-all cursor-pointer"
                     title="Copy phone number"
@@ -184,6 +185,7 @@ export default function Contact() {
                 </div>
 
                 <button
+                  type="button"
                   onClick={handleCopyEmail}
                   className="p-2 rounded-lg bg-slate-100 border border-slate-200 text-slate-700 hover:text-[#2a9d8f] hover:border-[#2a9d8f] transition-all shrink-0 cursor-pointer"
                   title="Copy email to clipboard"
@@ -322,6 +324,7 @@ export default function Contact() {
                     Thank you for reaching out. Sajjad has received your note and will review and respond promptly.
                   </p>
                   <button
+                    type="button"
                     onClick={() => setFormStatus('idle')}
                     className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#2a9d8f] to-[#1DCD9F] text-xs font-mono font-extrabold text-white hover:brightness-105 transition-all cursor-pointer shadow-md shadow-[#2a9d8f]/25"
                   >

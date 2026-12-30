@@ -96,7 +96,7 @@ export default function Navbar() {
           </a>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden md:flex items-center gap-1 bg-white/80 p-1.5 rounded-full border border-slate-200/80 shadow-sm backdrop-blur-md">
+          <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-1 bg-white/80 p-1.5 rounded-full border border-slate-200/80 shadow-sm backdrop-blur-md">
             {navLinks.map((link) => {
               const isActive = activeSection === link.href.substring(1);
               return (
@@ -131,8 +131,11 @@ export default function Navbar() {
           {/* Mobile Hamburger Button */}
           <div className="flex md:hidden items-center gap-2">
             <button
+              type="button"
               onClick={() => setIsOpen(!isOpen)}
               aria-label="Toggle Navigation Menu"
+              aria-expanded={isOpen}
+              aria-controls="mobile-navigation"
               className="p-2.5 rounded-xl bg-white border border-slate-200 text-slate-800 hover:text-[#2a9d8f] hover:border-[#2a9d8f]/50 transition-colors focus:outline-none focus:ring-2 focus:ring-[#2a9d8f]/40 shadow-xs"
             >
               {isOpen ? <X className="w-5 h-5 text-[#2a9d8f]" /> : <Menu className="w-5 h-5 text-slate-800" />}
@@ -143,7 +146,7 @@ export default function Navbar() {
 
       {/* Mobile Drawer Menu */}
       {isOpen && (
-        <div className="md:hidden bg-white/95 border-b border-slate-200 shadow-xl backdrop-blur-xl animate-fade-in-up">
+        <nav id="mobile-navigation" aria-label="Mobile navigation" className="md:hidden bg-white/95 border-b border-slate-200 shadow-xl backdrop-blur-xl animate-fade-in-up">
           <div className="px-4 pt-2 pb-6 space-y-2">
             {navLinks.map((link) => {
               const isActive = activeSection === link.href.substring(1);
@@ -173,7 +176,7 @@ export default function Navbar() {
               </a>
             </div>
           </div>
-        </div>
+        </nav>
       )}
     </header>
   );

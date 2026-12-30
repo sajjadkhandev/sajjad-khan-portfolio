@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { ArrowRight, Mail, Sparkles, Database, Cpu, Atom } from 'lucide-react';
+import { ArrowRight, Mail, Database, Cpu, Atom } from 'lucide-react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { personalInfo } from '../data/portfolioData';
@@ -170,11 +170,13 @@ export default function Hero() {
     <section
       ref={containerRef}
       id="home"
+      aria-labelledby="hero-heading"
       className="relative pt-28 sm:pt-32 pb-8 sm:pb-10 flex items-center justify-center overflow-hidden bg-transparent"
     >
       {/* Decorative Floating Tech Badges (Desktop) */}
       <div 
         ref={badge1Ref}
+        aria-hidden="true"
         className="hidden xl:block absolute left-8 lg:left-16 top-1/3 pointer-events-none z-10 will-change-transform"
       >
         <div className="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-white/90 border border-slate-200/90 shadow-lg shadow-slate-200/50 backdrop-blur-xl">
@@ -190,6 +192,7 @@ export default function Hero() {
 
       <div 
         ref={badge2Ref}
+        aria-hidden="true"
         className="hidden xl:block absolute right-8 lg:right-16 top-1/3 pointer-events-none z-10 will-change-transform"
       >
         <div className="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-white/90 border border-slate-200/90 shadow-lg shadow-slate-200/50 backdrop-blur-xl">
@@ -205,6 +208,7 @@ export default function Hero() {
 
       <div 
         ref={badge3Ref}
+        aria-hidden="true"
         className="hidden xl:block absolute right-24 bottom-10 pointer-events-none z-10 will-change-transform"
       >
         <div className="flex items-center gap-2.5 px-4 py-2 rounded-2xl bg-white/90 border border-slate-200/90 shadow-lg shadow-slate-200/50 backdrop-blur-xl">
@@ -218,7 +222,7 @@ export default function Hero() {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10 flex flex-col items-center text-center">
         
         {/* Headline with High-Impact Typography */}
-        <h1 className="hero-headline text-4xl sm:text-6xl lg:text-7xl font-extrabold text-slate-900 tracking-tight leading-[1.1] mb-2 text-center">
+        <h1 id="hero-heading" className="hero-headline text-4xl sm:text-6xl lg:text-7xl font-extrabold text-slate-900 tracking-tight leading-[1.1] mb-2 text-center">
           Hi, I'm{' '}
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#2a9d8f] via-teal-600 to-[#1bb48c] animate-gradient">
             {personalInfo.name}

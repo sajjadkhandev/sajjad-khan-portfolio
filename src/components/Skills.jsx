@@ -94,7 +94,7 @@ export default function Skills() {
   }, { scope: gridRef, dependencies: [activeTab] });
 
   return (
-    <section id="skills" className="py-24 relative overflow-hidden bg-transparent">
+    <section id="skills" aria-labelledby="skills-heading" className="py-24 relative overflow-hidden bg-transparent">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
@@ -103,7 +103,7 @@ export default function Skills() {
             <Sparkles className="w-3.5 h-3.5 text-[#2a9d8f]" />
             <span>TECHNICAL CAPABILITIES</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight mb-4">
+          <h2 id="skills-heading" className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight mb-4">
             Skills & <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#2a9d8f] via-teal-600 to-[#1bb48c]">Toolbox</span>
           </h2>
           <p className="text-slate-600 text-base sm:text-lg">
@@ -115,6 +115,8 @@ export default function Skills() {
             {categories.map((cat) => (
               <button
                 key={cat}
+                type="button"
+                aria-pressed={activeTab === cat}
                 onClick={() => setActiveTab(cat)}
                 className={`px-4 py-2 rounded-xl text-xs font-mono font-medium transition-all duration-200 cursor-pointer ${
                   activeTab === cat

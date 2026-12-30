@@ -54,7 +54,7 @@ export default function Projects() {
   }, { scope: gridRef, dependencies: [activeFilter] });
 
   return (
-    <section id="projects" className="py-24 relative overflow-hidden bg-transparent">
+    <section id="projects" aria-labelledby="projects-heading" className="py-24 relative overflow-hidden bg-transparent">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
@@ -64,7 +64,7 @@ export default function Projects() {
             <span>MERN STACK CASE STUDIES</span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight mb-4">
+          <h2 id="projects-heading" className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight mb-4">
             Featured <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#2a9d8f] via-teal-600 to-[#1bb48c]">Projects</span>
           </h2>
 
@@ -77,6 +77,8 @@ export default function Projects() {
             {categories.map((category) => (
               <button
                 key={category}
+                type="button"
+                aria-pressed={activeFilter === category}
                 onClick={() => setActiveFilter(category)}
                 className={`px-4 py-2 rounded-xl text-xs font-mono font-medium transition-all duration-200 cursor-pointer ${
                   activeFilter === category
@@ -160,6 +162,7 @@ export default function Projects() {
                       href={project.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
+                      aria-label={`Live preview of ${project.title}`}
                       className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-extrabold text-xs text-white bg-gradient-to-r from-[#2a9d8f] to-[#1DCD9F] hover:brightness-105 shadow-md shadow-[#2a9d8f]/25 transition-all duration-200 active:scale-95"
                     >
                       <ExternalLink className="w-3.5 h-3.5" />
@@ -170,6 +173,7 @@ export default function Projects() {
                       href={project.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
+                      aria-label={`View ${project.title} on GitHub`}
                       className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-extrabold text-xs text-white bg-gradient-to-r from-[#2a9d8f] to-[#1DCD9F] hover:brightness-105 shadow-md shadow-[#2a9d8f]/25 transition-all duration-200 active:scale-95"
                     >
                       <ExternalLink className="w-3.5 h-3.5" />
@@ -181,6 +185,7 @@ export default function Projects() {
                     href={project.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
+                    aria-label={`Source code for ${project.title} on GitHub`}
                     className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-xs text-slate-700 bg-slate-100 hover:bg-slate-200/80 border border-slate-200 hover:border-[#2a9d8f]/60 hover:text-[#2a9d8f] transition-all duration-200 active:scale-95 shadow-xs"
                   >
                     <GithubIcon className="w-3.5 h-3.5 text-slate-700" />

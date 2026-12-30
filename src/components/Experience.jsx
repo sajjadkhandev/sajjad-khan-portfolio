@@ -56,7 +56,7 @@ export default function Experience() {
   }, { scope: containerRef });
 
   return (
-    <section ref={containerRef} id="experience" className="py-24 relative overflow-hidden bg-transparent">
+    <section ref={containerRef} id="experience" aria-labelledby="experience-heading" className="py-24 relative overflow-hidden bg-transparent">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
@@ -65,7 +65,7 @@ export default function Experience() {
             <Briefcase className="w-3.5 h-3.5 text-[#2a9d8f]" />
             <span>PRACTICAL TRACK RECORD</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight mb-4">
+          <h2 id="experience-heading" className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight mb-4">
             Work <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#2a9d8f] via-teal-600 to-[#1bb48c]">Experience</span>
           </h2>
           <p className="text-slate-600 text-base sm:text-lg">
