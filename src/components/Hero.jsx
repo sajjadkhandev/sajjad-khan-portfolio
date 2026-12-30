@@ -69,8 +69,8 @@ export default function Hero() {
               Full-Stack <span className="text-[#2a9d8f] dark:text-[#10e870]">MERN</span> Developer
             </h2>
 
-            {/* Short Introduction */}
-            <p className="hero-stagger text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-xl leading-relaxed mb-7">
+            {/* Short Introduction with Neon Green Left Accent Bar */}
+            <p className="hero-stagger text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-xl leading-relaxed mb-7 border-l-2 border-[#2a9d8f] dark:border-[#10e870] pl-4">
               I'm a passionate <span className="text-[#2a9d8f] dark:text-[#10e870] font-semibold">Full-Stack MERN Developer</span> from Karachi, Pakistan. I build modern, responsive and scalable web applications.
             </p>
 
@@ -140,33 +140,36 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Right Column: Original Photo with Neon Green Accent Glow */}
+          {/* Right Column: Seamless Half-Body Studio Portrait matching reference */}
           <div className="lg:col-span-5 flex items-center justify-center lg:justify-end relative">
-            <div className="hero-portrait relative flex items-center gap-5">
-              {/* Subtle Radial Glow Behind Portrait */}
+            <div className="hero-portrait relative flex items-center justify-center">
+              {/* Soft Neon Green Studio Backlight */}
               <div
                 aria-hidden="true"
-                className="absolute inset-0 -m-4 rounded-full bg-radial from-[#2a9d8f]/20 dark:from-[#10e870]/20 via-[#1DCD9F]/05 to-transparent blur-2xl pointer-events-none"
+                className="absolute inset-0 -m-6 rounded-full bg-radial from-[#2a9d8f]/20 dark:from-[#10e870]/20 via-[#1DCD9F]/05 to-transparent blur-3xl pointer-events-none"
               />
 
-              {/* Portrait Frame */}
-              <div className="relative w-60 h-60 sm:w-72 sm:h-72 lg:w-80 lg:h-80 rounded-full p-1.5 bg-gradient-to-br from-[#2a9d8f]/60 dark:from-[#10e870]/60 via-slate-300/40 dark:via-slate-700/40 to-transparent shadow-2xl shadow-slate-300/40 dark:shadow-black/60">
-                <div className="w-full h-full rounded-full overflow-hidden bg-slate-100 dark:bg-[#0f1729] border border-slate-200 dark:border-slate-800">
-                  <img
-                    src={personalInfo.avatar}
-                    alt="Sajjad Khan — Full-Stack MERN Developer"
-                    width={320}
-                    height={320}
-                    className="w-full h-full object-cover object-[center_14%]"
-                  />
-                </div>
+              {/* Tall Half-Body Portrait Container with Seamless Bottom & Edge Fade */}
+              <div className="relative w-[270px] sm:w-[320px] lg:w-[360px] h-[330px] sm:h-[390px] lg:h-[430px] rounded-3xl dark:rounded-none overflow-hidden shadow-xl dark:shadow-none border border-slate-200 dark:border-0">
+                <img
+                  src={personalInfo.avatar}
+                  alt="Sajjad Khan — Full-Stack MERN Developer"
+                  width={360}
+                  height={430}
+                  className="w-full h-full object-cover object-[center_6%] scale-[1.32] origin-top [mask-image:linear-gradient(to_bottom,black_68%,transparent_100%)] dark:mix-blend-lighten"
+                />
+                {/* Subtle bottom gradient blend into canvas */}
+                <div
+                  aria-hidden="true"
+                  className="hidden dark:block absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#080d1a] via-[#080d1a]/70 to-transparent pointer-events-none"
+                />
               </div>
 
-              {/* Stylized Motto Accent matching reference */}
-              <div aria-hidden="true" className="hidden xl:flex flex-col font-mono text-lg font-bold leading-snug select-none">
+              {/* Stylized Motto Accent on Top Right matching reference */}
+              <div aria-hidden="true" className="hidden sm:flex flex-col font-mono text-base lg:text-lg font-bold leading-snug select-none absolute -top-2 -right-2 lg:-right-6 z-10">
                 <span className="text-slate-700 dark:text-slate-200 -rotate-6">Code</span>
                 <span className="text-slate-800 dark:text-white pl-2 -rotate-3">Build</span>
-                <span className="text-[#2a9d8f] dark:text-[#10e870] pl-1 -rotate-6 underline decoration-[#10e870]/60 underline-offset-4">Grow</span>
+                <span className="text-[#2a9d8f] dark:text-[#10e870] pl-1 -rotate-6 underline decoration-[#10e870]/70 underline-offset-4">Grow</span>
               </div>
             </div>
           </div>
