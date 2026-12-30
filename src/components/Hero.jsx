@@ -156,7 +156,7 @@ export default function Hero() {
                   alt="Sajjad Khan — Full-Stack MERN Developer"
                   width={360}
                   height={430}
-                  className="w-full h-full object-cover object-[center_6%] scale-[1.32] origin-top [mask-image:linear-gradient(to_bottom,black_68%,transparent_100%)] dark:mix-blend-lighten"
+                  className="w-full h-full object-cover object-[center_6%] scale-[1.32] origin-top [mask-image:radial-gradient(ellipse_75%_82%_at_50%_42%,black_52%,transparent_98%)] dark:mix-blend-lighten"
                 />
                 {/* Subtle bottom gradient blend into canvas */}
                 <div
