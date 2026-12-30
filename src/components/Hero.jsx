@@ -72,7 +72,7 @@ export default function Hero() {
       }
     });
 
-    // Desktop Badges Entrance & Continuous Floating Tween
+    // Desktop Badges Entrance (continuous float handled via CSS on inner card so mouse parallax never conflicts)
     if (badge1Ref.current) {
       gsap.from(badge1Ref.current, {
         x: -50,
@@ -80,14 +80,6 @@ export default function Hero() {
         duration: 1,
         delay: 0.3,
         ease: 'power3.out'
-      });
-      gsap.to(badge1Ref.current, {
-        y: -12,
-        rotation: 1.5,
-        duration: 3.5,
-        repeat: -1,
-        yoyo: true,
-        ease: 'sine.inOut'
       });
     }
 
@@ -99,14 +91,6 @@ export default function Hero() {
         delay: 0.4,
         ease: 'power3.out'
       });
-      gsap.to(badge2Ref.current, {
-        y: -14,
-        rotation: -1.5,
-        duration: 4.2,
-        repeat: -1,
-        yoyo: true,
-        ease: 'sine.inOut'
-      });
     }
 
     if (badge3Ref.current) {
@@ -116,14 +100,6 @@ export default function Hero() {
         duration: 1,
         delay: 0.5,
         ease: 'power3.out'
-      });
-      gsap.to(badge3Ref.current, {
-        y: -10,
-        rotation: 1,
-        duration: 3.8,
-        repeat: -1,
-        yoyo: true,
-        ease: 'sine.inOut'
       });
     }
 
@@ -179,7 +155,7 @@ export default function Hero() {
         aria-hidden="true"
         className="hidden xl:block absolute left-8 lg:left-16 top-1/3 pointer-events-none z-10 will-change-transform"
       >
-        <div className="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-white/90 border border-slate-200/90 shadow-lg shadow-slate-200/50 backdrop-blur-xl">
+        <div className="animate-float-1 flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-white/90 border border-slate-200/90 shadow-lg shadow-slate-200/50 backdrop-blur-xl">
           <div className="p-1.5 rounded-lg bg-teal-50 text-[#2a9d8f]">
             <Atom className="w-5 h-5 text-[#2a9d8f] animate-spin" style={{ animationDuration: '10s' }} />
           </div>
@@ -195,7 +171,7 @@ export default function Hero() {
         aria-hidden="true"
         className="hidden xl:block absolute right-8 lg:right-16 top-1/3 pointer-events-none z-10 will-change-transform"
       >
-        <div className="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-white/90 border border-slate-200/90 shadow-lg shadow-slate-200/50 backdrop-blur-xl">
+        <div className="animate-float-2 flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-white/90 border border-slate-200/90 shadow-lg shadow-slate-200/50 backdrop-blur-xl">
           <div className="p-1.5 rounded-lg bg-teal-50 text-[#2a9d8f]">
             <Database className="w-5 h-5 text-[#2a9d8f]" />
           </div>
@@ -211,7 +187,7 @@ export default function Hero() {
         aria-hidden="true"
         className="hidden xl:block absolute right-24 bottom-10 pointer-events-none z-10 will-change-transform"
       >
-        <div className="flex items-center gap-2.5 px-4 py-2 rounded-2xl bg-white/90 border border-slate-200/90 shadow-lg shadow-slate-200/50 backdrop-blur-xl">
+        <div className="animate-float-1 flex items-center gap-2.5 px-4 py-2 rounded-2xl bg-white/90 border border-slate-200/90 shadow-lg shadow-slate-200/50 backdrop-blur-xl">
           <div className="p-1.5 rounded-lg bg-teal-50 text-[#2a9d8f]">
             <Cpu className="w-4 h-4 text-[#2a9d8f]" />
           </div>

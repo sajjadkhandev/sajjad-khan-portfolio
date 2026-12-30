@@ -48,17 +48,17 @@ export default function Projects() {
         duration: 0.5,
         stagger: 0.1,
         ease: 'power2.out',
-        clearProps: 'transform'
+        clearProps: 'all'
       }
     );
   }, { scope: gridRef, dependencies: [activeFilter] });
 
   return (
-    <section id="projects" aria-labelledby="projects-heading" className="py-24 relative overflow-hidden bg-transparent">
+    <section id="projects" aria-labelledby="projects-heading" className="py-14 sm:py-16 relative overflow-hidden bg-transparent">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <AnimatedSection className="text-center max-w-3xl mx-auto mb-14">
+        <AnimatedSection className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-50 border border-teal-200 text-[#2a9d8f] text-xs font-mono font-semibold mb-4 shadow-xs">
             <FolderGit2 className="w-3.5 h-3.5 text-[#2a9d8f]" />
             <span>MERN STACK CASE STUDIES</span>
@@ -108,6 +108,22 @@ export default function Projects() {
                 />
 
                 <div className="relative z-10">
+                  {/* Project Status & Category Row */}
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-teal-50 border border-teal-200/90 text-[#2a9d8f] text-[11px] font-mono font-semibold">
+                      {project.liveUrl && (
+                        <span className="relative flex h-2 w-2">
+                          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#1DCD9F] opacity-75"></span>
+                          <span className="relative inline-flex rounded-full h-2 w-2 bg-[#2a9d8f]"></span>
+                        </span>
+                      )}
+                      {project.badge}
+                    </span>
+                    <span className="text-[11px] font-mono text-slate-500 bg-slate-100/90 border border-slate-200 px-2.5 py-0.5 rounded-md">
+                      {project.category}
+                    </span>
+                  </div>
+
                   {/* Project Title */}
                   <h3 className="text-xl font-bold text-slate-900 tracking-tight mb-2 group-hover:text-[#2a9d8f] transition-colors">
                     {project.title}

@@ -71,7 +71,7 @@ export default function Skills() {
         duration: 0.5,
         stagger: 0.1,
         ease: 'power2.out',
-        clearProps: 'transform'
+        clearProps: 'all'
       }
     );
 
@@ -88,17 +88,17 @@ export default function Skills() {
         stagger: 0.03,
         delay: 0.15,
         ease: 'power1.out',
-        clearProps: 'transform'
+        clearProps: 'all'
       }
     );
   }, { scope: gridRef, dependencies: [activeTab] });
 
   return (
-    <section id="skills" aria-labelledby="skills-heading" className="py-24 relative overflow-hidden bg-transparent">
+    <section id="skills" aria-labelledby="skills-heading" className="py-14 sm:py-16 relative overflow-hidden bg-transparent">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <AnimatedSection className="text-center max-w-3xl mx-auto mb-14">
+        <AnimatedSection className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-50 border border-teal-200 text-[#2a9d8f] text-xs font-mono font-semibold mb-4 shadow-xs">
             <Sparkles className="w-3.5 h-3.5 text-[#2a9d8f]" />
             <span>TECHNICAL CAPABILITIES</span>

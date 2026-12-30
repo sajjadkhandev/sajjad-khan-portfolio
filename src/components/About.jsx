@@ -26,7 +26,7 @@ export default function About() {
   ];
 
   return (
-    <section id="about" aria-labelledby="about-heading" className="pt-6 sm:pt-10 pb-20 sm:pb-24 relative overflow-hidden bg-transparent">
+    <section id="about" aria-labelledby="about-heading" className="pt-6 sm:pt-10 pb-14 sm:pb-16 relative overflow-hidden bg-transparent">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}

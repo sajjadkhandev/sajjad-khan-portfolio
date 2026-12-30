@@ -204,6 +204,26 @@
   animation: orbFloat3 20s ease-in-out infinite;
 }
 
+/* Scroll-driven top reading progress bar (compositor-only) */
+@keyframes scrollProgressScale {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-progress-bar {
+      transform-origin: left center;
+      animation: scrollProgressScale linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+
 /* Accessibility: Disable motion when user prefers reduced motion */
 @media (prefers-reduced-motion: reduce) {
   .animate-orb-float-1,

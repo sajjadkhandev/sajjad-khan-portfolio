@@ -73,6 +73,11 @@ export default function Navbar() {
           : 'bg-transparent py-5'
       }`}
     >
+      {/* Compositor-only scroll progress indicator */}
+      <div
+        aria-hidden="true"
+        className="scroll-progress-bar absolute top-0 left-0 right-0 h-[2.5px] bg-gradient-to-r from-[#2a9d8f] via-[#1DCD9F] to-[#2a9d8f] origin-left scale-x-0 pointer-events-none"
+      />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
           {/* Logo / Brand */}
