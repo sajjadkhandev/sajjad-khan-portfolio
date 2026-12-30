@@ -149,19 +149,19 @@ export default function Hero() {
                 className="absolute inset-0 -m-6 rounded-full bg-radial from-[#2a9d8f]/20 dark:from-[#10e870]/20 via-[#1DCD9F]/05 to-transparent blur-3xl pointer-events-none"
               />
 
-              {/* Tall Half-Body Portrait Container with Seamless Bottom & Edge Fade */}
-              <div className="relative w-[270px] sm:w-[320px] lg:w-[360px] h-[330px] sm:h-[390px] lg:h-[430px] rounded-3xl dark:rounded-none overflow-hidden shadow-xl dark:shadow-none border border-slate-200 dark:border-0">
+              {/* Half-Body Studio Portrait Container */}
+              <div className="relative w-[270px] sm:w-[320px] lg:w-[360px] h-[340px] sm:h-[400px] lg:h-[440px] rounded-3xl overflow-hidden shadow-2xl shadow-slate-300/40 dark:shadow-black/60 border border-slate-200 dark:border-[#10e870]/25">
                 <img
                   src={personalInfo.avatar}
                   alt="Sajjad Khan — Full-Stack MERN Developer"
                   width={360}
-                  height={430}
-                  className="w-full h-full object-cover object-[center_6%] scale-[1.32] origin-top [mask-image:radial-gradient(ellipse_75%_82%_at_50%_42%,black_52%,transparent_98%)] dark:mix-blend-lighten"
+                  height={440}
+                  className="w-full h-full object-cover object-top [mask-image:linear-gradient(to_bottom,black_82%,transparent_100%)]"
                 />
                 {/* Subtle bottom gradient blend into canvas */}
                 <div
                   aria-hidden="true"
-                  className="hidden dark:block absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#080d1a] via-[#080d1a]/70 to-transparent pointer-events-none"
+                  className="hidden dark:block absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#080d1a] via-[#080d1a]/60 to-transparent pointer-events-none"
                 />
               </div>
 
