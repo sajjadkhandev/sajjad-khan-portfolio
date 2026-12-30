@@ -140,33 +140,19 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Right Column: Seamless Half-Body Studio Portrait matching reference */}
+          {/* Right Column: Natural Borderless Portrait on Dark Background */}
           <div className="lg:col-span-5 flex items-center justify-center lg:justify-end relative">
             <div className="hero-portrait relative flex items-center justify-center">
-              {/* Soft Neon Green Studio Backlight */}
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 -m-6 rounded-full bg-radial from-[#2a9d8f]/20 dark:from-[#10e870]/20 via-[#1DCD9F]/05 to-transparent blur-3xl pointer-events-none"
+              <img
+                src={personalInfo.avatar}
+                alt="Sajjad Khan — Full-Stack MERN Developer"
+                width={420}
+                height={500}
+                className="w-[300px] sm:w-[360px] lg:w-[420px] h-[370px] sm:h-[440px] lg:h-[500px] object-cover object-top [mask-image:radial-gradient(ellipse_68%_72%_at_50%_46%,black_58%,transparent_98%)]"
               />
 
-              {/* Half-Body Studio Portrait Container */}
-              <div className="relative w-[270px] sm:w-[320px] lg:w-[360px] h-[340px] sm:h-[400px] lg:h-[440px] rounded-3xl overflow-hidden shadow-2xl shadow-slate-300/40 dark:shadow-black/60 border border-slate-200 dark:border-[#10e870]/25">
-                <img
-                  src={personalInfo.avatar}
-                  alt="Sajjad Khan — Full-Stack MERN Developer"
-                  width={360}
-                  height={440}
-                  className="w-full h-full object-cover object-top [mask-image:linear-gradient(to_bottom,black_82%,transparent_100%)]"
-                />
-                {/* Subtle bottom gradient blend into canvas */}
-                <div
-                  aria-hidden="true"
-                  className="hidden dark:block absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#080d1a] via-[#080d1a]/60 to-transparent pointer-events-none"
-                />
-              </div>
-
-              {/* Stylized Motto Accent on Top Right matching reference */}
-              <div aria-hidden="true" className="hidden sm:flex flex-col font-mono text-base lg:text-lg font-bold leading-snug select-none absolute -top-2 -right-2 lg:-right-6 z-10">
+              {/* Stylized Motto Accent on Top Right */}
+              <div aria-hidden="true" className="hidden sm:flex flex-col font-mono text-base lg:text-lg font-bold leading-snug select-none absolute top-4 right-0 lg:-right-4 z-10">
                 <span className="text-slate-700 dark:text-slate-200 -rotate-6">Code</span>
                 <span className="text-slate-800 dark:text-white pl-2 -rotate-3">Build</span>
                 <span className="text-[#2a9d8f] dark:text-[#10e870] pl-1 -rotate-6 underline decoration-[#10e870]/70 underline-offset-4">Grow</span>
