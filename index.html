@@ -3,7 +3,22 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#FFFFFF" />
+    <meta name="color-scheme" content="dark light" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('portfolio-theme');
+          var theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
+          document.documentElement.classList.toggle('dark', theme === 'dark');
+          var meta = document.querySelector('meta[name="color-scheme"]');
+          if (meta) meta.content = theme;
+        } catch (e) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+    <meta name="theme-color" content="#070b14" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
     <title>Sajjad Khan (Sajjad Waziristani) | Full-Stack MERN Developer</title>
     <meta
       name="description"
@@ -109,7 +124,7 @@
     <!-- Custom SVG Favicon matching Persian Green & Mint Palette -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%232a9d8f'/><path d='M30 35 L15 50 L30 65' stroke='%23ffffff' stroke-width='8' stroke-linecap='round' stroke-linejoin='round' fill='none'/><path d='M70 35 L85 50 L70 65' stroke='%231DCD9F' stroke-width='8' stroke-linecap='round' stroke-linejoin='round' fill='none'/><line x1='58' y1='30' x2='42' y2='70' stroke='%23FFFFFF' stroke-width='7' stroke-linecap='round'/></svg>" />
   </head>
-  <body class="bg-[#FFFFFF] text-slate-900 antialiased selection:bg-[#2a9d8f]/20 selection:text-[#2a9d8f] min-h-screen overflow-x-hidden">
+  <body class="bg-[#ffffff] dark:bg-[#070b14] text-slate-900 dark:text-slate-100 antialiased selection:bg-[#2a9d8f]/20 selection:text-[#2a9d8f] dark:selection:bg-[#1DCD9F]/25 dark:selection:text-[#1DCD9F] min-h-screen overflow-x-hidden transition-colors duration-300">
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

@@ -99,14 +99,14 @@ export default function Skills() {
         
         {/* Section Header */}
         <AnimatedSection className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-50 border border-teal-200 text-[#2a9d8f] text-xs font-mono font-semibold mb-4 shadow-xs">
-            <Sparkles className="w-3.5 h-3.5 text-[#2a9d8f]" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-50 dark:bg-[#1DCD9F]/10 border border-teal-200 dark:border-[#1DCD9F]/30 text-[#2a9d8f] dark:text-[#1DCD9F] text-xs font-mono font-semibold mb-4 shadow-xs">
+            <Sparkles className="w-3.5 h-3.5 text-[#2a9d8f] dark:text-[#1DCD9F]" />
             <span>TECHNICAL CAPABILITIES</span>
           </div>
-          <h2 id="skills-heading" className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight mb-4">
-            Skills & <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#2a9d8f] via-teal-600 to-[#1bb48c]">Toolbox</span>
+          <h2 id="skills-heading" className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-4">
+            Skills & <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#2a9d8f] via-teal-600 to-[#1bb48c] dark:from-[#1DCD9F] dark:via-emerald-400 dark:to-cyan-400">Toolbox</span>
           </h2>
-          <p className="text-slate-600 text-base sm:text-lg">
+          <p className="text-slate-600 dark:text-slate-400 text-base sm:text-lg">
             Core technologies and tools applied daily to build robust, modern, and scalable web solutions.
           </p>
 
@@ -121,7 +121,7 @@ export default function Skills() {
                 className={`px-4 py-2 rounded-xl text-xs font-mono font-medium transition-all duration-200 cursor-pointer ${
                   activeTab === cat
                     ? 'bg-gradient-to-r from-[#2a9d8f] to-[#1DCD9F] text-white font-extrabold shadow-md shadow-[#2a9d8f]/25 border border-transparent scale-105'
-                    : 'bg-white text-slate-700 hover:text-slate-900 border border-slate-200 hover:border-[#2a9d8f]/50 shadow-xs hover:scale-102'
+                    : 'bg-white dark:bg-slate-900/80 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-slate-800 hover:border-[#2a9d8f]/50 dark:hover:border-[#1DCD9F]/50 shadow-xs hover:scale-102'
                 }`}
               >
                 {cat}
@@ -141,7 +141,7 @@ export default function Skills() {
                 className="skill-category-card flex will-change-transform"
               >
                 <div
-                  className={`w-full group relative rounded-2xl bg-white/90 border border-slate-200/90 p-7 backdrop-blur-xl transition-all duration-300 hover:border-[#2a9d8f]/60 hover:-translate-y-2 hover:shadow-xl hover:shadow-slate-200/50 flex flex-col justify-between shadow-md shadow-slate-200/40`}
+                  className={`w-full group relative rounded-2xl bg-white/90 dark:bg-slate-900/75 border border-slate-200/90 dark:border-slate-800/90 p-7 backdrop-blur-xl transition-all duration-300 hover:border-[#2a9d8f]/60 dark:hover:border-[#1DCD9F]/60 hover:-translate-y-2 hover:shadow-xl hover:shadow-slate-200/50 dark:hover:shadow-black/40 flex flex-col justify-between shadow-md shadow-slate-200/40 dark:shadow-black/30`}
                 >
                   {/* Ambient Card Header Gradient */}
                   <div
@@ -151,17 +151,17 @@ export default function Skills() {
                   <div className="relative z-10">
                     {/* Category Header */}
                     <div className="flex items-center gap-3.5 mb-4">
-                      <div className="p-3 rounded-xl bg-teal-50 border border-teal-200 text-[#2a9d8f] group-hover:scale-105 transition-all">
+                      <div className="p-3 rounded-xl bg-teal-50 dark:bg-[#1DCD9F]/10 border border-teal-200 dark:border-[#1DCD9F]/30 text-[#2a9d8f] dark:text-[#1DCD9F] group-hover:scale-105 transition-all">
                         <CategoryIcon className="w-6 h-6" />
                       </div>
                       <div>
-                        <h3 className="text-xl font-bold text-slate-900 tracking-tight group-hover:text-[#2a9d8f] transition-colors">
+                        <h3 className="text-xl font-bold text-slate-900 dark:text-white tracking-tight group-hover:text-[#2a9d8f] dark:group-hover:text-[#1DCD9F] transition-colors">
                           {category.title}
                         </h3>
                       </div>
                     </div>
 
-                    <p className="text-sm text-slate-600 mb-6 leading-relaxed">
+                    <p className="text-sm text-slate-600 dark:text-slate-400 mb-6 leading-relaxed">
                       {category.description}
                     </p>
 
@@ -172,17 +172,17 @@ export default function Skills() {
                         return (
                           <div
                             key={skill.name}
-                            className="skill-item-chip group/item flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-[#2a9d8f]/60 hover:bg-teal-50/50 hover:shadow-sm transition-all duration-200"
+                            className="skill-item-chip group/item flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200/80 dark:border-slate-800/90 hover:border-[#2a9d8f]/60 dark:hover:border-[#1DCD9F]/60 hover:bg-teal-50/50 dark:hover:bg-[#1DCD9F]/5 hover:shadow-sm transition-all duration-200"
                           >
                             <div className="flex items-center gap-3">
-                              <div className="p-1.5 rounded-lg bg-white border border-slate-200 text-[#2a9d8f] group-hover/item:border-[#2a9d8f] group-hover/item:scale-105 transition-all shadow-2xs">
-                                <SkillIcon className="w-4 h-4 text-[#2a9d8f]" />
+                              <div className="p-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[#2a9d8f] dark:text-[#1DCD9F] group-hover/item:border-[#2a9d8f] dark:group-hover/item:border-[#1DCD9F] group-hover/item:scale-105 transition-all shadow-2xs">
+                                <SkillIcon className="w-4 h-4 text-[#2a9d8f] dark:text-[#1DCD9F]" />
                               </div>
-                              <span className="text-sm font-semibold text-slate-800 group-hover/item:text-[#2a9d8f] transition-colors">
+                              <span className="text-sm font-semibold text-slate-800 dark:text-slate-200 group-hover/item:text-[#2a9d8f] dark:group-hover/item:text-[#1DCD9F] transition-colors">
                                 {skill.name}
                               </span>
                             </div>
-                            <span className="text-xs font-mono text-slate-500 px-2.5 py-0.5 rounded-md bg-white border border-slate-200 group-hover/item:border-[#2a9d8f]/40 transition-colors">
+                            <span className="text-xs font-mono text-slate-500 dark:text-slate-400 px-2.5 py-0.5 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 group-hover/item:border-[#2a9d8f]/40 dark:group-hover/item:border-[#1DCD9F]/40 transition-colors">
                               {skill.level}
                             </span>
                           </div>

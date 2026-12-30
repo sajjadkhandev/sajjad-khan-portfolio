@@ -96,14 +96,14 @@ export default function Contact() {
         
         {/* Section Header */}
         <AnimatedSection className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-50 border border-teal-200 text-[#2a9d8f] text-xs font-mono font-semibold mb-4 shadow-xs">
-            <MessageSquare className="w-3.5 h-3.5 text-[#2a9d8f]" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-50 dark:bg-[#1DCD9F]/10 border border-teal-200 dark:border-[#1DCD9F]/30 text-[#2a9d8f] dark:text-[#1DCD9F] text-xs font-mono font-semibold mb-4 shadow-xs">
+            <MessageSquare className="w-3.5 h-3.5 text-[#2a9d8f] dark:text-[#1DCD9F]" />
             <span>LET'S CONNECT</span>
           </div>
-          <h2 id="contact-heading" className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight mb-4">
-            Get In <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#2a9d8f] via-teal-600 to-[#1bb48c]">Touch</span>
+          <h2 id="contact-heading" className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-4">
+            Get In <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#2a9d8f] via-teal-600 to-[#1bb48c] dark:from-[#1DCD9F] dark:via-emerald-400 dark:to-cyan-400">Touch</span>
           </h2>
-          <p className="text-slate-600 text-base sm:text-lg">
+          <p className="text-slate-600 dark:text-slate-400 text-base sm:text-lg">
             Whether you have a full-stack role, an engineering challenge, or just want to connect, my inbox is open.
           </p>
         </AnimatedSection>
@@ -115,26 +115,26 @@ export default function Contact() {
           <AnimatedSection delay={100} direction="right" className="lg:col-span-5 space-y-4">
             
             {/* WhatsApp & Direct Call Card */}
-            <div className="rounded-2xl bg-white/90 border border-slate-200/90 p-6 backdrop-blur-xl hover:border-[#2a9d8f]/60 transition-all duration-300 shadow-md shadow-slate-200/50 group">
+            <div className="rounded-2xl bg-white/90 dark:bg-slate-900/75 border border-slate-200/90 dark:border-slate-800/90 p-6 backdrop-blur-xl hover:border-[#2a9d8f]/60 dark:hover:border-[#1DCD9F]/60 transition-all duration-300 shadow-md shadow-slate-200/50 dark:shadow-black/30 group">
               <div className="flex items-center justify-between gap-4">
                 <div className="flex items-center gap-3.5">
-                  <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-600 group-hover:scale-105 transition-transform">
+                  <div className="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-600 dark:text-emerald-400 group-hover:scale-105 transition-transform">
                     <WhatsappIcon className="w-5 h-5 fill-current" />
                   </div>
                   <div>
-                    <span className="text-xs font-mono text-[#2a9d8f] font-semibold flex items-center gap-1.5">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#2a9d8f] animate-pulse"></span>
+                    <span className="text-xs font-mono text-[#2a9d8f] dark:text-[#1DCD9F] font-semibold flex items-center gap-1.5">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#2a9d8f] dark:bg-[#1DCD9F] animate-pulse"></span>
                       WhatsApp & Direct Call
                     </span>
                     <a
                       href={personalInfo.social.whatsappDirect}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-base font-bold font-mono text-slate-900 hover:text-[#2a9d8f] transition-colors"
+                      className="text-base font-bold font-mono text-slate-900 dark:text-white hover:text-[#2a9d8f] dark:hover:text-[#1DCD9F] transition-colors"
                     >
                       {personalInfo.social.phoneDisplay}
                     </a>
-                    <div className="text-[11px] font-mono text-slate-500">
+                    <div className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
                       Direct WhatsApp message & voice
                     </div>
                   </div>
@@ -143,7 +143,7 @@ export default function Contact() {
                 <div className="flex items-center gap-1.5 shrink-0">
                   <a
                     href={`tel:${personalInfo.social.phone}`}
-                    className="p-2 rounded-lg bg-slate-100 border border-slate-200 text-slate-700 hover:text-[#2a9d8f] hover:border-[#2a9d8f] transition-all"
+                    className="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:text-[#2a9d8f] dark:hover:text-[#1DCD9F] hover:border-[#2a9d8f] dark:hover:border-[#1DCD9F] transition-all"
                     title="Direct Phone Call"
                     aria-label="Direct Phone Call"
                   >
@@ -152,12 +152,12 @@ export default function Contact() {
                   <button
                     type="button"
                     onClick={handleCopyPhone}
-                    className="p-2 rounded-lg bg-slate-100 border border-slate-200 text-slate-700 hover:text-[#2a9d8f] hover:border-[#2a9d8f] transition-all cursor-pointer"
+                    className="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:text-[#2a9d8f] dark:hover:text-[#1DCD9F] hover:border-[#2a9d8f] dark:hover:border-[#1DCD9F] transition-all cursor-pointer"
                     title="Copy phone number"
                     aria-label="Copy phone number"
                   >
                     {phoneCopied ? (
-                      <Check className="w-4 h-4 text-[#2a9d8f]" />
+                      <Check className="w-4 h-4 text-[#2a9d8f] dark:text-[#1DCD9F]" />
                     ) : (
                       <Copy className="w-4 h-4" />
                     )}
@@ -167,17 +167,17 @@ export default function Contact() {
             </div>
 
             {/* Email Contact Card */}
-            <div className="rounded-2xl bg-white/90 border border-slate-200/90 p-6 backdrop-blur-xl hover:border-[#2a9d8f]/60 transition-all duration-300 shadow-md shadow-slate-200/50 group">
+            <div className="rounded-2xl bg-white/90 dark:bg-slate-900/75 border border-slate-200/90 dark:border-slate-800/90 p-6 backdrop-blur-xl hover:border-[#2a9d8f]/60 dark:hover:border-[#1DCD9F]/60 transition-all duration-300 shadow-md shadow-slate-200/50 dark:shadow-black/30 group">
               <div className="flex items-center justify-between gap-4">
                 <div className="flex items-center gap-3.5">
-                  <div className="p-3 rounded-xl bg-teal-50 border border-teal-200 text-[#2a9d8f] group-hover:scale-105 transition-transform">
+                  <div className="p-3 rounded-xl bg-teal-50 dark:bg-[#1DCD9F]/10 border border-teal-200 dark:border-[#1DCD9F]/30 text-[#2a9d8f] dark:text-[#1DCD9F] group-hover:scale-105 transition-transform">
                     <Mail className="w-5 h-5" />
                   </div>
                   <div>
-                    <span className="text-xs font-mono text-slate-500 block">Direct Email</span>
+                    <span className="text-xs font-mono text-slate-500 dark:text-slate-400 block">Direct Email</span>
                     <a
                       href={`mailto:${personalInfo.social.email}`}
-                      className="text-base font-semibold text-slate-900 hover:text-[#2a9d8f] transition-colors break-all"
+                      className="text-base font-semibold text-slate-900 dark:text-white hover:text-[#2a9d8f] dark:hover:text-[#1DCD9F] transition-colors break-all"
                     >
                       {personalInfo.social.email}
                     </a>
@@ -187,12 +187,12 @@ export default function Contact() {
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="p-2 rounded-lg bg-slate-100 border border-slate-200 text-slate-700 hover:text-[#2a9d8f] hover:border-[#2a9d8f] transition-all shrink-0 cursor-pointer"
+                  className="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:text-[#2a9d8f] dark:hover:text-[#1DCD9F] hover:border-[#2a9d8f] dark:hover:border-[#1DCD9F] transition-all shrink-0 cursor-pointer"
                   title="Copy email to clipboard"
                   aria-label="Copy email"
                 >
                   {emailCopied ? (
-                    <Check className="w-4 h-4 text-[#2a9d8f]" />
+                    <Check className="w-4 h-4 text-[#2a9d8f] dark:text-[#1DCD9F]" />
                   ) : (
                     <Copy className="w-4 h-4" />
                   )}
@@ -201,21 +201,21 @@ export default function Contact() {
             </div>
 
             {/* Location Card */}
-            <div className="rounded-2xl bg-white/90 border border-slate-200/90 p-6 backdrop-blur-xl hover:border-[#2a9d8f]/60 transition-all duration-300 shadow-md shadow-slate-200/50">
+            <div className="rounded-2xl bg-white/90 dark:bg-slate-900/75 border border-slate-200/90 dark:border-slate-800/90 p-6 backdrop-blur-xl hover:border-[#2a9d8f]/60 dark:hover:border-[#1DCD9F]/60 transition-all duration-300 shadow-md shadow-slate-200/50 dark:shadow-black/30">
               <div className="flex items-start gap-3.5">
-                <div className="p-3 rounded-xl bg-teal-50 border border-teal-200 text-[#2a9d8f]">
+                <div className="p-3 rounded-xl bg-teal-50 dark:bg-[#1DCD9F]/10 border border-teal-200 dark:border-[#1DCD9F]/30 text-[#2a9d8f] dark:text-[#1DCD9F]">
                   <MapPin className="w-5 h-5" />
                 </div>
                 <div>
-                  <span className="text-xs font-mono text-slate-500 block mb-1">Location & Base</span>
-                  <div className="text-base font-semibold text-slate-900">
+                  <span className="text-xs font-mono text-slate-500 dark:text-slate-400 block mb-1">Location & Base</span>
+                  <div className="text-base font-semibold text-slate-900 dark:text-white">
                     Karachi, Pakistan
                   </div>
-                  <div className="text-xs text-slate-500 font-mono mt-0.5">
+                  <div className="text-xs text-slate-500 dark:text-slate-400 font-mono mt-0.5">
                     Originally from Waziristan, Pakistan
                   </div>
-                  <div className="mt-3 flex items-center gap-2 text-xs text-[#2a9d8f] font-mono font-medium">
-                    <span className="w-2 h-2 rounded-full bg-[#2a9d8f]"></span>
+                  <div className="mt-3 flex items-center gap-2 text-xs text-[#2a9d8f] dark:text-[#1DCD9F] font-mono font-medium">
+                    <span className="w-2 h-2 rounded-full bg-[#2a9d8f] dark:bg-[#1DCD9F]"></span>
                     Available for Remote & Onsite (Karachi)
                   </div>
                 </div>
@@ -229,20 +229,20 @@ export default function Contact() {
                 href={personalInfo.social.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group p-5 rounded-2xl bg-white/90 border border-slate-200/90 hover:border-[#2a9d8f]/60 hover:bg-slate-50/80 transition-all duration-300 backdrop-blur-xl shadow-md shadow-slate-200/40 flex items-center justify-between"
+                className="group p-5 rounded-2xl bg-white/90 dark:bg-slate-900/75 border border-slate-200/90 dark:border-slate-800/90 hover:border-[#2a9d8f]/60 dark:hover:border-[#1DCD9F]/60 hover:bg-slate-50/80 dark:hover:bg-slate-800/70 transition-all duration-300 backdrop-blur-xl shadow-md shadow-slate-200/40 dark:shadow-black/30 flex items-center justify-between"
               >
                 <div className="flex items-center gap-3">
-                  <div className="p-2.5 rounded-xl bg-slate-100 border border-slate-200 text-slate-700 group-hover:text-[#2a9d8f] group-hover:border-[#2a9d8f] transition-colors">
+                  <div className="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 group-hover:text-[#2a9d8f] dark:group-hover:text-[#1DCD9F] group-hover:border-[#2a9d8f] dark:group-hover:border-[#1DCD9F] transition-colors">
                     <GithubIcon className="w-5 h-5" />
                   </div>
                   <div>
-                    <span className="text-xs font-mono text-slate-500 block">Code Repository</span>
-                    <span className="text-sm font-semibold text-slate-900 group-hover:text-[#2a9d8f] transition-colors">
+                    <span className="text-xs font-mono text-slate-500 dark:text-slate-400 block">Code Repository</span>
+                    <span className="text-sm font-semibold text-slate-900 dark:text-white group-hover:text-[#2a9d8f] dark:group-hover:text-[#1DCD9F] transition-colors">
                       GitHub Profile
                     </span>
                   </div>
                 </div>
-                <ExternalLink className="w-4 h-4 text-slate-400 group-hover:text-[#2a9d8f] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                <ExternalLink className="w-4 h-4 text-slate-400 group-hover:text-[#2a9d8f] dark:group-hover:text-[#1DCD9F] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
               </a>
 
               {/* LinkedIn */}
@@ -250,26 +250,26 @@ export default function Contact() {
                 href={personalInfo.social.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group p-5 rounded-2xl bg-white/90 border border-slate-200/90 hover:border-[#2a9d8f]/60 hover:bg-slate-50/80 transition-all duration-300 backdrop-blur-xl shadow-md shadow-slate-200/40 flex items-center justify-between"
+                className="group p-5 rounded-2xl bg-white/90 dark:bg-slate-900/75 border border-slate-200/90 dark:border-slate-800/90 hover:border-[#2a9d8f]/60 dark:hover:border-[#1DCD9F]/60 hover:bg-slate-50/80 dark:hover:bg-slate-800/70 transition-all duration-300 backdrop-blur-xl shadow-md shadow-slate-200/40 dark:shadow-black/30 flex items-center justify-between"
               >
                 <div className="flex items-center gap-3">
-                  <div className="p-2.5 rounded-xl bg-slate-100 border border-slate-200 text-slate-700 group-hover:text-[#2a9d8f] group-hover:border-[#2a9d8f] transition-colors">
+                  <div className="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 group-hover:text-[#2a9d8f] dark:group-hover:text-[#1DCD9F] group-hover:border-[#2a9d8f] dark:group-hover:border-[#1DCD9F] transition-colors">
                     <LinkedinIcon className="w-5 h-5" />
                   </div>
                   <div>
-                    <span className="text-xs font-mono text-slate-500 block">Professional Network</span>
-                    <span className="text-sm font-semibold text-slate-900 group-hover:text-[#2a9d8f] transition-colors">
+                    <span className="text-xs font-mono text-slate-500 dark:text-slate-400 block">Professional Network</span>
+                    <span className="text-sm font-semibold text-slate-900 dark:text-white group-hover:text-[#2a9d8f] dark:group-hover:text-[#1DCD9F] transition-colors">
                       LinkedIn Profile
                     </span>
                   </div>
                 </div>
-                <ExternalLink className="w-4 h-4 text-slate-400 group-hover:text-[#2a9d8f] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                <ExternalLink className="w-4 h-4 text-slate-400 group-hover:text-[#2a9d8f] dark:group-hover:text-[#1DCD9F] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
               </a>
             </div>
 
             {/* Quick response commitment notice */}
-            <div className="p-4 rounded-xl bg-white/90 border border-slate-200 text-xs font-mono text-slate-700 flex items-center gap-2.5 shadow-sm">
-              <Sparkles className="w-4 h-4 text-[#2a9d8f] shrink-0" />
+            <div className="p-4 rounded-xl bg-white/90 dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 text-xs font-mono text-slate-700 dark:text-slate-300 flex items-center gap-2.5 shadow-sm dark:shadow-black/30">
+              <Sparkles className="w-4 h-4 text-[#2a9d8f] dark:text-[#1DCD9F] shrink-0" />
               <span>Prompt reply assured within 24-48 business hours.</span>
             </div>
 
@@ -277,27 +277,27 @@ export default function Contact() {
 
           {/* Right Column: Functional Contact Form & Direct WhatsApp */}
           <AnimatedSection delay={200} direction="left" className="lg:col-span-7">
-            <div className="rounded-2xl bg-white/90 border border-slate-200/90 p-6 sm:p-8 backdrop-blur-xl shadow-lg shadow-slate-200/50 hover:border-[#2a9d8f]/40 transition-all duration-300 relative">
+            <div className="rounded-2xl bg-white/90 dark:bg-slate-900/75 border border-slate-200/90 dark:border-slate-800/90 p-6 sm:p-8 backdrop-blur-xl shadow-lg shadow-slate-200/50 dark:shadow-black/30 hover:border-[#2a9d8f]/40 dark:hover:border-[#1DCD9F]/40 transition-all duration-300 relative">
               
-              <h3 className="text-xl font-bold text-slate-900 tracking-tight mb-1">
+              <h3 className="text-xl font-bold text-slate-900 dark:text-white tracking-tight mb-1">
                 Send a Message
               </h3>
-              <p className="text-xs font-mono text-slate-500 mb-5">
+              <p className="text-xs font-mono text-slate-500 dark:text-slate-400 mb-5">
                 All inquiries go straight to Sajjad's communication queue.
               </p>
 
               {/* Direct WhatsApp Quick Contact Box */}
-              <div className="mb-6 p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200/80 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3.5 shadow-sm">
+              <div className="mb-6 p-4 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/35 border border-emerald-200/80 dark:border-emerald-800/60 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3.5 shadow-sm">
                 <div className="flex items-center gap-3">
                   <div className="p-2.5 rounded-xl bg-emerald-600 text-white shadow-sm shrink-0">
                     <WhatsappIcon className="w-5 h-5 fill-current" />
                   </div>
                   <div>
-                    <div className="text-xs font-mono font-semibold text-[#2a9d8f] flex items-center gap-1.5">
-                      <span className="w-2 h-2 rounded-full bg-[#2a9d8f] animate-pulse"></span>
+                    <div className="text-xs font-mono font-semibold text-[#2a9d8f] dark:text-[#1DCD9F] flex items-center gap-1.5">
+                      <span className="w-2 h-2 rounded-full bg-[#2a9d8f] dark:bg-[#1DCD9F] animate-pulse"></span>
                       Want an instant reply?
                     </div>
-                    <div className="text-sm font-bold font-mono text-slate-900">
+                    <div className="text-sm font-bold font-mono text-slate-900 dark:text-white">
                       WhatsApp: {personalInfo.social.phoneDisplay}
                     </div>
                   </div>
@@ -315,12 +315,12 @@ export default function Contact() {
               </div>
 
               {formStatus === 'success' ? (
-                <div className="py-12 px-6 text-center rounded-xl bg-teal-50/60 border border-teal-200">
-                  <div className="w-12 h-12 rounded-full bg-white border border-[#2a9d8f] text-[#2a9d8f] flex items-center justify-center mx-auto mb-4 shadow-sm">
+                <div className="py-12 px-6 text-center rounded-xl bg-teal-50/60 dark:bg-[#1DCD9F]/10 border border-teal-200 dark:border-[#1DCD9F]/30">
+                  <div className="w-12 h-12 rounded-full bg-white dark:bg-slate-900 border border-[#2a9d8f] dark:border-[#1DCD9F] text-[#2a9d8f] dark:text-[#1DCD9F] flex items-center justify-center mx-auto mb-4 shadow-sm">
                     <Check className="w-6 h-6" />
                   </div>
-                  <h4 className="text-lg font-bold text-slate-900 mb-2">Message Dispatched!</h4>
-                  <p className="text-sm text-slate-700 max-w-md mx-auto mb-6">
+                  <h4 className="text-lg font-bold text-slate-900 dark:text-white mb-2">Message Dispatched!</h4>
+                  <p className="text-sm text-slate-700 dark:text-slate-300 max-w-md mx-auto mb-6">
                     Thank you for reaching out. Sajjad has received your note and will review and respond promptly.
                   </p>
                   <button
@@ -334,16 +334,16 @@ export default function Contact() {
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-4">
                   {formStatus === 'error' && (
-                    <div className="p-3.5 rounded-xl bg-rose-50 border border-rose-200 flex items-center gap-3 text-xs text-rose-700">
-                      <AlertCircle className="w-4 h-4 shrink-0 text-rose-600" />
+                    <div className="p-3.5 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 flex items-center gap-3 text-xs text-rose-700 dark:text-rose-300">
+                      <AlertCircle className="w-4 h-4 shrink-0 text-rose-600 dark:text-rose-400" />
                       <span>{errorMessage}</span>
                     </div>
                   )}
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label htmlFor="name" className="block text-xs font-mono text-slate-700 mb-1.5 font-medium">
-                        Your Name <span className="text-[#2a9d8f]">*</span>
+                      <label htmlFor="name" className="block text-xs font-mono text-slate-700 dark:text-slate-300 mb-1.5 font-medium">
+                        Your Name <span className="text-[#2a9d8f] dark:text-[#1DCD9F]">*</span>
                       </label>
                       <input
                         type="text"
@@ -353,13 +353,13 @@ export default function Contact() {
                         onChange={handleChange}
                         placeholder="John Doe"
                         required
-                        className="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-[#2a9d8f] focus:ring-1 focus:ring-[#2a9d8f]/40 text-sm transition-all"
+                        className="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-slate-900 focus:outline-none focus:border-[#2a9d8f] dark:focus:border-[#1DCD9F] focus:ring-1 focus:ring-[#2a9d8f]/40 text-sm transition-all"
                       />
                     </div>
 
                     <div>
-                      <label htmlFor="email" className="block text-xs font-mono text-slate-700 mb-1.5 font-medium">
-                        Email Address <span className="text-[#2a9d8f]">*</span>
+                      <label htmlFor="email" className="block text-xs font-mono text-slate-700 dark:text-slate-300 mb-1.5 font-medium">
+                        Email Address <span className="text-[#2a9d8f] dark:text-[#1DCD9F]">*</span>
                       </label>
                       <input
                         type="email"
@@ -369,13 +369,13 @@ export default function Contact() {
                         onChange={handleChange}
                         placeholder="john@example.com"
                         required
-                        className="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-[#2a9d8f] focus:ring-1 focus:ring-[#2a9d8f]/40 text-sm transition-all"
+                        className="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-slate-900 focus:outline-none focus:border-[#2a9d8f] dark:focus:border-[#1DCD9F] focus:ring-1 focus:ring-[#2a9d8f]/40 text-sm transition-all"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label htmlFor="subject" className="block text-xs font-mono text-slate-700 mb-1.5 font-medium">
+                    <label htmlFor="subject" className="block text-xs font-mono text-slate-700 dark:text-slate-300 mb-1.5 font-medium">
                       Subject
                     </label>
                     <input
@@ -385,13 +385,13 @@ export default function Contact() {
                       value={formData.subject}
                       onChange={handleChange}
                       placeholder="Full-Stack Opportunity / Project Collaboration"
-                      className="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-[#2a9d8f] focus:ring-1 focus:ring-[#2a9d8f]/40 text-sm transition-all"
+                      className="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-slate-900 focus:outline-none focus:border-[#2a9d8f] dark:focus:border-[#1DCD9F] focus:ring-1 focus:ring-[#2a9d8f]/40 text-sm transition-all"
                     />
                   </div>
 
                   <div>
-                    <label htmlFor="message" className="block text-xs font-mono text-slate-700 mb-1.5 font-medium">
-                      Message <span className="text-[#2a9d8f]">*</span>
+                    <label htmlFor="message" className="block text-xs font-mono text-slate-700 dark:text-slate-300 mb-1.5 font-medium">
+                      Message <span className="text-[#2a9d8f] dark:text-[#1DCD9F]">*</span>
                     </label>
                     <textarea
                       id="message"
@@ -401,7 +401,7 @@ export default function Contact() {
                       onChange={handleChange}
                       placeholder="Hi Sajjad, I'd like to discuss a project..."
                       required
-                      className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-[#2a9d8f] focus:ring-1 focus:ring-[#2a9d8f]/40 text-sm transition-all resize-none"
+                      className="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-slate-900 focus:outline-none focus:border-[#2a9d8f] dark:focus:border-[#1DCD9F] focus:ring-1 focus:ring-[#2a9d8f]/40 text-sm transition-all resize-none"
                     />
                   </div>
 

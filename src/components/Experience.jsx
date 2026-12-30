@@ -61,14 +61,14 @@ export default function Experience() {
         
         {/* Section Header */}
         <AnimatedSection className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-50 border border-teal-200 text-[#2a9d8f] text-xs font-mono font-semibold mb-4 shadow-xs">
-            <Briefcase className="w-3.5 h-3.5 text-[#2a9d8f]" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-50 dark:bg-[#1DCD9F]/10 border border-teal-200 dark:border-[#1DCD9F]/30 text-[#2a9d8f] dark:text-[#1DCD9F] text-xs font-mono font-semibold mb-4 shadow-xs">
+            <Briefcase className="w-3.5 h-3.5 text-[#2a9d8f] dark:text-[#1DCD9F]" />
             <span>PRACTICAL TRACK RECORD</span>
           </div>
-          <h2 id="experience-heading" className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight mb-4">
-            Work <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#2a9d8f] via-teal-600 to-[#1bb48c]">Experience</span>
+          <h2 id="experience-heading" className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-4">
+            Work <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#2a9d8f] via-teal-600 to-[#1bb48c] dark:from-[#1DCD9F] dark:via-emerald-400 dark:to-cyan-400">Experience</span>
           </h2>
-          <p className="text-slate-600 text-base sm:text-lg">
+          <p className="text-slate-600 dark:text-slate-400 text-base sm:text-lg">
             Dedicated full-stack engineering background focusing on real-world web application development.
           </p>
         </AnimatedSection>
@@ -78,7 +78,7 @@ export default function Experience() {
           {/* Vertical timeline line with Mint & Teal Gradient animated with GSAP */}
           <div 
             ref={lineRef}
-            className="absolute left-4 sm:left-8 top-6 bottom-6 w-0.5 bg-gradient-to-b from-[#2a9d8f] via-[#1DCD9F] to-slate-200 will-change-transform"
+            className="absolute left-4 sm:left-8 top-6 bottom-6 w-0.5 bg-gradient-to-b from-[#2a9d8f] via-[#1DCD9F] to-slate-200 dark:to-slate-800 will-change-transform"
           />
 
           {/* Single Experience Card (Strict Constraint: Exactly 1 card, 1 year, no fake company) */}
@@ -89,49 +89,49 @@ export default function Experience() {
               className="absolute left-2 sm:left-6 top-7 -translate-x-1/2 flex items-center justify-center will-change-transform"
             >
               <span className="relative flex h-5 w-5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#2a9d8f] opacity-60"></span>
-                <span className="relative inline-flex rounded-full h-5 w-5 bg-white border-2 border-[#2a9d8f] shadow-[0_0_12px_rgba(42,157,143,0.6)]"></span>
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#2a9d8f] dark:bg-[#1DCD9F] opacity-60"></span>
+                <span className="relative inline-flex rounded-full h-5 w-5 bg-white dark:bg-slate-950 border-2 border-[#2a9d8f] dark:border-[#1DCD9F] shadow-[0_0_12px_rgba(42,157,143,0.6)]"></span>
               </span>
             </div>
 
             {/* Experience Card Body */}
             <AnimatedSection delay={150}>
-              <div className="rounded-2xl bg-white/90 border border-slate-200/90 hover:border-[#2a9d8f]/60 p-6 sm:p-8 backdrop-blur-xl shadow-md shadow-slate-200/50 hover:-translate-y-1.5 transition-all duration-300 group">
+              <div className="rounded-2xl bg-white/90 dark:bg-slate-900/75 border border-slate-200/90 dark:border-slate-800/90 hover:border-[#2a9d8f]/60 dark:hover:border-[#1DCD9F]/60 p-6 sm:p-8 backdrop-blur-xl shadow-md shadow-slate-200/50 dark:shadow-black/30 hover:-translate-y-1.5 transition-all duration-300 group">
               
               {/* Header inside Card */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 pb-6 border-b border-slate-200">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 pb-6 border-b border-slate-200 dark:border-slate-800">
                 <div>
-                  <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-teal-50 border border-teal-200 text-[#2a9d8f] text-xs font-mono font-semibold mb-2">
-                    <Code2 className="w-3.5 h-3.5 text-[#2a9d8f]" />
+                  <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-teal-50 dark:bg-[#1DCD9F]/10 border border-teal-200 dark:border-[#1DCD9F]/30 text-[#2a9d8f] dark:text-[#1DCD9F] text-xs font-mono font-semibold mb-2">
+                    <Code2 className="w-3.5 h-3.5 text-[#2a9d8f] dark:text-[#1DCD9F]" />
                     {item.badge}
                   </div>
-                  <h3 className="text-2xl font-bold text-slate-900 tracking-tight group-hover:text-[#2a9d8f] transition-colors">
+                  <h3 className="text-2xl font-bold text-slate-900 dark:text-white tracking-tight group-hover:text-[#2a9d8f] dark:group-hover:text-[#1DCD9F] transition-colors">
                     {item.role}
                   </h3>
                 </div>
 
-                <div className="flex items-center gap-2 text-xs sm:text-sm font-mono text-slate-700 bg-slate-100 px-3.5 py-1.5 rounded-xl border border-slate-200 w-fit">
-                  <Calendar className="w-4 h-4 text-[#2a9d8f]" />
-                  <span className="font-semibold text-slate-900">{item.period}</span>
-                  <span className="text-slate-500">Hands-on</span>
+                <div className="flex items-center gap-2 text-xs sm:text-sm font-mono text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-950/70 px-3.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 w-fit">
+                  <Calendar className="w-4 h-4 text-[#2a9d8f] dark:text-[#1DCD9F]" />
+                  <span className="font-semibold text-slate-900 dark:text-white">{item.period}</span>
+                  <span className="text-slate-500 dark:text-slate-400">Hands-on</span>
                 </div>
               </div>
 
               {/* Core Focus Narrative */}
-              <p className="text-slate-700 text-base leading-relaxed mb-6 font-normal">
+              <p className="text-slate-700 dark:text-slate-300 text-base leading-relaxed mb-6 font-normal">
                 {item.description}
               </p>
 
               {/* Specific Bullet Points */}
               <div className="space-y-3 mb-8">
-                <h4 className="text-xs uppercase tracking-wider font-mono text-[#2a9d8f] flex items-center gap-2 font-semibold">
-                  <Layers className="w-3.5 h-3.5 text-[#2a9d8f]" />
+                <h4 className="text-xs uppercase tracking-wider font-mono text-[#2a9d8f] dark:text-[#1DCD9F] flex items-center gap-2 font-semibold">
+                  <Layers className="w-3.5 h-3.5 text-[#2a9d8f] dark:text-[#1DCD9F]" />
                   Key Responsibilities & Deliverables:
                 </h4>
                 <div className="grid grid-cols-1 gap-3">
                   {item.highlights.map((highlight, idx) => (
-                    <div key={idx} className="flex items-start gap-3 text-sm text-slate-700">
-                      <CheckCircle2 className="w-4 h-4 text-[#2a9d8f] mt-0.5 shrink-0" />
+                    <div key={idx} className="flex items-start gap-3 text-sm text-slate-700 dark:text-slate-300">
+                      <CheckCircle2 className="w-4 h-4 text-[#2a9d8f] dark:text-[#1DCD9F] mt-0.5 shrink-0" />
                       <span className="leading-relaxed">{highlight}</span>
                     </div>
                   ))}
@@ -139,15 +139,15 @@ export default function Experience() {
               </div>
 
               {/* Tech Stack Chips */}
-              <div className="pt-6 border-t border-slate-200">
-                <div className="text-xs uppercase tracking-wider font-mono text-slate-500 mb-3 font-medium">
+              <div className="pt-6 border-t border-slate-200 dark:border-slate-800">
+                <div className="text-xs uppercase tracking-wider font-mono text-slate-500 dark:text-slate-400 mb-3 font-medium">
                   Applied Technologies:
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {item.technologies.map((tech) => (
                     <span
                       key={tech}
-                      className="px-3 py-1 text-xs font-mono rounded-lg bg-slate-50 text-slate-700 border border-slate-200 hover:border-[#2a9d8f] hover:text-[#2a9d8f] transition-colors"
+                      className="px-3 py-1 text-xs font-mono rounded-lg bg-slate-50 dark:bg-slate-950/70 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-[#2a9d8f] dark:hover:border-[#1DCD9F] hover:text-[#2a9d8f] dark:hover:text-[#1DCD9F] transition-colors"
                     >
                       {tech}
                     </span>

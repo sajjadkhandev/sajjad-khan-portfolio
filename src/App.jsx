@@ -12,7 +12,7 @@ import FloatingActions from './components/FloatingActions';
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-[#ffffff] text-slate-900 flex flex-col font-sans selection:bg-[#2a9d8f]/20 selection:text-[#2a9d8f] relative overflow-x-hidden">
+    <div className="min-h-screen bg-[#ffffff] dark:bg-[#070b14] text-slate-900 dark:text-slate-100 flex flex-col font-sans selection:bg-[#2a9d8f]/20 selection:text-[#2a9d8f] dark:selection:bg-[#1DCD9F]/25 dark:selection:text-[#1DCD9F] relative overflow-x-hidden transition-colors duration-300">
       {/* Animated Futuristic Background: Particles, Orbs & Subtle Grid */}
       <AnimatedBackground />
 

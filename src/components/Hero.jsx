@@ -155,13 +155,13 @@ export default function Hero() {
         aria-hidden="true"
         className="hidden xl:block absolute left-8 lg:left-16 top-1/3 pointer-events-none z-10 will-change-transform"
       >
-        <div className="animate-float-1 flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-white/90 border border-slate-200/90 shadow-lg shadow-slate-200/50 backdrop-blur-xl">
-          <div className="p-1.5 rounded-lg bg-teal-50 text-[#2a9d8f]">
-            <Atom className="w-5 h-5 text-[#2a9d8f] animate-spin" style={{ animationDuration: '10s' }} />
+        <div className="animate-float-1 flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-white/90 dark:bg-slate-900/85 border border-slate-200/90 dark:border-slate-800 shadow-lg shadow-slate-200/50 dark:shadow-black/40 backdrop-blur-xl">
+          <div className="p-1.5 rounded-lg bg-teal-50 dark:bg-[#1DCD9F]/10 text-[#2a9d8f] dark:text-[#1DCD9F]">
+            <Atom className="w-5 h-5 text-[#2a9d8f] dark:text-[#1DCD9F] animate-spin" style={{ animationDuration: '10s' }} />
           </div>
           <div>
-            <div className="text-xs font-bold text-slate-900 font-mono">React.js</div>
-            <div className="text-[10px] text-slate-500 font-mono">Dynamic Frontend</div>
+            <div className="text-xs font-bold text-slate-900 dark:text-white font-mono">React.js</div>
+            <div className="text-[10px] text-slate-500 dark:text-slate-400 font-mono">Dynamic Frontend</div>
           </div>
         </div>
       </div>
@@ -171,13 +171,13 @@ export default function Hero() {
         aria-hidden="true"
         className="hidden xl:block absolute right-8 lg:right-16 top-1/3 pointer-events-none z-10 will-change-transform"
       >
-        <div className="animate-float-2 flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-white/90 border border-slate-200/90 shadow-lg shadow-slate-200/50 backdrop-blur-xl">
-          <div className="p-1.5 rounded-lg bg-teal-50 text-[#2a9d8f]">
-            <Database className="w-5 h-5 text-[#2a9d8f]" />
+        <div className="animate-float-2 flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-white/90 dark:bg-slate-900/85 border border-slate-200/90 dark:border-slate-800 shadow-lg shadow-slate-200/50 dark:shadow-black/40 backdrop-blur-xl">
+          <div className="p-1.5 rounded-lg bg-teal-50 dark:bg-[#1DCD9F]/10 text-[#2a9d8f] dark:text-[#1DCD9F]">
+            <Database className="w-5 h-5 text-[#2a9d8f] dark:text-[#1DCD9F]" />
           </div>
           <div>
-            <div className="text-xs font-bold text-slate-900 font-mono">MongoDB</div>
-            <div className="text-[10px] text-slate-500 font-mono">NoSQL & Aggregations</div>
+            <div className="text-xs font-bold text-slate-900 dark:text-white font-mono">MongoDB</div>
+            <div className="text-[10px] text-slate-500 dark:text-slate-400 font-mono">NoSQL & Aggregations</div>
           </div>
         </div>
       </div>
@@ -187,33 +187,33 @@ export default function Hero() {
         aria-hidden="true"
         className="hidden xl:block absolute right-24 bottom-10 pointer-events-none z-10 will-change-transform"
       >
-        <div className="animate-float-1 flex items-center gap-2.5 px-4 py-2 rounded-2xl bg-white/90 border border-slate-200/90 shadow-lg shadow-slate-200/50 backdrop-blur-xl">
-          <div className="p-1.5 rounded-lg bg-teal-50 text-[#2a9d8f]">
-            <Cpu className="w-4 h-4 text-[#2a9d8f]" />
+        <div className="animate-float-1 flex items-center gap-2.5 px-4 py-2 rounded-2xl bg-white/90 dark:bg-slate-900/85 border border-slate-200/90 dark:border-slate-800 shadow-lg shadow-slate-200/50 dark:shadow-black/40 backdrop-blur-xl">
+          <div className="p-1.5 rounded-lg bg-teal-50 dark:bg-[#1DCD9F]/10 text-[#2a9d8f] dark:text-[#1DCD9F]">
+            <Cpu className="w-4 h-4 text-[#2a9d8f] dark:text-[#1DCD9F]" />
           </div>
-          <div className="text-xs font-bold text-slate-900 font-mono">Node & Express</div>
+          <div className="text-xs font-bold text-slate-900 dark:text-white font-mono">Node & Express</div>
         </div>
       </div>
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10 flex flex-col items-center text-center">
         
         {/* Headline with High-Impact Typography */}
-        <h1 id="hero-heading" className="hero-headline text-4xl sm:text-6xl lg:text-7xl font-extrabold text-slate-900 tracking-tight leading-[1.1] mb-2 text-center">
+        <h1 id="hero-heading" className="hero-headline text-4xl sm:text-6xl lg:text-7xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-[1.1] mb-2 text-center">
           Hi, I'm{' '}
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#2a9d8f] via-teal-600 to-[#1bb48c] animate-gradient">
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#2a9d8f] via-teal-600 to-[#1bb48c] dark:from-[#1DCD9F] dark:via-emerald-400 dark:to-cyan-400 animate-gradient">
             {personalInfo.name}
           </span>
         </h1>
 
         {/* Subtitle with Flowing Gradient Text Effect */}
         <div className="hero-subtitle relative mb-3">
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-slate-800 text-center">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-slate-800 dark:text-slate-200 text-center">
             {personalInfo.role}
           </h2>
         </div>
 
         {/* Tagline */}
-        <p className="hero-tagline text-base sm:text-lg text-slate-600 max-w-2xl sm:max-w-3xl mx-auto leading-relaxed mb-6 font-normal text-center">
+        <p className="hero-tagline text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl sm:max-w-3xl mx-auto leading-relaxed mb-6 font-normal text-center">
           {personalInfo.tagline}
         </p>
 
@@ -222,7 +222,7 @@ export default function Hero() {
           <a
             href="#projects"
             onClick={(e) => handleSmoothScroll(e, '#projects')}
-            className="hero-cta group relative inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl font-extrabold text-xs text-white bg-gradient-to-r from-[#2a9d8f] to-[#1DCD9F] hover:brightness-105 shadow-lg shadow-[#2a9d8f]/30 hover:shadow-xl hover:shadow-[#2a9d8f]/40 transition-all duration-300 hover:scale-105 active:scale-95 w-full sm:w-auto overflow-hidden cursor-pointer"
+            className="hero-cta group relative inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl font-extrabold text-xs text-white bg-gradient-to-r from-[#2a9d8f] to-[#1DCD9F] hover:brightness-105 shadow-lg shadow-[#2a9d8f]/30 hover:shadow-xl hover:shadow-[#1DCD9F]/35 transition-all duration-300 hover:scale-105 active:scale-95 w-full sm:w-auto overflow-hidden cursor-pointer"
           >
             <span className="absolute inset-0 w-1/2 h-full bg-gradient-to-r from-transparent via-white/25 to-transparent pointer-events-none animate-shine" />
             <span className="relative z-10">Explore My Work</span>
@@ -232,41 +232,41 @@ export default function Hero() {
           <a
             href="#contact"
             onClick={(e) => handleSmoothScroll(e, '#contact')}
-            className="hero-cta inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl font-semibold text-xs text-slate-800 hover:text-[#2a9d8f] bg-white hover:bg-slate-50 border border-slate-200/90 hover:border-[#2a9d8f]/60 transition-all duration-300 shadow-sm backdrop-blur-md hover:scale-105 active:scale-95 w-full sm:w-auto cursor-pointer"
+            className="hero-cta inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl font-semibold text-xs text-slate-800 dark:text-slate-100 hover:text-[#2a9d8f] dark:hover:text-[#1DCD9F] bg-white dark:bg-slate-900/80 hover:bg-slate-50 dark:hover:bg-slate-800 border border-slate-200/90 dark:border-slate-700/80 hover:border-[#2a9d8f]/60 dark:hover:border-[#1DCD9F]/60 transition-all duration-300 shadow-sm backdrop-blur-md hover:scale-105 active:scale-95 w-full sm:w-auto cursor-pointer"
           >
-            <Mail className="w-4 h-4 text-[#2a9d8f]" />
+            <Mail className="w-4 h-4 text-[#2a9d8f] dark:text-[#1DCD9F]" />
             <span>Get In Touch</span>
           </a>
         </div>
 
         {/* Live Credibility Stats Bar with GSAP animated counter */}
-        <div ref={statsRef} className="mt-8 sm:mt-10 pt-5 sm:pt-6 border-t border-slate-200/80 grid grid-cols-2 sm:grid-cols-4 gap-3.5 sm:gap-4 w-full max-w-3xl">
-          <div className="hero-stat-card flex flex-col items-center p-3.5 rounded-2xl bg-white/90 border border-slate-200/90 backdrop-blur-xl hover:border-[#2a9d8f]/60 hover:-translate-y-1 transition-all shadow-sm group">
-            <span className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight group-hover:text-[#2a9d8f] transition-colors">
-              {counter1}<span className="text-[#2a9d8f]">+</span>
+        <div ref={statsRef} className="mt-8 sm:mt-10 pt-5 sm:pt-6 border-t border-slate-200/80 dark:border-slate-800/80 grid grid-cols-2 sm:grid-cols-4 gap-3.5 sm:gap-4 w-full max-w-3xl">
+          <div className="hero-stat-card flex flex-col items-center p-3.5 rounded-2xl bg-white/90 dark:bg-slate-900/75 border border-slate-200/90 dark:border-slate-800/90 backdrop-blur-xl hover:border-[#2a9d8f]/60 dark:hover:border-[#1DCD9F]/60 hover:-translate-y-1 transition-all shadow-sm dark:shadow-black/30 group">
+            <span className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight group-hover:text-[#2a9d8f] dark:group-hover:text-[#1DCD9F] transition-colors">
+              {counter1}<span className="text-[#2a9d8f] dark:text-[#1DCD9F]">+</span>
             </span>
-            <span className="text-[11px] font-mono text-slate-500 uppercase tracking-wider mt-1">Year Experience</span>
+            <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400 uppercase tracking-wider mt-1">Year Experience</span>
           </div>
 
-          <div className="hero-stat-card flex flex-col items-center p-3.5 rounded-2xl bg-white/90 border border-slate-200/90 backdrop-blur-xl hover:border-[#2a9d8f]/60 hover:-translate-y-1 transition-all shadow-sm group">
-            <span className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight group-hover:text-[#2a9d8f] transition-colors">
-              {counter2}<span className="text-[#2a9d8f]">+</span>
+          <div className="hero-stat-card flex flex-col items-center p-3.5 rounded-2xl bg-white/90 dark:bg-slate-900/75 border border-slate-200/90 dark:border-slate-800/90 backdrop-blur-xl hover:border-[#2a9d8f]/60 dark:hover:border-[#1DCD9F]/60 hover:-translate-y-1 transition-all shadow-sm dark:shadow-black/30 group">
+            <span className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight group-hover:text-[#2a9d8f] dark:group-hover:text-[#1DCD9F] transition-colors">
+              {counter2}<span className="text-[#2a9d8f] dark:text-[#1DCD9F]">+</span>
             </span>
-            <span className="text-[11px] font-mono text-slate-500 uppercase tracking-wider mt-1">MERN Projects</span>
+            <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400 uppercase tracking-wider mt-1">MERN Projects</span>
           </div>
 
-          <div className="hero-stat-card flex flex-col items-center p-3.5 rounded-2xl bg-white/90 border border-slate-200/90 backdrop-blur-xl hover:border-[#2a9d8f]/60 hover:-translate-y-1 transition-all shadow-sm group">
-            <span className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight group-hover:text-[#2a9d8f] transition-colors">
-              {counter3}<span className="text-[#2a9d8f]">%</span>
+          <div className="hero-stat-card flex flex-col items-center p-3.5 rounded-2xl bg-white/90 dark:bg-slate-900/75 border border-slate-200/90 dark:border-slate-800/90 backdrop-blur-xl hover:border-[#2a9d8f]/60 dark:hover:border-[#1DCD9F]/60 hover:-translate-y-1 transition-all shadow-sm dark:shadow-black/30 group">
+            <span className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight group-hover:text-[#2a9d8f] dark:group-hover:text-[#1DCD9F] transition-colors">
+              {counter3}<span className="text-[#2a9d8f] dark:text-[#1DCD9F]">%</span>
             </span>
-            <span className="text-[11px] font-mono text-slate-500 uppercase tracking-wider mt-1">Responsive Code</span>
+            <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400 uppercase tracking-wider mt-1">Responsive Code</span>
           </div>
 
-          <div className="hero-stat-card flex flex-col items-center p-3.5 rounded-2xl bg-white/90 border border-slate-200/90 backdrop-blur-xl hover:border-[#2a9d8f]/60 hover:-translate-y-1 transition-all shadow-sm group">
-            <span className="text-2xl sm:text-3xl font-extrabold text-[#2a9d8f] tracking-tight group-hover:text-teal-600 transition-colors">
+          <div className="hero-stat-card flex flex-col items-center p-3.5 rounded-2xl bg-white/90 dark:bg-slate-900/75 border border-slate-200/90 dark:border-slate-800/90 backdrop-blur-xl hover:border-[#2a9d8f]/60 dark:hover:border-[#1DCD9F]/60 hover:-translate-y-1 transition-all shadow-sm dark:shadow-black/30 group">
+            <span className="text-2xl sm:text-3xl font-extrabold text-[#2a9d8f] dark:text-[#1DCD9F] tracking-tight group-hover:text-teal-600 dark:group-hover:text-cyan-400 transition-colors">
               MERN
             </span>
-            <span className="text-[11px] font-mono text-slate-500 uppercase tracking-wider mt-1">Stack Focus</span>
+            <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400 uppercase tracking-wider mt-1">Stack Focus</span>
           </div>
         </div>
 

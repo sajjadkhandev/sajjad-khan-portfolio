@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Menu, X, Send } from 'lucide-react';
+import { Menu, X, Send, Sun, Moon } from 'lucide-react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { navLinks, personalInfo } from '../data/portfolioData';
@@ -8,7 +8,27 @@ export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
+  const [isDark, setIsDark] = useState(() => {
+    if (typeof document !== 'undefined') {
+      return document.documentElement.classList.contains('dark');
+    }
+    return true;
+  });
   const navRef = useRef(null);
+
+  const toggleTheme = () => {
+    const nextDark = !isDark;
+    setIsDark(nextDark);
+    const theme = nextDark ? 'dark' : 'light';
+    document.documentElement.classList.toggle('dark', nextDark);
+    const meta = document.querySelector('meta[name="color-scheme"]');
+    if (meta) meta.content = theme;
+    try {
+      localStorage.setItem('portfolio-theme', theme);
+    } catch {
+      // Ignore storage errors in restricted environments
+    }
+  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -69,14 +89,14 @@ export default function Navbar() {
       ref={navRef}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
-          ? 'bg-white/85 backdrop-blur-xl border-b border-slate-200/80 shadow-md shadow-slate-200/40 py-3.5'
+          ? 'bg-white/85 dark:bg-slate-950/85 backdrop-blur-xl border-b border-slate-200/80 dark:border-slate-800/80 shadow-md shadow-slate-200/40 dark:shadow-black/30 py-3.5'
           : 'bg-transparent py-5'
       }`}
     >
       {/* Compositor-only scroll progress indicator */}
       <div
         aria-hidden="true"
-        className="scroll-progress-bar absolute top-0 left-0 right-0 h-[2.5px] bg-gradient-to-r from-[#2a9d8f] via-[#1DCD9F] to-[#2a9d8f] origin-left scale-x-0 pointer-events-none"
+        className="scroll-progress-bar absolute top-0 left-0 right-0 h-[2.5px] bg-gradient-to-r from-[#2a9d8f] via-[#1DCD9F] to-cyan-400 origin-left scale-x-0 pointer-events-none"
       />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
@@ -84,24 +104,24 @@ export default function Navbar() {
           <a
             href="#home"
             onClick={(e) => handleNavClick(e, '#home')}
-            className="group flex items-center gap-3 text-slate-900 hover:text-[#2a9d8f] transition-colors"
+            className="group flex items-center gap-3 text-slate-900 dark:text-white hover:text-[#2a9d8f] dark:hover:text-[#1DCD9F] transition-colors"
           >
-            <div className="relative flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-[#2a9d8f] to-[#1DCD9F] text-white font-mono font-extrabold text-sm shadow-md shadow-[#2a9d8f]/25 group-hover:scale-105 group-hover:shadow-[0_0_20px_rgba(42,157,143,0.4)] transition-all duration-300">
+            <div className="relative flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-[#2a9d8f] to-[#1DCD9F] text-white font-mono font-extrabold text-sm shadow-md shadow-[#2a9d8f]/25 group-hover:scale-105 group-hover:shadow-[0_0_20px_rgba(29,205,159,0.45)] transition-all duration-300">
               <span>SK</span>
             </div>
             <div className="flex flex-col">
-              <span className="font-bold text-lg tracking-tight flex items-center gap-1.5 text-slate-900">
+              <span className="font-bold text-lg tracking-tight flex items-center gap-1.5 text-slate-900 dark:text-white">
                 {personalInfo.name}
-                <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#2a9d8f]"></span>
+                <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#2a9d8f] dark:bg-[#1DCD9F]"></span>
               </span>
-              <span className="text-xs text-[#2a9d8f] font-mono tracking-wider -mt-0.5 font-semibold">
+              <span className="text-xs text-[#2a9d8f] dark:text-[#1DCD9F] font-mono tracking-wider -mt-0.5 font-semibold">
                 MERN DEVELOPER
               </span>
             </div>
           </a>
 
           {/* Desktop Navigation Links */}
-          <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-1 bg-white/80 p-1.5 rounded-full border border-slate-200/80 shadow-sm backdrop-blur-md">
+          <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-1 bg-white/80 dark:bg-slate-900/75 p-1.5 rounded-full border border-slate-200/80 dark:border-slate-800 shadow-sm backdrop-blur-md">
             {navLinks.map((link) => {
               const isActive = activeSection === link.href.substring(1);
               return (
@@ -111,8 +131,8 @@ export default function Navbar() {
                   onClick={(e) => handleNavClick(e, link.href)}
                   className={`nav-item-link relative px-4 py-1.5 text-sm font-medium rounded-full transition-all duration-200 ${
                     isActive
-                      ? 'text-[#2a9d8f] bg-slate-100 border border-[#2a9d8f]/30 shadow-xs font-semibold'
-                      : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
+                      ? 'text-[#2a9d8f] dark:text-[#1DCD9F] bg-slate-100 dark:bg-slate-800/90 border border-[#2a9d8f]/30 dark:border-[#1DCD9F]/40 shadow-xs font-semibold'
+                      : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-slate-800/50'
                   }`}
                 >
                   {link.name}
@@ -121,8 +141,18 @@ export default function Navbar() {
             })}
           </nav>
 
-          {/* Right Action / Contact CTA */}
-          <div className="hidden md:flex items-center gap-3">
+          {/* Right Action: Theme Toggle & Contact CTA */}
+          <div className="hidden md:flex items-center gap-2.5">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
+              title={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+              className="p-2 rounded-xl bg-white/90 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-amber-300 hover:border-[#2a9d8f]/60 dark:hover:border-[#1DCD9F]/60 hover:scale-105 active:scale-95 transition-all cursor-pointer shadow-xs"
+            >
+              {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4 text-[#2a9d8f]" />}
+            </button>
+
             <a
               href="#contact"
               onClick={(e) => handleNavClick(e, '#contact')}
@@ -133,17 +163,25 @@ export default function Navbar() {
             </a>
           </div>
 
-          {/* Mobile Hamburger Button */}
+          {/* Mobile Theme Toggle & Hamburger Button */}
           <div className="flex md:hidden items-center gap-2">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
+              className="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-amber-300 hover:border-[#2a9d8f]/50 transition-colors shadow-xs"
+            >
+              {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4 text-[#2a9d8f]" />}
+            </button>
             <button
               type="button"
               onClick={() => setIsOpen(!isOpen)}
               aria-label="Toggle Navigation Menu"
               aria-expanded={isOpen}
               aria-controls="mobile-navigation"
-              className="p-2.5 rounded-xl bg-white border border-slate-200 text-slate-800 hover:text-[#2a9d8f] hover:border-[#2a9d8f]/50 transition-colors focus:outline-none focus:ring-2 focus:ring-[#2a9d8f]/40 shadow-xs"
+              className="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-100 hover:text-[#2a9d8f] dark:hover:text-[#1DCD9F] hover:border-[#2a9d8f]/50 transition-colors focus:outline-none focus:ring-2 focus:ring-[#2a9d8f]/40 shadow-xs"
             >
-              {isOpen ? <X className="w-5 h-5 text-[#2a9d8f]" /> : <Menu className="w-5 h-5 text-slate-800" />}
+              {isOpen ? <X className="w-5 h-5 text-[#2a9d8f] dark:text-[#1DCD9F]" /> : <Menu className="w-5 h-5 text-slate-800 dark:text-slate-100" />}
             </button>
           </div>
         </div>
@@ -151,7 +189,7 @@ export default function Navbar() {
 
       {/* Mobile Drawer Menu */}
       {isOpen && (
-        <nav id="mobile-navigation" aria-label="Mobile navigation" className="md:hidden bg-white/95 border-b border-slate-200 shadow-xl backdrop-blur-xl animate-fade-in-up">
+        <nav id="mobile-navigation" aria-label="Mobile navigation" className="md:hidden bg-white/95 dark:bg-slate-950/95 border-b border-slate-200 dark:border-slate-800 shadow-xl backdrop-blur-xl animate-fade-in-up">
           <div className="px-4 pt-2 pb-6 space-y-2">
             {navLinks.map((link) => {
               const isActive = activeSection === link.href.substring(1);
@@ -162,8 +200,8 @@ export default function Navbar() {
                   onClick={(e) => handleNavClick(e, link.href)}
                   className={`block px-4 py-2.5 rounded-xl text-base font-medium transition-colors ${
                     isActive
-                      ? 'text-[#2a9d8f] bg-slate-100 font-semibold'
-                      : 'text-slate-700 hover:text-[#2a9d8f] hover:bg-slate-50'
+                      ? 'text-[#2a9d8f] dark:text-[#1DCD9F] bg-slate-100 dark:bg-slate-800 font-semibold'
+                      : 'text-slate-700 dark:text-slate-300 hover:text-[#2a9d8f] dark:hover:text-[#1DCD9F] hover:bg-slate-50 dark:hover:bg-slate-900'
                   }`}
                 >
                   {link.name}

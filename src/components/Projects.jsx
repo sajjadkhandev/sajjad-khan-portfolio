@@ -59,16 +59,16 @@ export default function Projects() {
         
         {/* Section Header */}
         <AnimatedSection className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-50 border border-teal-200 text-[#2a9d8f] text-xs font-mono font-semibold mb-4 shadow-xs">
-            <FolderGit2 className="w-3.5 h-3.5 text-[#2a9d8f]" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-50 dark:bg-[#1DCD9F]/10 border border-teal-200 dark:border-[#1DCD9F]/30 text-[#2a9d8f] dark:text-[#1DCD9F] text-xs font-mono font-semibold mb-4 shadow-xs">
+            <FolderGit2 className="w-3.5 h-3.5 text-[#2a9d8f] dark:text-[#1DCD9F]" />
             <span>MERN STACK CASE STUDIES</span>
           </div>
 
-          <h2 id="projects-heading" className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight mb-4">
-            Featured <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#2a9d8f] via-teal-600 to-[#1bb48c]">Projects</span>
+          <h2 id="projects-heading" className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-4">
+            Featured <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#2a9d8f] via-teal-600 to-[#1bb48c] dark:from-[#1DCD9F] dark:via-emerald-400 dark:to-cyan-400">Projects</span>
           </h2>
 
-          <p className="text-slate-600 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto">
+          <p className="text-slate-600 dark:text-slate-400 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto">
             Explore 3 production-ready web applications built with React.js, Node.js, Express.js, and MongoDB, demonstrating clean full-stack architecture.
           </p>
 
@@ -83,7 +83,7 @@ export default function Projects() {
                 className={`px-4 py-2 rounded-xl text-xs font-mono font-medium transition-all duration-200 cursor-pointer ${
                   activeFilter === category
                     ? 'bg-gradient-to-r from-[#2a9d8f] to-[#1DCD9F] text-white font-extrabold shadow-md shadow-[#2a9d8f]/25 border border-transparent scale-105'
-                    : 'bg-white text-slate-700 hover:text-slate-900 border border-slate-200 hover:border-[#2a9d8f]/50 shadow-xs hover:scale-102'
+                    : 'bg-white dark:bg-slate-900/80 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-slate-800 hover:border-[#2a9d8f]/50 dark:hover:border-[#1DCD9F]/50 shadow-xs hover:scale-102'
                 }`}
               >
                 {category}
@@ -100,54 +100,54 @@ export default function Projects() {
               className="project-card-item flex will-change-transform"
             >
               <article
-                className={`w-full group relative rounded-3xl bg-white/90 border border-slate-200/90 p-6 sm:p-7 backdrop-blur-2xl transition-all duration-300 hover:border-[#2a9d8f]/70 hover:-translate-y-2.5 hover:shadow-xl hover:shadow-slate-200/60 flex flex-col justify-between overflow-hidden shadow-md shadow-slate-200/50`}
+                className={`w-full group relative rounded-3xl bg-white/90 dark:bg-slate-900/75 border border-slate-200/90 dark:border-slate-800/90 p-6 sm:p-7 backdrop-blur-2xl transition-all duration-300 hover:border-[#2a9d8f]/70 dark:hover:border-[#1DCD9F]/60 hover:-translate-y-2.5 hover:shadow-xl hover:shadow-slate-200/60 dark:hover:shadow-black/40 flex flex-col justify-between overflow-hidden shadow-md shadow-slate-200/50 dark:shadow-black/30`}
               >
                 {/* Subtle top card gradient banner */}
                 <div
-                  className={`absolute inset-x-0 top-0 h-32 bg-gradient-to-b ${project.accentColor} opacity-20 group-hover:opacity-40 transition-opacity duration-300 pointer-events-none`}
+                  className={`absolute inset-x-0 top-0 h-32 bg-gradient-to-b ${project.accentColor} opacity-20 group-hover:opacity-45 transition-opacity duration-300 pointer-events-none`}
                 />
 
                 <div className="relative z-10">
                   {/* Project Status & Category Row */}
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-teal-50 border border-teal-200/90 text-[#2a9d8f] text-[11px] font-mono font-semibold">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-teal-50 dark:bg-[#1DCD9F]/10 border border-teal-200/90 dark:border-[#1DCD9F]/30 text-[#2a9d8f] dark:text-[#1DCD9F] text-[11px] font-mono font-semibold">
                       {project.liveUrl && (
                         <span className="relative flex h-2 w-2">
                           <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#1DCD9F] opacity-75"></span>
-                          <span className="relative inline-flex rounded-full h-2 w-2 bg-[#2a9d8f]"></span>
+                          <span className="relative inline-flex rounded-full h-2 w-2 bg-[#2a9d8f] dark:bg-[#1DCD9F]"></span>
                         </span>
                       )}
                       {project.badge}
                     </span>
-                    <span className="text-[11px] font-mono text-slate-500 bg-slate-100/90 border border-slate-200 px-2.5 py-0.5 rounded-md">
+                    <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400 bg-slate-100/90 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 px-2.5 py-0.5 rounded-md">
                       {project.category}
                     </span>
                   </div>
 
                   {/* Project Title */}
-                  <h3 className="text-xl font-bold text-slate-900 tracking-tight mb-2 group-hover:text-[#2a9d8f] transition-colors">
+                  <h3 className="text-xl font-bold text-slate-900 dark:text-white tracking-tight mb-2 group-hover:text-[#2a9d8f] dark:group-hover:text-[#1DCD9F] transition-colors">
                     {project.title}
                   </h3>
 
                   {/* Project Tagline */}
-                  <p className="text-xs font-mono text-[#2a9d8f] mb-4 font-semibold">
+                  <p className="text-xs font-mono text-[#2a9d8f] dark:text-[#1DCD9F] mb-4 font-semibold">
                     {project.tagline}
                   </p>
 
                   {/* Full Description */}
-                  <p className="text-sm text-slate-700 leading-relaxed mb-6">
+                  <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed mb-6">
                     {project.description}
                   </p>
 
                   {/* Key Technical Highlights */}
-                  <div className="space-y-2.5 mb-6 p-4 rounded-2xl bg-slate-50 border border-slate-200">
-                    <div className="text-[11px] font-mono uppercase tracking-wider text-[#2a9d8f] flex items-center gap-1.5 mb-2 font-semibold">
-                      <Layers className="w-3.5 h-3.5 text-[#2a9d8f]" />
+                  <div className="space-y-2.5 mb-6 p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800">
+                    <div className="text-[11px] font-mono uppercase tracking-wider text-[#2a9d8f] dark:text-[#1DCD9F] flex items-center gap-1.5 mb-2 font-semibold">
+                      <Layers className="w-3.5 h-3.5 text-[#2a9d8f] dark:text-[#1DCD9F]" />
                       Key Deliverables & Specs:
                     </div>
                     {project.highlights.map((highlight, idx) => (
-                      <div key={idx} className="flex items-start gap-2.5 text-xs text-slate-700">
-                        <CheckCircle2 className="w-4 h-4 text-[#2a9d8f] shrink-0 mt-0.5" />
+                      <div key={idx} className="flex items-start gap-2.5 text-xs text-slate-700 dark:text-slate-300">
+                        <CheckCircle2 className="w-4 h-4 text-[#2a9d8f] dark:text-[#1DCD9F] shrink-0 mt-0.5" />
                         <span className="leading-relaxed">{highlight}</span>
                       </div>
                     ))}
@@ -155,14 +155,14 @@ export default function Projects() {
 
                   {/* Tech Stack Pills */}
                   <div className="mb-6">
-                    <div className="text-[11px] font-mono uppercase tracking-wider text-slate-500 mb-2 font-medium">
+                    <div className="text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2 font-medium">
                       Technologies Applied:
                     </div>
                     <div className="flex flex-wrap gap-2">
                       {project.technologies.map((tech) => (
                         <span
                           key={tech}
-                          className="px-2.5 py-1 text-xs font-mono rounded-lg bg-slate-100 text-slate-700 border border-slate-200 group-hover:border-[#2a9d8f]/50 transition-colors"
+                          className="px-2.5 py-1 text-xs font-mono rounded-lg bg-slate-100 dark:bg-slate-950/70 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 group-hover:border-[#2a9d8f]/50 dark:group-hover:border-[#1DCD9F]/40 transition-colors"
                         >
                           {tech}
                         </span>
@@ -172,7 +172,7 @@ export default function Projects() {
                 </div>
 
                 {/* Action Buttons (Live Demo & Source Code) */}
-                <div className="relative z-10 pt-5 border-t border-slate-200 flex flex-wrap items-center gap-3">
+                <div className="relative z-10 pt-5 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center gap-3">
                   {project.liveUrl ? (
                     <a
                       href={project.liveUrl}
@@ -202,9 +202,9 @@ export default function Projects() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`Source code for ${project.title} on GitHub`}
-                    className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-xs text-slate-700 bg-slate-100 hover:bg-slate-200/80 border border-slate-200 hover:border-[#2a9d8f]/60 hover:text-[#2a9d8f] transition-all duration-200 active:scale-95 shadow-xs"
+                    className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-xs text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200/80 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-[#2a9d8f]/60 dark:hover:border-[#1DCD9F]/60 hover:text-[#2a9d8f] dark:hover:text-[#1DCD9F] transition-all duration-200 active:scale-95 shadow-xs"
                   >
-                    <GithubIcon className="w-3.5 h-3.5 text-slate-700" />
+                    <GithubIcon className="w-3.5 h-3.5 text-slate-700 dark:text-slate-200" />
                     <span>Source Code</span>
                   </a>
                 </div>
@@ -216,13 +216,13 @@ export default function Projects() {
 
         {/* Bottom CTA Card */}
         <AnimatedSection delay={200}>
-          <div className="mt-16 p-8 rounded-3xl bg-white/90 border border-slate-200/90 backdrop-blur-xl text-center relative overflow-hidden shadow-lg shadow-slate-200/50 hover:border-[#2a9d8f]/50 transition-all duration-300">
-            <div className="absolute inset-0 bg-tech-grid-light opacity-50 pointer-events-none" />
+          <div className="mt-14 p-8 rounded-3xl bg-white/90 dark:bg-slate-900/75 border border-slate-200/90 dark:border-slate-800/90 backdrop-blur-xl text-center relative overflow-hidden shadow-lg shadow-slate-200/50 dark:shadow-black/30 hover:border-[#2a9d8f]/50 dark:hover:border-[#1DCD9F]/50 transition-all duration-300">
+            <div className="absolute inset-0 bg-tech-grid-light opacity-50 dark:opacity-25 pointer-events-none" />
             <div className="relative z-10 max-w-2xl mx-auto">
-              <h3 className="text-xl sm:text-2xl font-bold text-slate-900 mb-3">
+              <h3 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mb-3">
                 Need a Custom Full-Stack Web Application?
               </h3>
-              <p className="text-sm text-slate-600 mb-6">
+              <p className="text-sm text-slate-600 dark:text-slate-400 mb-6">
                 I develop performant React frontends connected to robust Express & MongoDB backends. Let's discuss your product roadmap.
               </p>
               <a

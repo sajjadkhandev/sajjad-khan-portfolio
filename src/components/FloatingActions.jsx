@@ -61,7 +61,7 @@ export default function FloatingActions() {
       <button
         onClick={scrollToTop}
         aria-label="Scroll to top"
-        className={`pointer-events-auto p-3 rounded-full bg-white/95 hover:bg-slate-50 text-slate-700 hover:text-[#2a9d8f] border border-slate-200/90 hover:border-[#2a9d8f]/50 shadow-xl shadow-slate-300/40 backdrop-blur-xl transition-all duration-300 hover:scale-110 active:scale-95 cursor-pointer ${
+        className={`pointer-events-auto p-3 rounded-full bg-white/95 dark:bg-slate-900/90 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 hover:text-[#2a9d8f] dark:hover:text-[#1DCD9F] border border-slate-200/90 dark:border-slate-700/90 hover:border-[#2a9d8f]/50 dark:hover:border-[#1DCD9F]/60 shadow-xl shadow-slate-300/40 dark:shadow-black/40 backdrop-blur-xl transition-all duration-300 hover:scale-110 active:scale-95 cursor-pointer ${
           showScrollTop
             ? 'opacity-100 translate-y-0'
             : 'opacity-0 translate-y-4 pointer-events-none'
