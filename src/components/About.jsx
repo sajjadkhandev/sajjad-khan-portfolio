@@ -6,20 +6,20 @@ import AnimatedSection from './AnimatedSection';
 export default function About() {
   const pillars = [
     {
-      title: "Clean Architecture",
-      desc: "Structuring applications with modular components, separation of concerns, and maintainable directories that scale comfortably.",
+      title: "Clean & Maintainable Code",
+      desc: "Websites built neatly so future updates, new features, and fixes are quick and affordable.",
       icon: Code,
       accent: "text-[#2a9d8f] dark:text-[#1DCD9F] bg-teal-50 dark:bg-[#1DCD9F]/10 border-teal-200 dark:border-[#1DCD9F]/30"
     },
     {
-      title: "Performant APIs & Data",
-      desc: "Constructing reliable REST endpoints with Express.js and designing logical MongoDB schemas optimized for clean data flow.",
+      title: "Secure Backend & Database",
+      desc: "Reliable servers and databases that handle user accounts, bookings, and business data safely.",
       icon: Cpu,
       accent: "text-[#2a9d8f] dark:text-[#1DCD9F] bg-teal-50 dark:bg-[#1DCD9F]/10 border-teal-200 dark:border-[#1DCD9F]/30"
     },
     {
-      title: "Responsive & Modern UIs",
-      desc: "Delivering mobile-first, high-fidelity interfaces using React.js and Tailwind CSS with obsessive attention to responsiveness.",
+      title: "Mobile-First User Design",
+      desc: "Clean, modern layouts that look sharp and load fast on every phone, tablet, and computer.",
       icon: Zap,
       accent: "text-[#2a9d8f] dark:text-[#1DCD9F] bg-teal-50 dark:bg-[#1DCD9F]/10 border-teal-200 dark:border-[#1DCD9F]/30"
     }
@@ -35,7 +35,7 @@ export default function About() {
             About <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#2a9d8f] via-teal-600 to-[#1bb48c] dark:from-[#1DCD9F] dark:via-emerald-400 dark:to-cyan-400">Me</span>
           </h2>
           <p className="text-slate-600 dark:text-slate-400 text-base sm:text-lg leading-relaxed">
-            A developer dedicated to building functional, scalable, and responsive digital products.
+            I build reliable, easy-to-use websites that solve real business problems.
           </p>
         </AnimatedSection>
 
@@ -59,17 +59,17 @@ export default function About() {
                   />
                 </div>
                 <div>
-                  <h3 className="text-xl font-bold text-slate-900 dark:text-white tracking-tight">Full-Stack Discipline</h3>
-                  <p className="text-xs text-[#2a9d8f] dark:text-[#1DCD9F] font-mono font-semibold">Front-End to Back-End Engineering</p>
+                  <h3 className="text-xl font-bold text-slate-900 dark:text-white tracking-tight">End-to-End Web Development</h3>
+                  <p className="text-xs text-[#2a9d8f] dark:text-[#1DCD9F] font-mono font-semibold">Design, Functionality & Launch</p>
                 </div>
               </div>
 
               <div className="space-y-3 text-slate-700 dark:text-slate-300 text-base leading-relaxed">
                 <p>
-                  I am a dedicated <strong className="text-[#2a9d8f] dark:text-[#1DCD9F] font-semibold">{personalInfo.role}</strong> with <strong className="text-slate-900 dark:text-white font-semibold">~1 year</strong> of intensive hands-on experience building scalable, production-grade web applications.
+                  I am a <strong className="text-[#2a9d8f] dark:text-[#1DCD9F] font-semibold">{personalInfo.role}</strong> with <strong className="text-slate-900 dark:text-white font-semibold">~1 year</strong> of hands-on experience creating modern, responsive websites and web applications for real-world use.
                 </p>
                 <p>
-                  I bridge the gap between polished, responsive user interfaces and performant server-side APIs with clean architecture, maintainable code, and robust database design.
+                  Whether you need a business website, a booking portal, or a custom web app, I handle both the visual design your customers see and the secure backend system that powers it.
                 </p>
               </div>
 
@@ -77,15 +77,15 @@ export default function About() {
               <div className="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800 flex flex-wrap gap-3">
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 text-xs font-mono text-slate-700 dark:text-slate-300">
                   <ShieldCheck className="w-3.5 h-3.5 text-[#2a9d8f] dark:text-[#1DCD9F]" />
-                  Zero-Fluff Approach
+                  Clear Communication
                 </span>
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 text-xs font-mono text-slate-700 dark:text-slate-300">
                   <Sparkles className="w-3.5 h-3.5 text-[#2a9d8f] dark:text-[#1DCD9F]" />
-                  ~1 Year Hands-On
+                  ~1 Year Experience
                 </span>
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 text-xs font-mono text-slate-700 dark:text-slate-300">
                   <Zap className="w-3.5 h-3.5 text-[#2a9d8f] dark:text-[#1DCD9F]" />
-                  Modern Web Tech
+                  Mobile-Friendly Design
                 </span>
               </div>
             </div>

@@ -51,21 +51,21 @@ export default function AnimatedBackground() {
     let techLines = [];
 
     const initTechLines = () => {
-      // 3-4 minimal tech trace lines gliding along grid coordinates
+      // 3-4 minimal tech trace lines gliding along grid coordinates (subtle opacity)
       techLines = [
-        { type: 'h', pos: height * 0.22, speed: 0.35, length: 220, offset: 0, alpha: 0.18, color: 'rgba(42, 157, 143, ' },
-        { type: 'h', pos: height * 0.65, speed: -0.28, length: 280, offset: width * 0.5, alpha: 0.15, color: 'rgba(29, 205, 159, ' },
-        { type: 'v', pos: width * 0.18, speed: 0.30, length: 200, offset: 0, alpha: 0.16, color: 'rgba(42, 157, 143, ' },
-        { type: 'v', pos: width * 0.82, speed: -0.25, length: 240, offset: height * 0.4, alpha: 0.14, color: 'rgba(29, 205, 159, ' },
+        { type: 'h', pos: height * 0.22, speed: 0.35, length: 220, offset: 0, alpha: 0.08, color: 'rgba(42, 157, 143, ' },
+        { type: 'h', pos: height * 0.65, speed: -0.28, length: 280, offset: width * 0.5, alpha: 0.07, color: 'rgba(29, 205, 159, ' },
+        { type: 'v', pos: width * 0.18, speed: 0.30, length: 200, offset: 0, alpha: 0.08, color: 'rgba(42, 157, 143, ' },
+        { type: 'v', pos: width * 0.82, speed: -0.25, length: 240, offset: height * 0.4, alpha: 0.06, color: 'rgba(29, 205, 159, ' },
       ];
     };
 
     const createParticles = () => {
-      const particleCount = width < 640 ? 28 : width < 1024 ? 46 : 64;
+      const particleCount = width < 640 ? 22 : width < 1024 ? 36 : 48;
       particles = [];
 
       for (let i = 0; i < particleCount; i++) {
-        const baseAlpha = 0.2 + Math.random() * 0.35;
+        const baseAlpha = 0.12 + Math.random() * 0.18;
         particles.push({
           x: Math.random() * width,
           y: Math.random() * height,
@@ -282,21 +282,18 @@ export default function AnimatedBackground() {
       className="fixed inset-0 pointer-events-none -z-10 overflow-hidden bg-[#ffffff] dark:bg-[#070b14] transition-colors duration-500"
     >
       {/* Very Subtle Dot / Grid Pattern */}
-      <div className="absolute inset-0 bg-tech-grid-light opacity-60 dark:opacity-35" />
-      <div className="absolute inset-0 bg-tech-dots-light opacity-50 dark:opacity-30" />
+      <div className="absolute inset-0 bg-tech-grid-light opacity-30 dark:opacity-15" />
+      <div className="absolute inset-0 bg-tech-dots-light opacity-25 dark:opacity-15" />
 
-      {/* Ambient Floating Gradient Glow Blobs in #2a9d8f and #1DCD9F */}
-      {/* Blob 1: Persian Green Glow (Top Left) */}
-      <div className="absolute -top-32 -left-32 w-[600px] h-[600px] sm:w-[750px] sm:h-[750px] rounded-full bg-gradient-to-tr from-[#2a9d8f]/12 via-[#1DCD9F]/08 to-transparent dark:from-[#1DCD9F]/15 dark:via-[#2a9d8f]/10 blur-3xl animate-orb-float-1 pointer-events-none" />
+      {/* Subtle, Calm Ambient Glow Blobs */}
+      {/* Blob 1: Soft Teal Glow (Top Left) */}
+      <div className="absolute -top-32 -left-32 w-[550px] h-[550px] sm:w-[700px] sm:h-[700px] rounded-full bg-gradient-to-tr from-[#2a9d8f]/06 via-[#1DCD9F]/04 to-transparent dark:from-[#1DCD9F]/06 dark:via-[#2a9d8f]/04 blur-3xl animate-orb-float-1 pointer-events-none" />
 
       {/* Blob 2: Soft Mint / Cyan (Top Right) */}
-      <div className="absolute top-1/4 -right-32 w-[550px] h-[550px] sm:w-[700px] sm:h-[700px] rounded-full bg-gradient-to-bl from-[#1DCD9F]/12 via-[#2a9d8f]/08 to-transparent dark:from-cyan-500/12 dark:via-[#1DCD9F]/08 blur-3xl animate-orb-float-2 pointer-events-none" />
+      <div className="absolute top-1/4 -right-32 w-[500px] h-[500px] sm:w-[650px] sm:h-[650px] rounded-full bg-gradient-to-bl from-[#1DCD9F]/06 via-[#2a9d8f]/04 to-transparent dark:from-cyan-500/05 dark:via-[#1DCD9F]/03 blur-3xl animate-orb-float-2 pointer-events-none" />
 
-      {/* Blob 3: Vibrant Mint Glow (Bottom Center / Left) */}
-      <div className="absolute -bottom-36 left-1/3 -translate-x-1/2 w-[650px] h-[650px] sm:w-[800px] sm:h-[800px] rounded-full bg-gradient-to-t from-[#2a9d8f]/10 via-[#1DCD9F]/06 to-transparent dark:from-[#2a9d8f]/15 dark:via-[#1DCD9F]/08 blur-3xl animate-orb-float-3 pointer-events-none" />
-
-      {/* Blob 4: Soft Teal Glow (Center) */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full bg-gradient-to-r from-[#2a9d8f]/08 via-emerald-100/30 to-transparent dark:from-[#1DCD9F]/08 dark:via-cyan-500/06 dark:to-transparent blur-3xl animate-pulse-slow pointer-events-none" />
+      {/* Blob 3: Subtle Bottom Glow */}
+      <div className="absolute -bottom-36 left-1/3 -translate-x-1/2 w-[600px] h-[600px] sm:w-[750px] sm:h-[750px] rounded-full bg-gradient-to-t from-[#2a9d8f]/05 via-[#1DCD9F]/03 to-transparent dark:from-[#2a9d8f]/06 dark:via-[#1DCD9F]/03 blur-3xl animate-orb-float-3 pointer-events-none" />
 
       {/* Canvas for Particles, Mesh Connections & Animated Tech Lines */}
       <canvas

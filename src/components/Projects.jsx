@@ -61,7 +61,7 @@ export default function Projects() {
         <AnimatedSection className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-50 dark:bg-[#1DCD9F]/10 border border-teal-200 dark:border-[#1DCD9F]/30 text-[#2a9d8f] dark:text-[#1DCD9F] text-xs font-mono font-semibold mb-4 shadow-xs">
             <FolderGit2 className="w-3.5 h-3.5 text-[#2a9d8f] dark:text-[#1DCD9F]" />
-            <span>MERN STACK CASE STUDIES</span>
+            <span>LIVE WORK & CASE STUDIES</span>
           </div>
 
           <h2 id="projects-heading" className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-4">
@@ -69,7 +69,7 @@ export default function Projects() {
           </h2>
 
           <p className="text-slate-600 dark:text-slate-400 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto">
-            Explore 3 production-ready web applications built with React.js, Node.js, Express.js, and MongoDB, demonstrating clean full-stack architecture.
+            Explore 3 real-world web applications built for service bookings, event planning, and car rentals.
           </p>
 
           {/* Category Filter Pills */}
@@ -104,7 +104,7 @@ export default function Projects() {
               >
                 {/* Subtle top card gradient banner */}
                 <div
-                  className={`absolute inset-x-0 top-0 h-32 bg-gradient-to-b ${project.accentColor} opacity-20 group-hover:opacity-45 transition-opacity duration-300 pointer-events-none`}
+                  className={`absolute inset-x-0 top-0 h-32 bg-gradient-to-b ${project.accentColor} opacity-10 group-hover:opacity-25 transition-opacity duration-300 pointer-events-none`}
                 />
 
                 <div className="relative z-10">
@@ -143,7 +143,7 @@ export default function Projects() {
                   <div className="space-y-2.5 mb-6 p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800">
                     <div className="text-[11px] font-mono uppercase tracking-wider text-[#2a9d8f] dark:text-[#1DCD9F] flex items-center gap-1.5 mb-2 font-semibold">
                       <Layers className="w-3.5 h-3.5 text-[#2a9d8f] dark:text-[#1DCD9F]" />
-                      Key Deliverables & Specs:
+                      Key Features for Users:
                     </div>
                     {project.highlights.map((highlight, idx) => (
                       <div key={idx} className="flex items-start gap-2.5 text-xs text-slate-700 dark:text-slate-300">
@@ -156,7 +156,7 @@ export default function Projects() {
                   {/* Tech Stack Pills */}
                   <div className="mb-6">
                     <div className="text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2 font-medium">
-                      Technologies Applied:
+                      Built With:
                     </div>
                     <div className="flex flex-wrap gap-2">
                       {project.technologies.map((tech) => (
@@ -220,17 +220,17 @@ export default function Projects() {
             <div className="absolute inset-0 bg-tech-grid-light opacity-50 dark:opacity-25 pointer-events-none" />
             <div className="relative z-10 max-w-2xl mx-auto">
               <h3 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mb-3">
-                Need a Custom Full-Stack Web Application?
+                Looking to Build a Website or Web App?
               </h3>
               <p className="text-sm text-slate-600 dark:text-slate-400 mb-6">
-                I develop performant React frontends connected to robust Express & MongoDB backends. Let's discuss your product roadmap.
+                I help businesses and startups turn ideas into fast, mobile-friendly websites and custom web applications. Let's talk about your project.
               </p>
               <a
                 href="#contact"
                 onClick={(e) => handleSmoothScroll(e, '#contact')}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-extrabold text-xs text-white bg-gradient-to-r from-[#2a9d8f] to-[#1DCD9F] hover:brightness-105 shadow-lg shadow-[#2a9d8f]/30 transition-all hover:scale-105 active:scale-95"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-extrabold text-xs text-white bg-gradient-to-r from-[#2a9d8f] to-[#1DCD9F] hover:brightness-105 shadow-md shadow-[#2a9d8f]/25 transition-all hover:scale-105 active:scale-95"
               >
-                <span>Initiate Conversation</span>
+                <span>Start a Conversation</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </a>
             </div>

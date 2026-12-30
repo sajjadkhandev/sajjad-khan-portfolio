@@ -101,13 +101,13 @@ export default function Skills() {
         <AnimatedSection className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-50 dark:bg-[#1DCD9F]/10 border border-teal-200 dark:border-[#1DCD9F]/30 text-[#2a9d8f] dark:text-[#1DCD9F] text-xs font-mono font-semibold mb-4 shadow-xs">
             <Sparkles className="w-3.5 h-3.5 text-[#2a9d8f] dark:text-[#1DCD9F]" />
-            <span>TECHNICAL CAPABILITIES</span>
+            <span>WHAT I WORK WITH</span>
           </div>
           <h2 id="skills-heading" className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-4">
             Skills & <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#2a9d8f] via-teal-600 to-[#1bb48c] dark:from-[#1DCD9F] dark:via-emerald-400 dark:to-cyan-400">Toolbox</span>
           </h2>
           <p className="text-slate-600 dark:text-slate-400 text-base sm:text-lg">
-            Core technologies and tools applied daily to build robust, modern, and scalable web solutions.
+            Modern technologies I use to build fast, secure, and user-friendly websites.
           </p>
 
           {/* Interactive Category Filter Pills */}

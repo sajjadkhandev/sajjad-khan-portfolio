@@ -69,7 +69,7 @@ export default function Experience() {
             Work <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#2a9d8f] via-teal-600 to-[#1bb48c] dark:from-[#1DCD9F] dark:via-emerald-400 dark:to-cyan-400">Experience</span>
           </h2>
           <p className="text-slate-600 dark:text-slate-400 text-base sm:text-lg">
-            Dedicated full-stack engineering background focusing on real-world web application development.
+            Hands-on experience building complete, real-world web applications from start to finish.
           </p>
         </AnimatedSection>
 
@@ -126,7 +126,7 @@ export default function Experience() {
               <div className="space-y-3 mb-8">
                 <h4 className="text-xs uppercase tracking-wider font-mono text-[#2a9d8f] dark:text-[#1DCD9F] flex items-center gap-2 font-semibold">
                   <Layers className="w-3.5 h-3.5 text-[#2a9d8f] dark:text-[#1DCD9F]" />
-                  Key Responsibilities & Deliverables:
+                  What I Build & Deliver:
                 </h4>
                 <div className="grid grid-cols-1 gap-3">
                   {item.highlights.map((highlight, idx) => (
@@ -141,7 +141,7 @@ export default function Experience() {
               {/* Tech Stack Chips */}
               <div className="pt-6 border-t border-slate-200 dark:border-slate-800">
                 <div className="text-xs uppercase tracking-wider font-mono text-slate-500 dark:text-slate-400 mb-3 font-medium">
-                  Applied Technologies:
+                  Tools Used:
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {item.technologies.map((tech) => (

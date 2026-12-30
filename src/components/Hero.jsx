@@ -161,7 +161,7 @@ export default function Hero() {
           </div>
           <div>
             <div className="text-xs font-bold text-slate-900 dark:text-white font-mono">React.js</div>
-            <div className="text-[10px] text-slate-500 dark:text-slate-400 font-mono">Dynamic Frontend</div>
+            <div className="text-[10px] text-slate-500 dark:text-slate-400 font-mono">Interactive UI</div>
           </div>
         </div>
       </div>
@@ -177,7 +177,7 @@ export default function Hero() {
           </div>
           <div>
             <div className="text-xs font-bold text-slate-900 dark:text-white font-mono">MongoDB</div>
-            <div className="text-[10px] text-slate-500 dark:text-slate-400 font-mono">NoSQL & Aggregations</div>
+            <div className="text-[10px] text-slate-500 dark:text-slate-400 font-mono">Fast Database</div>
           </div>
         </div>
       </div>
@@ -222,9 +222,9 @@ export default function Hero() {
           <a
             href="#projects"
             onClick={(e) => handleSmoothScroll(e, '#projects')}
-            className="hero-cta group relative inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl font-extrabold text-xs text-white bg-gradient-to-r from-[#2a9d8f] to-[#1DCD9F] hover:brightness-105 shadow-lg shadow-[#2a9d8f]/30 hover:shadow-xl hover:shadow-[#1DCD9F]/35 transition-all duration-300 hover:scale-105 active:scale-95 w-full sm:w-auto overflow-hidden cursor-pointer"
+            className="hero-cta group relative inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl font-extrabold text-xs text-white bg-gradient-to-r from-[#2a9d8f] to-[#1DCD9F] hover:brightness-105 shadow-md shadow-[#2a9d8f]/20 hover:shadow-lg hover:shadow-[#2a9d8f]/25 transition-all duration-300 hover:scale-105 active:scale-95 w-full sm:w-auto overflow-hidden cursor-pointer"
           >
-            <span className="absolute inset-0 w-1/2 h-full bg-gradient-to-r from-transparent via-white/25 to-transparent pointer-events-none animate-shine" />
+            <span className="absolute inset-0 w-1/2 h-full bg-gradient-to-r from-transparent via-white/15 to-transparent pointer-events-none animate-shine" />
             <span className="relative z-10">Explore My Work</span>
             <ArrowRight className="w-4 h-4 group-hover:translate-x-1.5 transition-transform relative z-10" />
           </a>

@@ -98,7 +98,7 @@ export default function FloatingActions() {
           className="group relative flex items-center justify-center w-14 h-14 rounded-full bg-gradient-to-tr from-[#2a9d8f] via-[#1bb48c] to-[#1DCD9F] text-white shadow-xl shadow-[#2a9d8f]/30 hover:shadow-2xl hover:shadow-[#2a9d8f]/50 transition-all duration-300 hover:scale-110 active:scale-95 cursor-pointer will-change-transform"
         >
           {/* Subtle glowing ring pulse */}
-          <span className="absolute -inset-1 rounded-full bg-[#2a9d8f] opacity-35 group-hover:opacity-75 blur-sm animate-pulse-slow transition-opacity" />
+          <span className="absolute -inset-1 rounded-full bg-[#2a9d8f] opacity-15 group-hover:opacity-35 blur-sm animate-pulse-slow transition-opacity" />
 
           {/* Online green indicator badge */}
           <span className="absolute top-0 right-0 w-3.5 h-3.5 bg-emerald-500 border-2 border-white rounded-full z-10"></span>

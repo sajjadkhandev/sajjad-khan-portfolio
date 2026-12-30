@@ -104,7 +104,7 @@ export default function Contact() {
             Get In <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#2a9d8f] via-teal-600 to-[#1bb48c] dark:from-[#1DCD9F] dark:via-emerald-400 dark:to-cyan-400">Touch</span>
           </h2>
           <p className="text-slate-600 dark:text-slate-400 text-base sm:text-lg">
-            Whether you have a full-stack role, an engineering challenge, or just want to connect, my inbox is open.
+            Have a website idea, a project in mind, or want to hire a developer? Reach out anytime—I'd love to help.
           </p>
         </AnimatedSection>
 
@@ -283,7 +283,7 @@ export default function Contact() {
                 Send a Message
               </h3>
               <p className="text-xs font-mono text-slate-500 dark:text-slate-400 mb-5">
-                All inquiries go straight to Sajjad's communication queue.
+                Send a quick message below or chat directly on WhatsApp.
               </p>
 
               {/* Direct WhatsApp Quick Contact Box */}

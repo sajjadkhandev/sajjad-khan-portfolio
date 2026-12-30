@@ -9,10 +9,10 @@ export const personalInfo = {
     display: "Karachi, Pakistan (Orig. Waziristan)"
   },
   avatar: "/images/sajjad-khan.jpg",
-  tagline: "MERN Stack Developer with 1 year of experience building modern and responsive web applications. I create clean, user-friendly, and scalable solutions using React.js, Node.js, Express.js, and MongoDB.",
+  tagline: "I build fast, mobile-friendly websites and custom web applications that help businesses grow online—from clean design to secure backend systems.",
   bio: [
-    "Passionate MERN Stack Developer based in Karachi, originally from Waziristan, Pakistan. With roughly one year of focused, hands-on engineering experience, I specialize in architecting responsive user interfaces and robust server-side APIs.",
-    "My development philosophy centers on writing clean, modular code, crafting predictable database structures, and building seamless digital experiences that solve real-world problems."
+    "Passionate MERN Stack Developer based in Karachi, Pakistan, with hands-on experience building reliable, user-friendly websites and full-stack web applications.",
+    "I focus on clean design, smooth performance, and easy-to-use features that solve real business problems."
   ],
   social: {
     github: "https://github.com/sajjadkhandev",
@@ -38,14 +38,14 @@ export const experienceData = [
   {
     role: "MERN Stack Developer",
     period: "1 Year",
-    badge: "Full-Stack Engineering",
+    badge: "Full-Stack Web Development",
     description:
-      "Developing full-stack web applications with React.js, Node.js, Express.js, and MongoDB. Creating reusable components, RESTful endpoints, database schemas, and maintainable codebases.",
+      "Building complete, business-ready websites and web applications using React.js, Node.js, Express.js, and MongoDB—covering everything from responsive design to secure data management.",
     highlights: [
-      "Engineered responsive, accessible single-page web applications utilizing modern React.js patterns and Tailwind CSS.",
-      "Constructed RESTful HTTP APIs and middleware using Express.js and Node.js for reliable client-server communication.",
-      "Designed and queried NoSQL database schemas using MongoDB and Mongoose, prioritizing data integrity and efficient queries.",
-      "Employed modular component architecture and Git-based collaborative workflows for clean version control."
+      "Built fast, mobile-friendly websites that work smoothly on phones, tablets, and desktops.",
+      "Created secure backend systems so websites can safely save data, manage users, and process bookings.",
+      "Structured clean databases in MongoDB for fast loading and reliable record keeping.",
+      "Delivered clean, well-organized code using Git for smooth updates and maintenance."
     ],
     technologies: ["React.js", "Node.js", "Express.js", "MongoDB", "REST APIs", "Tailwind CSS", "JavaScript (ES6+)", "Git"]
   }
@@ -53,46 +53,46 @@ export const experienceData = [
 
 export const skillCategories = [
   {
-    title: "Frontend Engineering",
-    description: "Crafting fluid, pixel-perfect, and accessible user interfaces.",
-    gradient: "from-[#1DCD9F]/20 via-[#2a9d8f]/10 to-transparent",
+    title: "Website Design & Frontend",
+    description: "Creating clean, fast, and mobile-friendly screens that visitors love to use.",
+    gradient: "from-[#1DCD9F]/15 via-[#2a9d8f]/08 to-transparent",
     borderHover: "hover:border-[#1DCD9F]/70",
-    glowColor: "group-hover:shadow-[0_12px_30px_-6px_rgba(29,205,159,0.25)]",
+    glowColor: "group-hover:shadow-[0_12px_30px_-6px_rgba(29,205,159,0.2)]",
     icon: "Layout",
     skills: [
-      { name: "React.js", level: "Core Framework", iconName: "Atom" },
-      { name: "JavaScript (ES6+)", level: "Modern Standards", iconName: "Code2" },
-      { name: "Tailwind CSS", level: "Utility-First Styling", iconName: "Palette" },
-      { name: "HTML5", level: "Semantic Markup", iconName: "FileCode" },
-      { name: "CSS3", level: "Responsive Layouts", iconName: "Layers" }
+      { name: "React.js", level: "Interactive UI", iconName: "Atom" },
+      { name: "JavaScript (ES6+)", level: "Modern Web Logic", iconName: "Code2" },
+      { name: "Tailwind CSS", level: "Clean Responsive Design", iconName: "Palette" },
+      { name: "HTML5", level: "Page Structure", iconName: "FileCode" },
+      { name: "CSS3", level: "Styling & Animations", iconName: "Layers" }
     ]
   },
   {
-    title: "Backend & Database",
-    description: "Architecting resilient RESTful APIs and optimized database layers.",
-    gradient: "from-[#2a9d8f]/25 via-[#1DCD9F]/10 to-transparent",
+    title: "Backend & Data Management",
+    description: "Building secure servers and databases that keep your business data safe and fast.",
+    gradient: "from-[#2a9d8f]/15 via-[#1DCD9F]/08 to-transparent",
     borderHover: "hover:border-[#1DCD9F]/70",
-    glowColor: "group-hover:shadow-[0_12px_30px_-6px_rgba(29,205,159,0.25)]",
+    glowColor: "group-hover:shadow-[0_12px_30px_-6px_rgba(29,205,159,0.2)]",
     icon: "Server",
     skills: [
-      { name: "Node.js", level: "Runtime Engine", iconName: "Cpu" },
-      { name: "Express.js", level: "API Framework", iconName: "Network" },
-      { name: "MongoDB", level: "NoSQL Database", iconName: "Database" },
-      { name: "REST APIs", level: "HTTP Architecture", iconName: "Workflow" }
+      { name: "Node.js", level: "Server Runtime", iconName: "Cpu" },
+      { name: "Express.js", level: "Backend APIs", iconName: "Network" },
+      { name: "MongoDB", level: "Secure Database", iconName: "Database" },
+      { name: "REST APIs", level: "Data Connections", iconName: "Workflow" }
     ]
   },
   {
-    title: "Tools & Workflow",
-    description: "Modern development toolchains ensuring efficient delivery and versioning.",
-    gradient: "from-[#1DCD9F]/20 via-[#222222]/30 to-transparent",
+    title: "Development & Launch Tools",
+    description: "Reliable tools for code quality, testing, and fast online deployment.",
+    gradient: "from-[#1DCD9F]/15 via-[#222222]/20 to-transparent",
     borderHover: "hover:border-[#1DCD9F]/70",
-    glowColor: "group-hover:shadow-[0_12px_30px_-6px_rgba(29,205,159,0.25)]",
+    glowColor: "group-hover:shadow-[0_12px_30px_-6px_rgba(29,205,159,0.2)]",
     icon: "Terminal",
     skills: [
       { name: "Git", level: "Version Control", iconName: "GitBranch" },
-      { name: "GitHub", level: "Code Collaboration", iconName: "GitPullRequest" },
-      { name: "Postman", level: "API Verification", iconName: "Send" },
-      { name: "Vite", level: "Modern Bundler", iconName: "Zap" }
+      { name: "GitHub", level: "Code Hosting", iconName: "GitPullRequest" },
+      { name: "Postman", level: "API Testing", iconName: "Send" },
+      { name: "Vite", level: "Fast Build Tool", iconName: "Zap" }
     ]
   }
 ];
@@ -103,41 +103,41 @@ export const projectsData = [
     title: "Hunarmand Pakistan — Skilled Service Marketplace",
     category: "Service Marketplace",
     badge: "Live Production App",
-    tagline: "Digital marketplace connecting customers with verified skilled tradespeople across Pakistan.",
+    tagline: "Connecting customers in Pakistan with trusted electricians, plumbers, AC technicians, and home repair experts.",
     description:
-      "A production-ready digital service marketplace bridging Pakistani households and businesses with verified tradespeople—including electricians, plumbers, AC technicians, carpenters, and painters. Features categorized service directories, city-based technician browsing, direct WhatsApp inquiries, and fast phone dialing.",
+      "A live service marketplace that helps households and businesses easily find verified local technicians by city and service category, with instant WhatsApp and phone contact.",
     highlights: [
-      "Verified tradespeople directory across major Pakistani cities with direct booking inquiries.",
-      "Instant customer-to-artisan communication via WhatsApp direct chat and one-tap phone dialing.",
-      "Mobile-first, lightning-fast UI deployed live on Vercel with clean responsive layouts."
+      "Easy search by city and trade (electricians, plumbers, AC repair, carpenters, painters).",
+      "One-tap WhatsApp chat and direct phone call for fast customer bookings.",
+      "Clean, mobile-friendly design deployed live on Vercel for fast loading."
     ],
     technologies: ["React.js", "Node.js", "Tailwind CSS", "Vercel", "REST APIs"],
     liveUrl: "https://hunarmand-pakistan.vercel.app",
     githubUrl: "https://github.com/sajjadkhandev/Hunarmand-Pakistan-Frontend",
-    accentColor: "from-[#1DCD9F]/25 via-[#2a9d8f]/15 to-transparent",
+    accentColor: "from-[#1DCD9F]/20 via-[#2a9d8f]/10 to-transparent",
     borderHover: "hover:border-[#1DCD9F]/70",
-    glowHover: "hover:shadow-[0_14px_35px_-6px_rgba(29,205,159,0.3)]",
+    glowHover: "hover:shadow-[0_14px_35px_-6px_rgba(29,205,159,0.25)]",
     iconColor: "text-[#1DCD9F]"
   },
   {
     id: "wedding-management",
     title: "Wedding Management — Event Coordination System",
     category: "Event Management",
-    badge: "Full-Stack System",
-    tagline: "End-to-end wedding coordination and event planning platform with vendor, venue, and guest RSVP tracking.",
+    badge: "Live Production App",
+    tagline: "All-in-one wedding planning platform to manage venues, vendors, guest lists, and event budgets.",
     description:
-      "A full-stack wedding planning and event management solution designed to organize marriage celebrations and banquets with precision. Manages vendor bookings, venue availability scheduling, interactive guest RSVP lists, and dynamic budget estimation.",
+      "A complete wedding and event management website built to simplify planning. Helps families and event organizers track venue availability, manage vendor bookings, organize guest RSVPs, and stay on budget.",
     highlights: [
-      "Vendor and banquet booking coordination with interactive scheduling and availability tracking.",
-      "Guest RSVP management, seating arrangements, and automated budget calculation module.",
-      "Comprehensive dashboard with event milestones, checklist tracking, and administrative controls."
+      "Simple venue and vendor booking tracker with clear event schedules.",
+      "Guest list & RSVP management with automatic budget calculation.",
+      "Easy-to-use dashboard to track checklists and event milestones."
     ],
     technologies: ["React.js", "Node.js", "Express.js", "MongoDB", "Tailwind CSS"],
     liveUrl: "https://wedding-managment-system.vercel.app",
     githubUrl: "https://github.com/sajjadkhandev",
-    accentColor: "from-[#2a9d8f]/30 via-[#1DCD9F]/15 to-transparent",
+    accentColor: "from-[#2a9d8f]/20 via-[#1DCD9F]/10 to-transparent",
     borderHover: "hover:border-[#1DCD9F]/70",
-    glowHover: "hover:shadow-[0_14px_35px_-6px_rgba(29,205,159,0.3)]",
+    glowHover: "hover:shadow-[0_14px_35px_-6px_rgba(29,205,159,0.25)]",
     iconColor: "text-[#1DCD9F]"
   },
   {
@@ -145,20 +145,20 @@ export const projectsData = [
     title: "Car Rental Management — Fleet & Booking Portal",
     category: "Rental & Fleet",
     badge: "Live Production App",
-    tagline: "Automated vehicle fleet reservation and rental operations platform with date collision prevention.",
+    tagline: "Online car booking and fleet management system with instant availability and pricing.",
     description:
-      "An end-to-end car rental operations and booking management portal engineered to streamline vehicle fleet reservations. Features detailed vehicle catalogs across Pakistani cities, date-based booking workflows with conflict prevention, and transparent duration pricing calculation.",
+      "A complete car rental website where customers can browse available vehicles across Pakistani cities, pick rental dates without double-booking conflicts, and see clear total pricing upfront.",
     highlights: [
-      "Real-time fleet inventory tracking with vehicle availability statuses and detailed specs.",
-      "Date-based booking workflow with overlap prevention and automatic duration pricing calculation.",
-      "Customer reservation dashboard with booking confirmation, rental history, and invoice generation."
+      "Clear vehicle catalog showing available cars, specs, and daily rates.",
+      "Smart date selection that prevents double-booking and calculates total cost automatically.",
+      "Customer booking summary with instant confirmation and rental history."
     ],
     technologies: ["React.js", "Node.js", "Tailwind CSS", "Vercel", "REST APIs"],
     liveUrl: "https://car-rent-managment.vercel.app",
     githubUrl: "https://github.com/sajjadkhandev",
-    accentColor: "from-[#1DCD9F]/20 via-[#2a9d8f]/10 to-transparent",
+    accentColor: "from-[#1DCD9F]/15 via-[#2a9d8f]/08 to-transparent",
     borderHover: "hover:border-[#1DCD9F]/70",
-    glowHover: "hover:shadow-[0_14px_35px_-6px_rgba(29,205,159,0.3)]",
+    glowHover: "hover:shadow-[0_14px_35px_-6px_rgba(29,205,159,0.25)]",
     iconColor: "text-[#1DCD9F]"
   }
 ];
