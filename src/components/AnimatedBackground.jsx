@@ -279,7 +279,7 @@ export default function AnimatedBackground() {
   return (
     <div
       aria-hidden="true"
-      className="fixed inset-0 pointer-events-none -z-10 overflow-hidden bg-[#ffffff] dark:bg-[#070b14] transition-colors duration-500"
+      className="fixed inset-0 pointer-events-none -z-10 overflow-hidden bg-[#ffffff] dark:bg-[#080d1a] transition-colors duration-500"
     >
       {/* Very Subtle Dot / Grid Pattern */}
       <div className="absolute inset-0 bg-tech-grid-light opacity-30 dark:opacity-15" />

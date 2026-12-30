@@ -1,122 +1,70 @@
 import React from 'react';
-import { Code, Cpu, ShieldCheck, Zap, Sparkles } from 'lucide-react';
+import { UserCheck, ArrowRight, GraduationCap, MapPin, Code2 } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
 import AnimatedSection from './AnimatedSection';
 
 export default function About() {
-  const pillars = [
-    {
-      title: "Clean & Maintainable Code",
-      desc: "Websites built neatly so future updates, new features, and fixes are quick and affordable.",
-      icon: Code,
-      accent: "text-[#2a9d8f] dark:text-[#1DCD9F] bg-teal-50 dark:bg-[#1DCD9F]/10 border-teal-200 dark:border-[#1DCD9F]/30"
-    },
-    {
-      title: "Secure Backend & Database",
-      desc: "Reliable servers and databases that handle user accounts, bookings, and business data safely.",
-      icon: Cpu,
-      accent: "text-[#2a9d8f] dark:text-[#1DCD9F] bg-teal-50 dark:bg-[#1DCD9F]/10 border-teal-200 dark:border-[#1DCD9F]/30"
-    },
-    {
-      title: "Mobile-First User Design",
-      desc: "Clean, modern layouts that look sharp and load fast on every phone, tablet, and computer.",
-      icon: Zap,
-      accent: "text-[#2a9d8f] dark:text-[#1DCD9F] bg-teal-50 dark:bg-[#1DCD9F]/10 border-teal-200 dark:border-[#1DCD9F]/30"
+  const handleSmoothScroll = (e, targetId) => {
+    e.preventDefault();
+    const element = document.querySelector(targetId);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
     }
-  ];
+  };
 
   return (
-    <section id="about" aria-labelledby="about-heading" className="pt-6 sm:pt-10 pb-14 sm:pb-16 relative overflow-hidden bg-transparent">
+    <section id="about" aria-labelledby="about-heading" className="py-10 sm:py-12 relative overflow-hidden bg-transparent">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Header */}
-        <AnimatedSection className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
-          <h2 id="about-heading" className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-3">
-            About <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#2a9d8f] via-teal-600 to-[#1bb48c] dark:from-[#1DCD9F] dark:via-emerald-400 dark:to-cyan-400">Me</span>
-          </h2>
-          <p className="text-slate-600 dark:text-slate-400 text-base sm:text-lg leading-relaxed">
-            I build reliable, easy-to-use websites that solve real business problems.
-          </p>
-        </AnimatedSection>
+        <AnimatedSection>
+          <div className="rounded-2xl bg-white/95 dark:bg-[#0f1729]/90 border border-slate-200/90 dark:border-slate-800/90 p-6 sm:p-8 backdrop-blur-xl shadow-md shadow-slate-200/40 dark:shadow-black/40 hover:border-[#2a9d8f]/50 dark:hover:border-[#10e870]/40 transition-all duration-300">
+            
+            {/* Section Title */}
+            <div className="flex items-center gap-3 mb-5">
+              <div className="p-2.5 rounded-xl bg-teal-50 dark:bg-[#10e870]/10 border border-teal-200 dark:border-[#10e870]/30 text-[#2a9d8f] dark:text-[#10e870]">
+                <UserCheck className="w-5 h-5" />
+              </div>
+              <h2 id="about-heading" className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+                About <span className="text-[#2a9d8f] dark:text-[#10e870]">Me</span>
+              </h2>
+            </div>
 
-        {/* Bento / Card Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
-          
-          {/* Main Biography Card */}
-          <AnimatedSection delay={100} className="col-span-12 flex">
-            <div className="w-full rounded-2xl bg-white/90 dark:bg-slate-900/75 border border-slate-200/90 dark:border-slate-800/90 p-6 sm:p-8 backdrop-blur-xl relative overflow-hidden group hover:border-[#2a9d8f]/60 dark:hover:border-[#1DCD9F]/60 hover:-translate-y-1 transition-all duration-300 shadow-md shadow-slate-200/50 dark:shadow-black/30">
-              
-              <div className="flex items-center gap-3.5 mb-6">
-                <div className="w-12 h-12 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 shrink-0 bg-slate-100 dark:bg-slate-800 shadow-xs">
-                  <img
-                    src={personalInfo.avatar}
-                    alt="Sajjad Khan (Sajjad Waziristani) - Full-Stack MERN Developer from Karachi, Pakistan"
-                    width={48}
-                    height={48}
-                    loading="lazy"
-                    decoding="async"
-                    className="w-full h-full object-cover object-[center_16%]"
-                  />
-                </div>
-                <div>
-                  <h3 className="text-xl font-bold text-slate-900 dark:text-white tracking-tight">End-to-End Web Development</h3>
-                  <p className="text-xs text-[#2a9d8f] dark:text-[#1DCD9F] font-mono font-semibold">Design, Functionality & Launch</p>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+              <div className="lg:col-span-8 space-y-4">
+                <p className="text-slate-700 dark:text-slate-300 text-base sm:text-lg leading-relaxed">
+                  {personalInfo.aboutSummary}
+                </p>
+
+                {/* Key Background Badges */}
+                <div className="flex flex-wrap gap-2.5 pt-1">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-[#080d1a] border border-slate-200 dark:border-slate-800 text-xs font-mono text-slate-700 dark:text-slate-200">
+                    <GraduationCap className="w-3.5 h-3.5 text-[#2a9d8f] dark:text-[#10e870]" />
+                    Saylani Mass IT Training (SMIT)
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-[#080d1a] border border-slate-200 dark:border-slate-800 text-xs font-mono text-slate-700 dark:text-slate-200">
+                    <Code2 className="w-3.5 h-3.5 text-[#2a9d8f] dark:text-[#10e870]" />
+                    Computer Science Student
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-[#080d1a] border border-slate-200 dark:border-slate-800 text-xs font-mono text-slate-700 dark:text-slate-200">
+                    <MapPin className="w-3.5 h-3.5 text-[#2a9d8f] dark:text-[#10e870]" />
+                    {personalInfo.location.display}
+                  </span>
                 </div>
               </div>
 
-              <div className="space-y-3 text-slate-700 dark:text-slate-300 text-base leading-relaxed">
-                <p>
-                  I am a <strong className="text-[#2a9d8f] dark:text-[#1DCD9F] font-semibold">{personalInfo.role}</strong> with <strong className="text-slate-900 dark:text-white font-semibold">~1 year</strong> of hands-on experience creating modern, responsive websites and web applications for real-world use.
-                </p>
-                <p>
-                  Whether you need a business website, a booking portal, or a custom web app, I handle both the visual design your customers see and the secure backend system that powers it.
-                </p>
-              </div>
-
-              {/* Quick Badges inside main card */}
-              <div className="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800 flex flex-wrap gap-3">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 text-xs font-mono text-slate-700 dark:text-slate-300">
-                  <ShieldCheck className="w-3.5 h-3.5 text-[#2a9d8f] dark:text-[#1DCD9F]" />
-                  Clear Communication
-                </span>
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 text-xs font-mono text-slate-700 dark:text-slate-300">
-                  <Sparkles className="w-3.5 h-3.5 text-[#2a9d8f] dark:text-[#1DCD9F]" />
-                  ~1 Year Experience
-                </span>
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 text-xs font-mono text-slate-700 dark:text-slate-300">
-                  <Zap className="w-3.5 h-3.5 text-[#2a9d8f] dark:text-[#1DCD9F]" />
-                  Mobile-Friendly Design
-                </span>
+              <div className="lg:col-span-4 flex lg:justify-end">
+                <a
+                  href="#contact"
+                  onClick={(e) => handleSmoothScroll(e, '#contact')}
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold text-[#2a9d8f] dark:text-[#10e870] bg-teal-50/70 dark:bg-[#10e870]/10 border border-[#2a9d8f]/40 dark:border-[#10e870]/50 hover:bg-[#2a9d8f] hover:text-white dark:hover:bg-[#10e870] dark:hover:text-slate-950 transition-all duration-200 cursor-pointer"
+                >
+                  <span>Get In Touch</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </a>
               </div>
             </div>
-          </AnimatedSection>
 
-          {/* 3 Engineering Focus Pillars */}
-          {pillars.map((pillar, idx) => {
-            const Icon = pillar.icon;
-            return (
-              <AnimatedSection
-                key={pillar.title}
-                delay={idx * 120}
-                className="col-span-12 md:col-span-4 flex"
-              >
-                <div className="w-full rounded-2xl bg-white/90 dark:bg-slate-900/75 border border-slate-200/90 dark:border-slate-800/90 p-6 backdrop-blur-xl hover:border-[#2a9d8f]/60 dark:hover:border-[#1DCD9F]/60 hover:-translate-y-2 transition-all duration-300 shadow-md shadow-slate-200/40 dark:shadow-black/30 group">
-                  <div className={`p-3 rounded-xl border w-fit mb-4 group-hover:scale-110 transition-transform ${pillar.accent}`}>
-                    <Icon className="w-5 h-5" />
-                  </div>
-                  <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2 tracking-tight group-hover:text-[#2a9d8f] dark:group-hover:text-[#1DCD9F] transition-colors">
-                    {pillar.title}
-                  </h3>
-                  <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                    {pillar.desc}
-                  </p>
-                </div>
-              </AnimatedSection>
-            );
-          })}
-
-        </div>
-
+          </div>
+        </AnimatedSection>
       </div>
     </section>
   );
