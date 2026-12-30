@@ -143,16 +143,21 @@ export default function Hero() {
           {/* Right Column: Natural Borderless Portrait on Dark Background */}
           <div className="lg:col-span-5 flex items-center justify-center lg:justify-end relative">
             <div className="hero-portrait relative flex items-center justify-center">
+              {/* Subtle External Ambient Green Glow behind portrait (no box/border) */}
+              <div
+                aria-hidden="true"
+                className="hidden dark:block absolute inset-6 -z-10 rounded-full bg-radial from-[#10e870]/15 via-transparent to-transparent blur-3xl pointer-events-none"
+              />
               <img
                 src={personalInfo.avatar}
                 alt="Sajjad Khan — Full-Stack MERN Developer"
                 width={420}
                 height={500}
-                className="w-[300px] sm:w-[360px] lg:w-[420px] h-[370px] sm:h-[440px] lg:h-[500px] object-cover object-top [mask-image:radial-gradient(ellipse_50%_54%_at_50%_48%,black_36%,transparent_95%)]"
+                className="w-[300px] sm:w-[360px] lg:w-[420px] h-[370px] sm:h-[440px] lg:h-[500px] object-cover object-top [mask-image:radial-gradient(ellipse_68%_72%_at_50%_46%,black_58%,transparent_98%)]"
               />
 
               {/* Stylized Motto Accent on Top Right */}
-              <div aria-hidden="true" className="hidden sm:flex flex-col font-mono text-base lg:text-lg font-bold leading-snug select-none absolute top-4 right-0 lg:-right-8 z-10">
+              <div aria-hidden="true" className="hidden sm:flex flex-col font-mono text-base lg:text-lg font-bold leading-snug select-none absolute top-4 right-0 lg:-right-4 z-10">
                 <span className="text-slate-700 dark:text-slate-200 -rotate-6">Code</span>
                 <span className="text-slate-800 dark:text-white pl-2 -rotate-3">Build</span>
                 <span className="text-[#2a9d8f] dark:text-[#10e870] pl-1 -rotate-6 underline decoration-[#10e870]/70 underline-offset-4">Grow</span>

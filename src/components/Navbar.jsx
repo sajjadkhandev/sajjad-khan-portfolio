@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Menu, X, Sun, Moon, Download } from 'lucide-react';
+import { Menu, X, Sun, Moon } from 'lucide-react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { GithubIcon, LinkedinIcon } from './Icons';
@@ -76,8 +76,8 @@ export default function Navbar() {
       ref={navRef}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
-          ? 'bg-white/90 dark:bg-[#080d1a]/90 backdrop-blur-xl border-b border-slate-200/80 dark:border-slate-800/80 shadow-md shadow-slate-200/30 dark:shadow-black/40 py-3'
-          : 'bg-white/60 dark:bg-[#080d1a]/75 backdrop-blur-md border-b border-transparent dark:border-slate-800/40 py-3.5'
+          ? 'bg-white/90 dark:bg-[#080d1a]/88 backdrop-blur-xl border-b border-slate-200/80 dark:border-slate-800/80 shadow-lg shadow-slate-200/25 dark:shadow-black/50 py-3'
+          : 'bg-white/60 dark:bg-[#080d1a]/65 backdrop-blur-md border-b border-transparent dark:border-slate-800/30 py-3.5'
       }`}
     >
       {/* Compositor-only scroll progress bar */}
@@ -163,10 +163,9 @@ export default function Navbar() {
             <a
               href="#contact"
               onClick={(e) => handleNavClick(e, '#contact')}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold text-slate-900 dark:text-white bg-white dark:bg-[#0f172a] border border-[#2a9d8f] dark:border-[#10e870]/70 hover:bg-[#2a9d8f] hover:text-white dark:hover:bg-[#10e870] dark:hover:text-slate-950 transition-all duration-200 shadow-xs"
+              className="inline-flex items-center gap-1.5 px-4.5 py-2 rounded-full text-xs font-bold text-slate-900 dark:text-slate-950 bg-white dark:bg-[#10e870] border border-[#2a9d8f] dark:border-transparent hover:bg-[#2a9d8f] hover:text-white dark:hover:brightness-110 transition-all duration-200 shadow-xs dark:shadow-[0_0_18px_rgba(16,232,112,0.22)]"
             >
               <span>Let's Talk</span>
-              <Download className="w-3.5 h-3.5 opacity-80 hidden" />
             </a>
           </div>
 

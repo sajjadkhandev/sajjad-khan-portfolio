@@ -88,15 +88,23 @@ export default function Projects() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`Open live preview of ${project.title}`}
-                    className="block relative aspect-[16/10] rounded-xl overflow-hidden bg-slate-100 dark:bg-[#080d1a] border border-slate-200 dark:border-slate-800 mb-4"
+                    className="block relative aspect-[16/10] rounded-xl overflow-hidden bg-slate-100 dark:bg-[#080d1a] border border-slate-200 dark:border-slate-800/90 mb-4 group/thumb"
                   >
                     <img
                       src={project.image}
                       alt={`${project.title} live website preview`}
                       loading="lazy"
                       decoding="async"
-                      className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                      className="w-full h-full object-cover object-top group-hover/thumb:scale-105 transition-transform duration-500"
                     />
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent opacity-0 group-hover/thumb:opacity-100 transition-opacity duration-300 flex items-end p-3"
+                    >
+                      <span className="text-[11px] font-mono text-[#10e870] font-semibold">
+                        Open Live Site →
+                      </span>
+                    </div>
                     <span className="absolute top-2.5 right-2.5 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-slate-950/80 backdrop-blur-md border border-[#10e870]/40 text-[10px] font-mono font-semibold text-[#10e870]">
                       <span className="w-1.5 h-1.5 rounded-full bg-[#10e870] animate-pulse" />
                       Live

@@ -96,12 +96,12 @@ export default function Contact() {
         
         {/* Section Header */}
         <AnimatedSection className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-50 dark:bg-[#1DCD9F]/10 border border-teal-200 dark:border-[#1DCD9F]/30 text-[#2a9d8f] dark:text-[#1DCD9F] text-xs font-mono font-semibold mb-4 shadow-xs">
-            <MessageSquare className="w-3.5 h-3.5 text-[#2a9d8f] dark:text-[#1DCD9F]" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-50 dark:bg-[#10e870]/10 border border-teal-200 dark:border-[#10e870]/30 text-[#2a9d8f] dark:text-[#10e870] text-xs font-mono font-semibold mb-4 shadow-xs">
+            <MessageSquare className="w-3.5 h-3.5 text-[#2a9d8f] dark:text-[#10e870]" />
             <span>LET'S CONNECT</span>
           </div>
           <h2 id="contact-heading" className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-4">
-            Get In <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#2a9d8f] via-teal-600 to-[#1bb48c] dark:from-[#1DCD9F] dark:via-emerald-400 dark:to-cyan-400">Touch</span>
+            Get In <span className="text-[#2a9d8f] dark:text-[#10e870]">Touch</span>
           </h2>
           <p className="text-slate-600 dark:text-slate-400 text-base sm:text-lg">
             Have a website idea, a project in mind, or want to hire a developer? Reach out anytime—I'd love to help.
@@ -115,7 +115,7 @@ export default function Contact() {
           <AnimatedSection delay={100} direction="right" className="lg:col-span-5 space-y-4">
             
             {/* WhatsApp & Direct Call Card */}
-            <div className="rounded-2xl bg-white/90 dark:bg-slate-900/75 border border-slate-200/90 dark:border-slate-800/90 p-6 backdrop-blur-xl hover:border-[#2a9d8f]/60 dark:hover:border-[#1DCD9F]/60 transition-all duration-300 shadow-md shadow-slate-200/50 dark:shadow-black/30 group">
+            <div className="rounded-2xl bg-white/95 dark:bg-[#0f1729]/90 border border-slate-200/90 dark:border-slate-800/90 p-6 backdrop-blur-xl hover:border-[#2a9d8f]/60 dark:hover:border-[#10e870]/50 transition-all duration-300 shadow-md shadow-slate-200/50 dark:shadow-black/40 group">
               <div className="flex items-center justify-between gap-4">
                 <div className="flex items-center gap-3.5">
                   <div className="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-600 dark:text-emerald-400 group-hover:scale-105 transition-transform">
@@ -167,7 +167,7 @@ export default function Contact() {
             </div>
 
             {/* Email Contact Card */}
-            <div className="rounded-2xl bg-white/90 dark:bg-slate-900/75 border border-slate-200/90 dark:border-slate-800/90 p-6 backdrop-blur-xl hover:border-[#2a9d8f]/60 dark:hover:border-[#1DCD9F]/60 transition-all duration-300 shadow-md shadow-slate-200/50 dark:shadow-black/30 group">
+            <div className="rounded-2xl bg-white/95 dark:bg-[#0f1729]/90 border border-slate-200/90 dark:border-slate-800/90 p-6 backdrop-blur-xl hover:border-[#2a9d8f]/60 dark:hover:border-[#10e870]/50 transition-all duration-300 shadow-md shadow-slate-200/50 dark:shadow-black/40 group">
               <div className="flex items-center justify-between gap-4">
                 <div className="flex items-center gap-3.5">
                   <div className="p-3 rounded-xl bg-teal-50 dark:bg-[#1DCD9F]/10 border border-teal-200 dark:border-[#1DCD9F]/30 text-[#2a9d8f] dark:text-[#1DCD9F] group-hover:scale-105 transition-transform">
@@ -201,7 +201,7 @@ export default function Contact() {
             </div>
 
             {/* Location Card */}
-            <div className="rounded-2xl bg-white/90 dark:bg-slate-900/75 border border-slate-200/90 dark:border-slate-800/90 p-6 backdrop-blur-xl hover:border-[#2a9d8f]/60 dark:hover:border-[#1DCD9F]/60 transition-all duration-300 shadow-md shadow-slate-200/50 dark:shadow-black/30">
+            <div className="rounded-2xl bg-white/95 dark:bg-[#0f1729]/90 border border-slate-200/90 dark:border-slate-800/90 p-6 backdrop-blur-xl hover:border-[#2a9d8f]/60 dark:hover:border-[#10e870]/50 transition-all duration-300 shadow-md shadow-slate-200/50 dark:shadow-black/40">
               <div className="flex items-start gap-3.5">
                 <div className="p-3 rounded-xl bg-teal-50 dark:bg-[#1DCD9F]/10 border border-teal-200 dark:border-[#1DCD9F]/30 text-[#2a9d8f] dark:text-[#1DCD9F]">
                   <MapPin className="w-5 h-5" />
@@ -277,7 +277,7 @@ export default function Contact() {
 
           {/* Right Column: Functional Contact Form & Direct WhatsApp */}
           <AnimatedSection delay={200} direction="left" className="lg:col-span-7">
-            <div className="rounded-2xl bg-white/90 dark:bg-slate-900/75 border border-slate-200/90 dark:border-slate-800/90 p-6 sm:p-8 backdrop-blur-xl shadow-lg shadow-slate-200/50 dark:shadow-black/30 hover:border-[#2a9d8f]/40 dark:hover:border-[#1DCD9F]/40 transition-all duration-300 relative">
+            <div className="rounded-2xl bg-white/95 dark:bg-[#0f1729]/90 border border-slate-200/90 dark:border-slate-800/90 p-6 sm:p-8 backdrop-blur-xl shadow-lg shadow-slate-200/50 dark:shadow-black/40 hover:border-[#2a9d8f]/40 dark:hover:border-[#10e870]/40 transition-all duration-300 relative">
               
               <h3 className="text-xl font-bold text-slate-900 dark:text-white tracking-tight mb-1">
                 Send a Message
