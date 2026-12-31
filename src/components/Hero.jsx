@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useRef } from 'react';
 import { ArrowRight, Code2, Handshake, Mail } from 'lucide-react';
 import gsap from 'gsap';

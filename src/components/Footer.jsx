@@ -1,3 +1,5 @@
+'use client';
+
 import React from 'react';
 import { Mail, ArrowUp } from 'lucide-react';
 import { GithubIcon, LinkedinIcon, WhatsappIcon } from './Icons';

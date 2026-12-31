@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useState, useRef } from 'react';
 import { ExternalLink, FolderGit2, CheckCircle2 } from 'lucide-react';
 import gsap from 'gsap';

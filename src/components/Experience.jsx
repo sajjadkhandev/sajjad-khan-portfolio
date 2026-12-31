@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useRef } from 'react';
 import { Briefcase, Calendar, CheckCircle2, Code2, Layers } from 'lucide-react';
 import gsap from 'gsap';

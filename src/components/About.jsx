@@ -1,3 +1,5 @@
+'use client';
+
 import React from 'react';
 import { UserCheck, ArrowRight, GraduationCap, MapPin, Code2 } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';

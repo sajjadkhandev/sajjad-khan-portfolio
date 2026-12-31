@@ -1,3 +1,5 @@
+'use client';
+
 import React from 'react';
 import { Rocket, Star, CheckCircle2 } from 'lucide-react';
 import { servicesData, whyWorkWithMeData } from '../data/portfolioData';
