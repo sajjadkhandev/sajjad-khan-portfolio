@@ -34,6 +34,45 @@ export default function Hero() {
       { scale: 1, opacity: 1, duration: 0.75, clearProps: 'all' },
       '-=0.45'
     );
+
+    // Gentle vertical float on portrait only (never rotated)
+    gsap.to('.hero-portrait-float', {
+      y: -8,
+      duration: 2.8,
+      repeat: -1,
+      yoyo: true,
+      ease: 'sine.inOut'
+    });
+
+    // Synchronized 6s 360-degree 3D orbital rotation for back & front ring layers
+    gsap.to('.orbit-spin', {
+      rotation: 360,
+      duration: 6,
+      repeat: -1,
+      ease: 'none',
+      transformOrigin: '50% 50%'
+    });
+
+    // Subtle pulsing neon glow on ambient aura
+    gsap.to('.orbit-glow-pulse', {
+      scale: 1.08,
+      opacity: 0.85,
+      duration: 2.2,
+      repeat: -1,
+      yoyo: true,
+      ease: 'sine.inOut'
+    });
+
+    // Subtle floating green particles
+    gsap.to('.hero-ambient-particle', {
+      y: -12,
+      opacity: 0.9,
+      duration: 2.4,
+      stagger: 0.4,
+      repeat: -1,
+      yoyo: true,
+      ease: 'sine.inOut'
+    });
   }, { scope: containerRef });
 
   return (
@@ -142,24 +181,75 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Right Column: Natural Borderless Portrait on Dark Background */}
+          {/* Right Column: Natural Borderless Portrait with 3D Neon Green Orbit */}
           <div className="lg:col-span-5 flex items-center justify-center lg:justify-end relative">
-            <div className="hero-portrait relative flex items-center justify-center">
-              {/* Subtle External Ambient Green Glow behind portrait (no box/border) */}
+            <div className="hero-portrait relative flex items-center justify-center w-[330px] sm:w-[410px] lg:w-[470px] h-[380px] sm:h-[450px] lg:h-[510px]">
+              
+              {/* Pulsing Neon Green Ambient Aura behind portrait (z-0) */}
               <div
                 aria-hidden="true"
-                className="hidden dark:block absolute inset-6 -z-10 rounded-full bg-radial from-[#10e870]/15 via-transparent to-transparent blur-3xl pointer-events-none"
-              />
-              <img
-                src={personalInfo.avatar}
-                alt="Sajjad Khan — Full-Stack MERN Developer"
-                width={420}
-                height={500}
-                className="w-[300px] sm:w-[360px] lg:w-[420px] h-[370px] sm:h-[440px] lg:h-[500px] object-cover object-top [mask-image:radial-gradient(ellipse_68%_72%_at_50%_46%,black_58%,transparent_98%)]"
+                className="orbit-glow-pulse absolute inset-8 z-0 rounded-full bg-radial from-[#10e870]/20 via-[#1DCD9F]/06 to-transparent blur-3xl opacity-60 pointer-events-none"
               />
 
+              {/* Subtle Moving Green Particles around Portrait */}
+              <span aria-hidden="true" className="hero-ambient-particle absolute top-14 left-8 z-0 w-2 h-2 rounded-full bg-[#10e870]/70 shadow-[0_0_10px_#10e870] pointer-events-none" />
+              <span aria-hidden="true" className="hero-ambient-particle absolute bottom-20 left-4 z-20 w-1.5 h-1.5 rounded-full bg-[#1DCD9F]/80 shadow-[0_0_8px_#1DCD9F] pointer-events-none" />
+              <span aria-hidden="true" className="hero-ambient-particle absolute top-28 right-6 z-0 w-2 h-2 rounded-full bg-[#10e870]/75 shadow-[0_0_12px_#10e870] pointer-events-none" />
+              <span aria-hidden="true" className="hero-ambient-particle absolute bottom-14 right-10 z-20 w-1.5 h-1.5 rounded-full bg-[#10e870]/80 shadow-[0_0_10px_#10e870] pointer-events-none" />
+
+              {/* LAYER 1 (z-0): Back Half of 3D Tilted Elliptical Orbit Ring (Passes Behind Body) */}
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 flex items-center justify-center z-0 pointer-events-none -rotate-12 [clip-path:inset(0_0_50%_0)] [perspective:900px]"
+              >
+                <div
+                  className="w-[320px] sm:w-[390px] lg:w-[450px] h-[320px] sm:h-[390px] lg:h-[450px] flex items-center justify-center"
+                  style={{ transform: 'rotateX(74deg)', transformStyle: 'preserve-3d' }}
+                >
+                  <div className="orbit-spin relative w-full h-full rounded-full border-2 border-[#10e870]/35 shadow-[0_0_24px_rgba(16,232,112,0.4)]">
+                    {/* Bright Neon Energy Arc */}
+                    <div className="absolute -inset-[2px] rounded-full border-t-[3px] border-r-[3px] border-[#10e870] border-b-transparent border-l-transparent drop-shadow-[0_0_14px_rgba(16,232,112,0.95)]" />
+                    {/* Orbiting Neon Particles */}
+                    <span className="absolute -top-1.5 left-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-[#10e870] shadow-[0_0_14px_4px_rgba(16,232,112,0.95)]" />
+                    <span className="absolute bottom-6 left-10 w-2 h-2 rounded-full bg-[#1DCD9F] shadow-[0_0_10px_3px_rgba(29,205,159,0.9)]" />
+                    <span className="absolute top-1/2 -right-1.5 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-emerald-300 shadow-[0_0_12px_3px_rgba(16,232,112,0.9)]" />
+                  </div>
+                </div>
+              </div>
+
+              {/* LAYER 2 (z-10): Original Borderless Portrait with Gentle Vertical Float (Never Rotated) */}
+              <div className="hero-portrait-float relative z-10 flex items-center justify-center pointer-events-none">
+                <img
+                  src={personalInfo.avatar}
+                  alt="Sajjad Khan — Full-Stack MERN Developer"
+                  width={420}
+                  height={500}
+                  className="w-[300px] sm:w-[360px] lg:w-[420px] h-[370px] sm:h-[440px] lg:h-[500px] object-cover object-top [mask-image:radial-gradient(ellipse_68%_72%_at_50%_46%,black_58%,transparent_98%)]"
+                />
+              </div>
+
+              {/* LAYER 3 (z-20): Front Half of 3D Tilted Elliptical Orbit Ring (Passes In Front of Body) */}
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 flex items-center justify-center z-20 pointer-events-none -rotate-12 [clip-path:inset(50%_0_0_0)] [perspective:900px]"
+              >
+                <div
+                  className="w-[320px] sm:w-[390px] lg:w-[450px] h-[320px] sm:h-[390px] lg:h-[450px] flex items-center justify-center"
+                  style={{ transform: 'rotateX(74deg)', transformStyle: 'preserve-3d' }}
+                >
+                  <div className="orbit-spin relative w-full h-full rounded-full border-2 border-[#10e870]/45 shadow-[0_0_28px_rgba(16,232,112,0.5)]">
+                    {/* Bright Neon Energy Arc */}
+                    <div className="absolute -inset-[2px] rounded-full border-t-[3px] border-r-[3px] border-[#10e870] border-b-transparent border-l-transparent drop-shadow-[0_0_16px_rgba(16,232,112,0.95)]" />
+                    {/* Orbiting Neon Particles */}
+                    <span className="absolute -top-1.5 left-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-[#10e870] shadow-[0_0_14px_4px_rgba(16,232,112,0.95)]" />
+                    <span className="absolute bottom-6 left-10 w-2 h-2 rounded-full bg-[#1DCD9F] shadow-[0_0_10px_3px_rgba(29,205,159,0.9)]" />
+                    <span className="absolute top-1/2 -right-1.5 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-emerald-300 shadow-[0_0_12px_3px_rgba(16,232,112,0.9)]" />
+                  </div>
+                </div>
+              </div>
+
               {/* Stylized Motto Accent on Top Right */}
-              <div aria-hidden="true" className="hidden sm:flex flex-col font-mono text-base lg:text-lg font-bold leading-snug select-none absolute top-4 right-0 lg:-right-4 z-10">
+              <div aria-hidden="true" className="hidden sm:flex flex-col font-mono text-base lg:text-lg font-bold leading-snug select-none absolute top-4 right-0 lg:-right-2 z-20">
                 <span className="text-slate-700 dark:text-slate-200 -rotate-6">Code</span>
                 <span className="text-slate-800 dark:text-white pl-2 -rotate-3">Build</span>
                 <span className="text-[#2a9d8f] dark:text-[#10e870] pl-1 -rotate-6 underline decoration-[#10e870]/70 underline-offset-4">Grow</span>
