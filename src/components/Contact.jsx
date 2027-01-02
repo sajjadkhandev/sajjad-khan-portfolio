@@ -1,16 +1,14 @@
 'use client';
 
 import React, { useState } from 'react';
-import { 
-  Mail, 
-  MapPin, 
-  Send, 
-  Copy, 
-  Check, 
-  Loader2, 
-  MessageSquare, 
+import {
+  Mail,
+  MapPin,
+  Send,
+  Copy,
+  Check,
+  MessageSquare,
   ExternalLink,
-  Sparkles,
   AlertCircle,
   Phone
 } from 'lucide-react';
@@ -23,10 +21,11 @@ export default function Contact() {
     name: '',
     email: '',
     subject: '',
+    projectType: 'Full-Stack MERN App',
     message: ''
   });
 
-  const [formStatus, setFormStatus] = useState('idle'); // 'idle' | 'loading' | 'success' | 'error'
+  const [statusMessage, setStatusMessage] = useState('');
   const [errorMessage, setErrorMessage] = useState('');
   const [emailCopied, setEmailCopied] = useState(false);
   const [phoneCopied, setPhoneCopied] = useState(false);
@@ -43,109 +42,103 @@ export default function Contact() {
     setTimeout(() => setPhoneCopied(false), 2500);
   };
 
-  const handleSendViaWhatsApp = (e) => {
-    e.preventDefault();
-    const name = formData.name.trim() || 'Visitor';
-    const msg = formData.message.trim() || 'Hello Sajjad, I saw your portfolio and would like to connect!';
-    const subject = formData.subject.trim() ? ` [${formData.subject.trim()}]` : '';
-    const text = encodeURIComponent(`Hi Sajjad, my name is ${name}.${subject}\n\n${msg}`);
-    window.open(`https://wa.me/923069122770?text=${text}`, '_blank', 'noopener,noreferrer');
-  };
-
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
-    if (formStatus === 'error') {
-      setFormStatus('idle');
-      setErrorMessage('');
+    if (errorMessage) setErrorMessage('');
+    if (statusMessage) setStatusMessage('');
+  };
+
+  const validateForm = () => {
+    if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
+      setErrorMessage('Please fill in your name, email address, and message.');
+      return false;
     }
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(formData.email.trim())) {
+      setErrorMessage('Please enter a valid email address.');
+      return false;
+    }
+    return true;
+  };
+
+  const handleSendViaWhatsApp = (e) => {
+    e.preventDefault();
+    const name = formData.name.trim() || 'Visitor';
+    const type = formData.projectType ? ` (${formData.projectType})` : '';
+    const subject = formData.subject.trim() ? ` [${formData.subject.trim()}]` : '';
+    const msg = formData.message.trim() || 'Hello Sajjad, I saw your portfolio and would like to connect!';
+    const text = encodeURIComponent(`Hi Sajjad, my name is ${name}${type}.${subject}\n\n${msg}`);
+    window.open(`https://wa.me/923069122770?text=${text}`, '_blank', 'noopener,noreferrer');
+    setStatusMessage('WhatsApp chat opened in a new tab.');
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    if (!validateForm()) return;
 
-    // Basic validation
-    if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
-      setFormStatus('error');
-      setErrorMessage('Please fill in all required fields.');
-      return;
-    }
+    const subjectText = formData.subject.trim()
+      ? `${formData.subject.trim()} (${formData.projectType})`
+      : `Portfolio Inquiry: ${formData.projectType} from ${formData.name.trim()}`;
 
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(formData.email.trim())) {
-      setFormStatus('error');
-      setErrorMessage('Please provide a valid email address.');
-      return;
-    }
+    const bodyText = `Name: ${formData.name.trim()}\nEmail: ${formData.email.trim()}\nProject Type: ${formData.projectType}\n\nMessage:\n${formData.message.trim()}`;
 
-    setFormStatus('loading');
-
-    // Simulate sending message to developer
-    setTimeout(() => {
-      setFormStatus('success');
-      setFormData({
-        name: '',
-        email: '',
-        subject: '',
-        message: ''
-      });
-    }, 1200);
+    const mailtoUrl = `mailto:${personalInfo.social.email}?subject=${encodeURIComponent(subjectText)}&body=${encodeURIComponent(bodyText)}`;
+    window.location.href = mailtoUrl;
+    setStatusMessage('Your email app has been opened with your message pre-filled.');
   };
 
   return (
-    <section id="contact" aria-labelledby="contact-heading" className="py-14 sm:py-16 relative overflow-hidden bg-transparent">
+    <section id="contact" aria-labelledby="contact-heading" className="py-12 sm:py-16 relative overflow-hidden bg-transparent">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <AnimatedSection className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-50 dark:bg-[#10e870]/10 border border-teal-200 dark:border-[#10e870]/30 text-[#2a9d8f] dark:text-[#10e870] text-xs font-mono font-semibold mb-4 shadow-xs">
-            <MessageSquare className="w-3.5 h-3.5 text-[#2a9d8f] dark:text-[#10e870]" />
-            <span>LET'S CONNECT</span>
+        <AnimatedSection className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
+          <div>
+            <span className="inline-block text-xs font-mono uppercase tracking-widest text-[#16A34A] dark:text-[#00E676] font-semibold mb-2">
+              07 // CONTACT
+            </span>
+            <h2 id="contact-heading" className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+              Get In <span className="text-[#16A34A] dark:text-[#00E676]">Touch</span>
+            </h2>
           </div>
-          <h2 id="contact-heading" className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-4">
-            Get In <span className="text-[#2a9d8f] dark:text-[#10e870]">Touch</span>
-          </h2>
-          <p className="text-slate-600 dark:text-slate-400 text-base sm:text-lg">
-            Have a website idea, a project in mind, or want to hire a developer? Reach out anytime—I'd love to help.
+          <p className="text-sm text-slate-600 dark:text-[#9CA3AF] max-w-md">
+            Have a website idea, a project in mind, or a role to discuss? Reach out directly via email or WhatsApp.
           </p>
         </AnimatedSection>
 
-        {/* Two-Column Clean Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        {/* Contact Bento Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           
-          {/* Left Column: Direct Contact Information Cards */}
-          <AnimatedSection delay={100} direction="right" className="lg:col-span-5 space-y-4">
+          {/* Left Column: Direct Contact Cards */}
+          <AnimatedSection delay={80} className="lg:col-span-5 space-y-4">
             
-            {/* WhatsApp & Direct Call Card */}
-            <div className="rounded-2xl bg-white/95 dark:bg-[#0f1729]/90 border border-slate-200/90 dark:border-slate-800/90 p-6 backdrop-blur-xl hover:border-[#2a9d8f]/60 dark:hover:border-[#10e870]/50 transition-all duration-300 shadow-md shadow-slate-200/50 dark:shadow-black/40 group">
-              <div className="flex items-center justify-between gap-4">
+            {/* WhatsApp & Direct Call */}
+            <div className="rounded-2xl bg-white/95 dark:bg-[#111814] border border-slate-200 dark:border-[#24332A] hover:border-[#16A34A]/60 dark:hover:border-[#00E676]/50 p-5 transition-all shadow-sm dark:shadow-black/30">
+              <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-3.5">
-                  <div className="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-600 dark:text-emerald-400 group-hover:scale-105 transition-transform">
+                  <div className="p-3 rounded-xl bg-emerald-50 dark:bg-[#0D120F] border border-emerald-200 dark:border-[#24332A] text-[#16A34A] dark:text-[#00E676]">
                     <WhatsappIcon className="w-5 h-5 fill-current" />
                   </div>
                   <div>
-                    <span className="text-xs font-mono text-[#2a9d8f] dark:text-[#1DCD9F] font-semibold flex items-center gap-1.5">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#2a9d8f] dark:bg-[#1DCD9F] animate-pulse"></span>
-                      WhatsApp & Direct Call
+                    <span className="text-xs font-mono text-[#16A34A] dark:text-[#00E676] font-semibold block">
+                      WhatsApp &amp; Direct Call
                     </span>
                     <a
                       href={personalInfo.social.whatsappDirect}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-base font-bold font-mono text-slate-900 dark:text-white hover:text-[#2a9d8f] dark:hover:text-[#1DCD9F] transition-colors"
+                      className="text-base font-bold font-mono text-slate-900 dark:text-white hover:text-[#16A34A] dark:hover:text-[#00E676] transition-colors"
                     >
                       {personalInfo.social.phoneDisplay}
                     </a>
-                    <div className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
-                      Direct WhatsApp message & voice
-                    </div>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-1.5 shrink-0">
                   <a
                     href={`tel:${personalInfo.social.phone}`}
-                    className="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:text-[#2a9d8f] dark:hover:text-[#1DCD9F] hover:border-[#2a9d8f] dark:hover:border-[#1DCD9F] transition-all"
+                    className="p-2 rounded-lg bg-slate-100 dark:bg-[#0D120F] border border-slate-200 dark:border-[#24332A] text-slate-700 dark:text-white hover:border-[#00E676]"
                     title="Direct Phone Call"
                     aria-label="Direct Phone Call"
                   >
@@ -154,32 +147,28 @@ export default function Contact() {
                   <button
                     type="button"
                     onClick={handleCopyPhone}
-                    className="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:text-[#2a9d8f] dark:hover:text-[#1DCD9F] hover:border-[#2a9d8f] dark:hover:border-[#1DCD9F] transition-all cursor-pointer"
+                    className="p-2 rounded-lg bg-slate-100 dark:bg-[#0D120F] border border-slate-200 dark:border-[#24332A] text-slate-700 dark:text-white hover:border-[#00E676] cursor-pointer"
                     title="Copy phone number"
                     aria-label="Copy phone number"
                   >
-                    {phoneCopied ? (
-                      <Check className="w-4 h-4 text-[#2a9d8f] dark:text-[#1DCD9F]" />
-                    ) : (
-                      <Copy className="w-4 h-4" />
-                    )}
+                    {phoneCopied ? <Check className="w-4 h-4 text-[#00E676]" /> : <Copy className="w-4 h-4" />}
                   </button>
                 </div>
               </div>
             </div>
 
-            {/* Email Contact Card */}
-            <div className="rounded-2xl bg-white/95 dark:bg-[#0f1729]/90 border border-slate-200/90 dark:border-slate-800/90 p-6 backdrop-blur-xl hover:border-[#2a9d8f]/60 dark:hover:border-[#10e870]/50 transition-all duration-300 shadow-md shadow-slate-200/50 dark:shadow-black/40 group">
-              <div className="flex items-center justify-between gap-4">
+            {/* Direct Email */}
+            <div className="rounded-2xl bg-white/95 dark:bg-[#111814] border border-slate-200 dark:border-[#24332A] hover:border-[#16A34A]/60 dark:hover:border-[#00E676]/50 p-5 transition-all shadow-sm dark:shadow-black/30">
+              <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-3.5">
-                  <div className="p-3 rounded-xl bg-teal-50 dark:bg-[#1DCD9F]/10 border border-teal-200 dark:border-[#1DCD9F]/30 text-[#2a9d8f] dark:text-[#1DCD9F] group-hover:scale-105 transition-transform">
+                  <div className="p-3 rounded-xl bg-emerald-50 dark:bg-[#0D120F] border border-emerald-200 dark:border-[#24332A] text-[#16A34A] dark:text-[#00E676]">
                     <Mail className="w-5 h-5" />
                   </div>
                   <div>
-                    <span className="text-xs font-mono text-slate-500 dark:text-slate-400 block">Direct Email</span>
+                    <span className="text-xs font-mono text-slate-500 dark:text-[#9CA3AF] block">Direct Email</span>
                     <a
                       href={`mailto:${personalInfo.social.email}`}
-                      className="text-base font-semibold text-slate-900 dark:text-white hover:text-[#2a9d8f] dark:hover:text-[#1DCD9F] transition-colors break-all"
+                      className="text-sm sm:text-base font-semibold text-slate-900 dark:text-white hover:text-[#16A34A] dark:hover:text-[#00E676] transition-colors break-all"
                     >
                       {personalInfo.social.email}
                     </a>
@@ -189,195 +178,133 @@ export default function Contact() {
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:text-[#2a9d8f] dark:hover:text-[#1DCD9F] hover:border-[#2a9d8f] dark:hover:border-[#1DCD9F] transition-all shrink-0 cursor-pointer"
-                  title="Copy email to clipboard"
+                  className="p-2 rounded-lg bg-slate-100 dark:bg-[#0D120F] border border-slate-200 dark:border-[#24332A] text-slate-700 dark:text-white hover:border-[#00E676] shrink-0 cursor-pointer"
+                  title="Copy email"
                   aria-label="Copy email"
                 >
-                  {emailCopied ? (
-                    <Check className="w-4 h-4 text-[#2a9d8f] dark:text-[#1DCD9F]" />
-                  ) : (
-                    <Copy className="w-4 h-4" />
-                  )}
+                  {emailCopied ? <Check className="w-4 h-4 text-[#00E676]" /> : <Copy className="w-4 h-4" />}
                 </button>
               </div>
             </div>
 
-            {/* Location Card */}
-            <div className="rounded-2xl bg-white/95 dark:bg-[#0f1729]/90 border border-slate-200/90 dark:border-slate-800/90 p-6 backdrop-blur-xl hover:border-[#2a9d8f]/60 dark:hover:border-[#10e870]/50 transition-all duration-300 shadow-md shadow-slate-200/50 dark:shadow-black/40">
+            {/* Location */}
+            <div className="rounded-2xl bg-white/95 dark:bg-[#111814] border border-slate-200 dark:border-[#24332A] p-5 shadow-sm dark:shadow-black/30">
               <div className="flex items-start gap-3.5">
-                <div className="p-3 rounded-xl bg-teal-50 dark:bg-[#1DCD9F]/10 border border-teal-200 dark:border-[#1DCD9F]/30 text-[#2a9d8f] dark:text-[#1DCD9F]">
+                <div className="p-3 rounded-xl bg-emerald-50 dark:bg-[#0D120F] border border-emerald-200 dark:border-[#24332A] text-[#16A34A] dark:text-[#00E676]">
                   <MapPin className="w-5 h-5" />
                 </div>
                 <div>
-                  <span className="text-xs font-mono text-slate-500 dark:text-slate-400 block mb-1">Location & Base</span>
+                  <span className="text-xs font-mono text-slate-500 dark:text-[#9CA3AF] block mb-0.5">Location</span>
                   <div className="text-base font-semibold text-slate-900 dark:text-white">
-                    Karachi, Pakistan
+                    {personalInfo.location.current}
                   </div>
-                  <div className="text-xs text-slate-500 dark:text-slate-400 font-mono mt-0.5">
-                    Originally from Waziristan, Pakistan
-                  </div>
-                  <div className="mt-3 flex items-center gap-2 text-xs text-[#2a9d8f] dark:text-[#1DCD9F] font-mono font-medium">
-                    <span className="w-2 h-2 rounded-full bg-[#2a9d8f] dark:bg-[#1DCD9F]"></span>
-                    Available for Remote & Onsite (Karachi)
+                  <div className="text-xs text-slate-500 dark:text-[#9CA3AF] font-mono">
+                    Originally from {personalInfo.location.origin}
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* Social Links Cards (GitHub & LinkedIn) */}
+            {/* Social Cards */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {/* GitHub */}
               <a
                 href={personalInfo.social.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group p-5 rounded-2xl bg-white/90 dark:bg-slate-900/75 border border-slate-200/90 dark:border-slate-800/90 hover:border-[#2a9d8f]/60 dark:hover:border-[#1DCD9F]/60 hover:bg-slate-50/80 dark:hover:bg-slate-800/70 transition-all duration-300 backdrop-blur-xl shadow-md shadow-slate-200/40 dark:shadow-black/30 flex items-center justify-between"
+                className="group p-4 rounded-2xl bg-white/95 dark:bg-[#111814] border border-slate-200 dark:border-[#24332A] hover:border-[#16A34A] dark:hover:border-[#00E676] transition-all flex items-center justify-between"
               >
                 <div className="flex items-center gap-3">
-                  <div className="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 group-hover:text-[#2a9d8f] dark:group-hover:text-[#1DCD9F] group-hover:border-[#2a9d8f] dark:group-hover:border-[#1DCD9F] transition-colors">
-                    <GithubIcon className="w-5 h-5" />
-                  </div>
+                  <GithubIcon className="w-5 h-5 text-slate-700 dark:text-white group-hover:text-[#00E676]" />
                   <div>
-                    <span className="text-xs font-mono text-slate-500 dark:text-slate-400 block">Code Repository</span>
-                    <span className="text-sm font-semibold text-slate-900 dark:text-white group-hover:text-[#2a9d8f] dark:group-hover:text-[#1DCD9F] transition-colors">
-                      GitHub Profile
-                    </span>
+                    <span className="text-[11px] font-mono text-slate-500 dark:text-[#9CA3AF] block">Code</span>
+                    <span className="text-sm font-semibold text-slate-900 dark:text-white">GitHub</span>
                   </div>
                 </div>
-                <ExternalLink className="w-4 h-4 text-slate-400 group-hover:text-[#2a9d8f] dark:group-hover:text-[#1DCD9F] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                <ExternalLink className="w-4 h-4 text-slate-400 group-hover:text-[#00E676]" />
               </a>
 
-              {/* LinkedIn */}
               <a
                 href={personalInfo.social.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group p-5 rounded-2xl bg-white/90 dark:bg-slate-900/75 border border-slate-200/90 dark:border-slate-800/90 hover:border-[#2a9d8f]/60 dark:hover:border-[#1DCD9F]/60 hover:bg-slate-50/80 dark:hover:bg-slate-800/70 transition-all duration-300 backdrop-blur-xl shadow-md shadow-slate-200/40 dark:shadow-black/30 flex items-center justify-between"
+                className="group p-4 rounded-2xl bg-white/95 dark:bg-[#111814] border border-slate-200 dark:border-[#24332A] hover:border-[#16A34A] dark:hover:border-[#00E676] transition-all flex items-center justify-between"
               >
                 <div className="flex items-center gap-3">
-                  <div className="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 group-hover:text-[#2a9d8f] dark:group-hover:text-[#1DCD9F] group-hover:border-[#2a9d8f] dark:group-hover:border-[#1DCD9F] transition-colors">
-                    <LinkedinIcon className="w-5 h-5" />
-                  </div>
+                  <LinkedinIcon className="w-5 h-5 text-slate-700 dark:text-white group-hover:text-[#00E676]" />
                   <div>
-                    <span className="text-xs font-mono text-slate-500 dark:text-slate-400 block">Professional Network</span>
-                    <span className="text-sm font-semibold text-slate-900 dark:text-white group-hover:text-[#2a9d8f] dark:group-hover:text-[#1DCD9F] transition-colors">
-                      LinkedIn Profile
-                    </span>
+                    <span className="text-[11px] font-mono text-slate-500 dark:text-[#9CA3AF] block">Network</span>
+                    <span className="text-sm font-semibold text-slate-900 dark:text-white">LinkedIn</span>
                   </div>
                 </div>
-                <ExternalLink className="w-4 h-4 text-slate-400 group-hover:text-[#2a9d8f] dark:group-hover:text-[#1DCD9F] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                <ExternalLink className="w-4 h-4 text-slate-400 group-hover:text-[#00E676]" />
               </a>
-            </div>
-
-            {/* Quick response commitment notice */}
-            <div className="p-4 rounded-xl bg-white/90 dark:bg-slate-900/75 border border-slate-200 dark:border-slate-800 text-xs font-mono text-slate-700 dark:text-slate-300 flex items-center gap-2.5 shadow-sm dark:shadow-black/30">
-              <Sparkles className="w-4 h-4 text-[#2a9d8f] dark:text-[#1DCD9F] shrink-0" />
-              <span>Prompt reply assured within 24-48 business hours.</span>
             </div>
 
           </AnimatedSection>
 
-          {/* Right Column: Functional Contact Form & Direct WhatsApp */}
-          <AnimatedSection delay={200} direction="left" className="lg:col-span-7">
-            <div className="rounded-2xl bg-white/95 dark:bg-[#0f1729]/90 border border-slate-200/90 dark:border-slate-800/90 p-6 sm:p-8 backdrop-blur-xl shadow-lg shadow-slate-200/50 dark:shadow-black/40 hover:border-[#2a9d8f]/40 dark:hover:border-[#10e870]/40 transition-all duration-300 relative">
-              
-              <h3 className="text-xl font-bold text-slate-900 dark:text-white tracking-tight mb-1">
-                Send a Message
-              </h3>
-              <p className="text-xs font-mono text-slate-500 dark:text-slate-400 mb-5">
-                Send a quick message below or chat directly on WhatsApp.
+          {/* Right Column: Contact Form */}
+          <AnimatedSection delay={140} className="lg:col-span-7">
+            <div className="rounded-2xl bg-white/95 dark:bg-[#111814] border border-slate-200 dark:border-[#24332A] p-6 sm:p-8 shadow-sm dark:shadow-black/30">
+              <div className="flex items-center gap-2.5 mb-1">
+                <MessageSquare className="w-5 h-5 text-[#16A34A] dark:text-[#00E676]" />
+                <h3 className="text-xl font-bold text-slate-900 dark:text-white">Send a Message</h3>
+              </div>
+              <p className="text-xs font-mono text-slate-500 dark:text-[#9CA3AF] mb-6">
+                Fill in the details below to message directly via Email or WhatsApp.
               </p>
 
-              {/* Direct WhatsApp Quick Contact Box */}
-              <div className="mb-6 p-4 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/35 border border-emerald-200/80 dark:border-emerald-800/60 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3.5 shadow-sm">
-                <div className="flex items-center gap-3">
-                  <div className="p-2.5 rounded-xl bg-emerald-600 text-white shadow-sm shrink-0">
-                    <WhatsappIcon className="w-5 h-5 fill-current" />
+              <form onSubmit={handleSubmit} className="space-y-4">
+                {errorMessage && (
+                  <div className="p-3.5 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 flex items-center gap-3 text-xs text-rose-700 dark:text-rose-300">
+                    <AlertCircle className="w-4 h-4 shrink-0" />
+                    <span>{errorMessage}</span>
                   </div>
+                )}
+
+                {statusMessage && (
+                  <div className="p-3.5 rounded-xl bg-emerald-50 dark:bg-[#0D120F] border border-emerald-200 dark:border-[#00E676]/50 flex items-center gap-3 text-xs text-[#16A34A] dark:text-[#00E676]">
+                    <Check className="w-4 h-4 shrink-0" />
+                    <span>{statusMessage}</span>
+                  </div>
+                )}
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <div className="text-xs font-mono font-semibold text-[#2a9d8f] dark:text-[#1DCD9F] flex items-center gap-1.5">
-                      <span className="w-2 h-2 rounded-full bg-[#2a9d8f] dark:bg-[#1DCD9F] animate-pulse"></span>
-                      Want an instant reply?
-                    </div>
-                    <div className="text-sm font-bold font-mono text-slate-900 dark:text-white">
-                      WhatsApp: {personalInfo.social.phoneDisplay}
-                    </div>
-                  </div>
-                </div>
-                <a
-                  href={personalInfo.social.whatsappDirect}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-mono font-extrabold text-white bg-gradient-to-r from-[#2a9d8f] to-[#1DCD9F] hover:brightness-105 shadow-md shadow-[#2a9d8f]/20 transition-all hover:scale-102 active:scale-98 shrink-0 w-full sm:w-auto"
-                >
-                  <WhatsappIcon className="w-3.5 h-3.5 fill-current" />
-                  <span>Chat on WhatsApp</span>
-                  <ExternalLink className="w-3 h-3" />
-                </a>
-              </div>
-
-              {formStatus === 'success' ? (
-                <div className="py-12 px-6 text-center rounded-xl bg-teal-50/60 dark:bg-[#1DCD9F]/10 border border-teal-200 dark:border-[#1DCD9F]/30">
-                  <div className="w-12 h-12 rounded-full bg-white dark:bg-slate-900 border border-[#2a9d8f] dark:border-[#1DCD9F] text-[#2a9d8f] dark:text-[#1DCD9F] flex items-center justify-center mx-auto mb-4 shadow-sm">
-                    <Check className="w-6 h-6" />
-                  </div>
-                  <h4 className="text-lg font-bold text-slate-900 dark:text-white mb-2">Message Dispatched!</h4>
-                  <p className="text-sm text-slate-700 dark:text-slate-300 max-w-md mx-auto mb-6">
-                    Thank you for reaching out. Sajjad has received your note and will review and respond promptly.
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => setFormStatus('idle')}
-                    className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#2a9d8f] to-[#1DCD9F] text-xs font-mono font-extrabold text-white hover:brightness-105 transition-all cursor-pointer shadow-md shadow-[#2a9d8f]/25"
-                  >
-                    Send Another Message
-                  </button>
-                </div>
-              ) : (
-                <form onSubmit={handleSubmit} className="space-y-4">
-                  {formStatus === 'error' && (
-                    <div className="p-3.5 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 flex items-center gap-3 text-xs text-rose-700 dark:text-rose-300">
-                      <AlertCircle className="w-4 h-4 shrink-0 text-rose-600 dark:text-rose-400" />
-                      <span>{errorMessage}</span>
-                    </div>
-                  )}
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label htmlFor="name" className="block text-xs font-mono text-slate-700 dark:text-slate-300 mb-1.5 font-medium">
-                        Your Name <span className="text-[#2a9d8f] dark:text-[#1DCD9F]">*</span>
-                      </label>
-                      <input
-                        type="text"
-                        id="name"
-                        name="name"
-                        value={formData.name}
-                        onChange={handleChange}
-                        placeholder="John Doe"
-                        required
-                        className="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-slate-900 focus:outline-none focus:border-[#2a9d8f] dark:focus:border-[#1DCD9F] focus:ring-1 focus:ring-[#2a9d8f]/40 text-sm transition-all"
-                      />
-                    </div>
-
-                    <div>
-                      <label htmlFor="email" className="block text-xs font-mono text-slate-700 dark:text-slate-300 mb-1.5 font-medium">
-                        Email Address <span className="text-[#2a9d8f] dark:text-[#1DCD9F]">*</span>
-                      </label>
-                      <input
-                        type="email"
-                        id="email"
-                        name="email"
-                        value={formData.email}
-                        onChange={handleChange}
-                        placeholder="john@example.com"
-                        required
-                        className="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-slate-900 focus:outline-none focus:border-[#2a9d8f] dark:focus:border-[#1DCD9F] focus:ring-1 focus:ring-[#2a9d8f]/40 text-sm transition-all"
-                      />
-                    </div>
+                    <label htmlFor="name" className="block text-xs font-mono text-slate-700 dark:text-white mb-1.5 font-medium">
+                      Full Name <span className="text-[#16A34A] dark:text-[#00E676]">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      id="name"
+                      name="name"
+                      value={formData.name}
+                      onChange={handleChange}
+                      placeholder="Your full name"
+                      required
+                      className="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0D120F] border border-slate-200 dark:border-[#24332A] text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#16A34A] dark:focus:border-[#00E676] text-sm transition-colors"
+                    />
                   </div>
 
                   <div>
-                    <label htmlFor="subject" className="block text-xs font-mono text-slate-700 dark:text-slate-300 mb-1.5 font-medium">
+                    <label htmlFor="email" className="block text-xs font-mono text-slate-700 dark:text-white mb-1.5 font-medium">
+                      Email Address <span className="text-[#16A34A] dark:text-[#00E676]">*</span>
+                    </label>
+                    <input
+                      type="email"
+                      id="email"
+                      name="email"
+                      value={formData.email}
+                      onChange={handleChange}
+                      placeholder="you@example.com"
+                      required
+                      className="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0D120F] border border-slate-200 dark:border-[#24332A] text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#16A34A] dark:focus:border-[#00E676] text-sm transition-colors"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label htmlFor="subject" className="block text-xs font-mono text-slate-700 dark:text-white mb-1.5 font-medium">
                       Subject
                     </label>
                     <input
@@ -386,64 +313,70 @@ export default function Contact() {
                       name="subject"
                       value={formData.subject}
                       onChange={handleChange}
-                      placeholder="Full-Stack Opportunity / Project Collaboration"
-                      className="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-slate-900 focus:outline-none focus:border-[#2a9d8f] dark:focus:border-[#1DCD9F] focus:ring-1 focus:ring-[#2a9d8f]/40 text-sm transition-all"
+                      placeholder="Project inquiry or role"
+                      className="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0D120F] border border-slate-200 dark:border-[#24332A] text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#16A34A] dark:focus:border-[#00E676] text-sm transition-colors"
                     />
                   </div>
 
                   <div>
-                    <label htmlFor="message" className="block text-xs font-mono text-slate-700 dark:text-slate-300 mb-1.5 font-medium">
-                      Message <span className="text-[#2a9d8f] dark:text-[#1DCD9F]">*</span>
+                    <label htmlFor="projectType" className="block text-xs font-mono text-slate-700 dark:text-white mb-1.5 font-medium">
+                      Project Type
                     </label>
-                    <textarea
-                      id="message"
-                      name="message"
-                      rows={5}
-                      value={formData.message}
+                    <select
+                      id="projectType"
+                      name="projectType"
+                      value={formData.projectType}
                       onChange={handleChange}
-                      placeholder="Hi Sajjad, I'd like to discuss a project..."
-                      required
-                      className="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:bg-white dark:focus:bg-slate-900 focus:outline-none focus:border-[#2a9d8f] dark:focus:border-[#1DCD9F] focus:ring-1 focus:ring-[#2a9d8f]/40 text-sm transition-all resize-none"
-                    />
-                  </div>
-
-                  {/* Dual Action Buttons */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-                    <button
-                      type="button"
-                      onClick={handleSendViaWhatsApp}
-                      className="w-full py-3.5 px-4 rounded-xl font-bold text-xs text-white bg-emerald-600 hover:bg-emerald-500 shadow-md shadow-emerald-600/30 transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer hover:scale-[1.02] active:scale-[0.99]"
+                      className="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0D120F] border border-slate-200 dark:border-[#24332A] text-slate-900 dark:text-white focus:outline-none focus:border-[#16A34A] dark:focus:border-[#00E676] text-sm transition-colors"
                     >
-                      <WhatsappIcon className="w-4 h-4 fill-current" />
-                      <span>Send via WhatsApp</span>
-                    </button>
-
-                    <button
-                      type="submit"
-                      disabled={formStatus === 'loading'}
-                      className="w-full py-3.5 px-4 rounded-xl font-extrabold text-xs text-white bg-gradient-to-r from-[#2a9d8f] to-[#1DCD9F] hover:brightness-105 shadow-lg shadow-[#2a9d8f]/25 transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed active:scale-[0.99]"
-                    >
-                      {formStatus === 'loading' ? (
-                        <>
-                          <Loader2 className="w-4 h-4 animate-spin text-white" />
-                          <span>Sending...</span>
-                        </>
-                      ) : (
-                        <>
-                          <Send className="w-4 h-4" />
-                          <span>Send Message</span>
-                        </>
-                      )}
-                    </button>
+                      <option value="Full-Stack MERN App">Full-Stack MERN App</option>
+                      <option value="Frontend Website">Frontend Website</option>
+                      <option value="REST API & Backend">REST API &amp; Backend</option>
+                      <option value="Portfolio / Business Site">Portfolio / Business Site</option>
+                      <option value="Full-Time / Freelance Role">Full-Time / Freelance Role</option>
+                    </select>
                   </div>
-                </form>
-              )}
+                </div>
 
+                <div>
+                  <label htmlFor="message" className="block text-xs font-mono text-slate-700 dark:text-white mb-1.5 font-medium">
+                    Message <span className="text-[#16A34A] dark:text-[#00E676]">*</span>
+                  </label>
+                  <textarea
+                    id="message"
+                    name="message"
+                    rows={4}
+                    value={formData.message}
+                    onChange={handleChange}
+                    placeholder="Tell me about your project or opportunity..."
+                    required
+                    className="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-[#0D120F] border border-slate-200 dark:border-[#24332A] text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-[#16A34A] dark:focus:border-[#00E676] text-sm transition-colors resize-none"
+                  />
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                  <button
+                    type="button"
+                    onClick={handleSendViaWhatsApp}
+                    className="w-full py-3 px-4 rounded-xl font-bold text-xs text-white bg-[#16A34A] hover:brightness-105 transition-all flex items-center justify-center gap-2 cursor-pointer"
+                  >
+                    <WhatsappIcon className="w-4 h-4 fill-current" />
+                    <span>Send via WhatsApp</span>
+                  </button>
+
+                  <button
+                    type="submit"
+                    className="w-full py-3 px-4 rounded-xl font-bold text-xs text-white dark:text-[#080C0A] bg-slate-900 dark:bg-[#00E676] hover:brightness-105 transition-all flex items-center justify-center gap-2 cursor-pointer"
+                  >
+                    <Send className="w-4 h-4" />
+                    <span>Send via Email</span>
+                  </button>
+                </div>
+              </form>
             </div>
           </AnimatedSection>
 
         </div>
-
       </div>
     </section>
   );

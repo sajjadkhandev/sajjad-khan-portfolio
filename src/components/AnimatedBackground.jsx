@@ -281,21 +281,15 @@ export default function AnimatedBackground() {
   return (
     <div
       aria-hidden="true"
-      className="fixed inset-0 pointer-events-none -z-10 overflow-hidden bg-[#ffffff] dark:bg-[#080d1a] transition-colors duration-500"
+      className="fixed inset-0 pointer-events-none -z-10 overflow-hidden bg-[#ffffff] dark:bg-[#080C0A] transition-colors duration-500"
     >
       {/* Very Subtle Dot / Grid Pattern */}
-      <div className="absolute inset-0 bg-tech-grid-light opacity-30 dark:opacity-15" />
-      <div className="absolute inset-0 bg-tech-dots-light opacity-25 dark:opacity-15" />
+      <div className="absolute inset-0 bg-tech-grid-light opacity-25 dark:opacity-20" />
+      <div className="absolute inset-0 bg-tech-dots-light opacity-20 dark:opacity-15" />
 
-      {/* Subtle, Calm Ambient Glow Blobs */}
-      {/* Blob 1: Soft Teal Glow (Top Left) */}
-      <div className="absolute -top-32 -left-32 w-[550px] h-[550px] sm:w-[700px] sm:h-[700px] rounded-full bg-gradient-to-tr from-[#2a9d8f]/06 via-[#1DCD9F]/04 to-transparent dark:from-[#1DCD9F]/06 dark:via-[#2a9d8f]/04 blur-3xl animate-orb-float-1 pointer-events-none" />
-
-      {/* Blob 2: Soft Mint / Cyan (Top Right) */}
-      <div className="absolute top-1/4 -right-32 w-[500px] h-[500px] sm:w-[650px] sm:h-[650px] rounded-full bg-gradient-to-bl from-[#1DCD9F]/06 via-[#2a9d8f]/04 to-transparent dark:from-cyan-500/05 dark:via-[#1DCD9F]/03 blur-3xl animate-orb-float-2 pointer-events-none" />
-
-      {/* Blob 3: Subtle Bottom Glow */}
-      <div className="absolute -bottom-36 left-1/3 -translate-x-1/2 w-[600px] h-[600px] sm:w-[750px] sm:h-[750px] rounded-full bg-gradient-to-t from-[#2a9d8f]/05 via-[#1DCD9F]/03 to-transparent dark:from-[#2a9d8f]/06 dark:via-[#1DCD9F]/03 blur-3xl animate-orb-float-3 pointer-events-none" />
+      {/* Soft Emerald Ambient Lighting */}
+      <div className="absolute -top-32 -left-32 w-[520px] h-[520px] sm:w-[680px] sm:h-[680px] rounded-full bg-gradient-to-tr from-[#16A34A]/08 via-[#00E676]/04 to-transparent dark:from-[#00E676]/06 dark:via-[#16A34A]/04 blur-3xl pointer-events-none" />
+      <div className="absolute top-1/3 -right-32 w-[480px] h-[480px] sm:w-[620px] sm:h-[620px] rounded-full bg-gradient-to-bl from-[#00E676]/06 via-[#16A34A]/03 to-transparent dark:from-[#00E676]/05 dark:via-[#16A34A]/03 blur-3xl pointer-events-none" />
 
       {/* Canvas for Particles, Mesh Connections & Animated Tech Lines */}
       <canvas

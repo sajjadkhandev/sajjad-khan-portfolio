@@ -1,20 +1,18 @@
 'use client';
 
 import React, { useRef } from 'react';
-import { Briefcase, Calendar, CheckCircle2, Code2, Layers } from 'lucide-react';
+import { GraduationCap, Award } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
-import { experienceData } from '../data/portfolioData';
+import { timelineData } from '../data/portfolioData';
 import AnimatedSection from './AnimatedSection';
 
 gsap.registerPlugin(ScrollTrigger);
 
 export default function Experience() {
-  const item = experienceData[0]; // Exactly 1 single entry as strictly constrained
   const containerRef = useRef(null);
   const lineRef = useRef(null);
-  const nodeRef = useRef(null);
 
   useGSAP(() => {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -26,30 +24,11 @@ export default function Experience() {
         { scaleY: 0, transformOrigin: 'top center' },
         {
           scaleY: 1,
-          duration: 1.2,
+          duration: 1.1,
           ease: 'power2.inOut',
           scrollTrigger: {
             trigger: containerRef.current,
-            start: 'top 80%',
-            once: true
-          }
-        }
-      );
-    }
-
-    if (nodeRef.current) {
-      gsap.fromTo(
-        nodeRef.current,
-        { scale: 0, opacity: 0 },
-        {
-          scale: 1,
-          opacity: 1,
-          duration: 0.6,
-          delay: 0.4,
-          ease: 'back.out(2)',
-          scrollTrigger: {
-            trigger: containerRef.current,
-            start: 'top 80%',
+            start: 'top 82%',
             once: true
           }
         }
@@ -58,106 +37,66 @@ export default function Experience() {
   }, { scope: containerRef });
 
   return (
-    <section ref={containerRef} id="experience" aria-labelledby="experience-heading" className="py-14 sm:py-16 relative overflow-hidden bg-transparent">
+    <section ref={containerRef} id="experience" aria-labelledby="experience-heading" className="py-12 sm:py-16 relative overflow-hidden bg-transparent">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <AnimatedSection className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-50 dark:bg-[#1DCD9F]/10 border border-teal-200 dark:border-[#1DCD9F]/30 text-[#2a9d8f] dark:text-[#1DCD9F] text-xs font-mono font-semibold mb-4 shadow-xs">
-            <Briefcase className="w-3.5 h-3.5 text-[#2a9d8f] dark:text-[#1DCD9F]" />
-            <span>PRACTICAL TRACK RECORD</span>
+        <AnimatedSection className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-10">
+          <div>
+            <span className="inline-block text-xs font-mono uppercase tracking-widest text-[#16A34A] dark:text-[#00E676] font-semibold mb-2">
+              03 // EDUCATION &amp; JOURNEY
+            </span>
+            <h2 id="experience-heading" className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+              Learning &amp; <span className="text-[#16A34A] dark:text-[#00E676]">Experience</span>
+            </h2>
           </div>
-          <h2 id="experience-heading" className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-4">
-            Work <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#2a9d8f] via-teal-600 to-[#1bb48c] dark:from-[#1DCD9F] dark:via-emerald-400 dark:to-cyan-400">Experience</span>
-          </h2>
-          <p className="text-slate-600 dark:text-slate-400 text-base sm:text-lg">
-            Hands-on experience building complete, real-world web applications from start to finish.
+          <p className="text-sm text-slate-600 dark:text-[#9CA3AF] max-w-md">
+            Verified educational milestones, Saylani SMIT graduation, bootcamps, and hands-on development journey.
           </p>
         </AnimatedSection>
 
-        {/* Timeline Container */}
+        {/* Interactive Vertical Timeline */}
         <div className="relative">
-          {/* Vertical timeline line with Mint & Teal Gradient animated with GSAP */}
-          <div 
+          <div
             ref={lineRef}
-            className="absolute left-4 sm:left-8 top-6 bottom-6 w-0.5 bg-gradient-to-b from-[#2a9d8f] via-[#1DCD9F] to-slate-200 dark:to-slate-800 will-change-transform"
+            className="absolute left-4 sm:left-6 top-4 bottom-4 w-0.5 bg-gradient-to-b from-[#00E676] via-[#16A34A] to-[#24332A] will-change-transform"
           />
 
-          {/* Single Experience Card (Strict Constraint: Exactly 1 card, 1 year, no fake company) */}
-          <div className="relative pl-12 sm:pl-20">
-            {/* Glowing timeline node */}
-            <div 
-              ref={nodeRef}
-              className="absolute left-2 sm:left-6 top-7 -translate-x-1/2 flex items-center justify-center will-change-transform"
-            >
-              <span className="relative flex h-5 w-5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#2a9d8f] dark:bg-[#1DCD9F] opacity-60"></span>
-                <span className="relative inline-flex rounded-full h-5 w-5 bg-white dark:bg-slate-950 border-2 border-[#2a9d8f] dark:border-[#1DCD9F] shadow-[0_0_12px_rgba(42,157,143,0.6)]"></span>
-              </span>
-            </div>
-
-            {/* Experience Card Body */}
-            <AnimatedSection delay={150}>
-              <div className="rounded-2xl bg-white/90 dark:bg-slate-900/75 border border-slate-200/90 dark:border-slate-800/90 hover:border-[#2a9d8f]/60 dark:hover:border-[#1DCD9F]/60 p-6 sm:p-8 backdrop-blur-xl shadow-md shadow-slate-200/50 dark:shadow-black/30 hover:-translate-y-1.5 transition-all duration-300 group">
-              
-              {/* Header inside Card */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 pb-6 border-b border-slate-200 dark:border-slate-800">
-                <div>
-                  <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-teal-50 dark:bg-[#1DCD9F]/10 border border-teal-200 dark:border-[#1DCD9F]/30 text-[#2a9d8f] dark:text-[#1DCD9F] text-xs font-mono font-semibold mb-2">
-                    <Code2 className="w-3.5 h-3.5 text-[#2a9d8f] dark:text-[#1DCD9F]" />
-                    {item.badge}
-                  </div>
-                  <h3 className="text-2xl font-bold text-slate-900 dark:text-white tracking-tight group-hover:text-[#2a9d8f] dark:group-hover:text-[#1DCD9F] transition-colors">
-                    {item.role}
-                  </h3>
-                </div>
-
-                <div className="flex items-center gap-2 text-xs sm:text-sm font-mono text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-950/70 px-3.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 w-fit">
-                  <Calendar className="w-4 h-4 text-[#2a9d8f] dark:text-[#1DCD9F]" />
-                  <span className="font-semibold text-slate-900 dark:text-white">{item.period}</span>
-                  <span className="text-slate-500 dark:text-slate-400">Hands-on</span>
-                </div>
-              </div>
-
-              {/* Core Focus Narrative */}
-              <p className="text-slate-700 dark:text-slate-300 text-base leading-relaxed mb-6 font-normal">
-                {item.description}
-              </p>
-
-              {/* Specific Bullet Points */}
-              <div className="space-y-3 mb-8">
-                <h4 className="text-xs uppercase tracking-wider font-mono text-[#2a9d8f] dark:text-[#1DCD9F] flex items-center gap-2 font-semibold">
-                  <Layers className="w-3.5 h-3.5 text-[#2a9d8f] dark:text-[#1DCD9F]" />
-                  What I Build & Deliver:
-                </h4>
-                <div className="grid grid-cols-1 gap-3">
-                  {item.highlights.map((highlight, idx) => (
-                    <div key={idx} className="flex items-start gap-3 text-sm text-slate-700 dark:text-slate-300">
-                      <CheckCircle2 className="w-4 h-4 text-[#2a9d8f] dark:text-[#1DCD9F] mt-0.5 shrink-0" />
-                      <span className="leading-relaxed">{highlight}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Tech Stack Chips */}
-              <div className="pt-6 border-t border-slate-200 dark:border-slate-800">
-                <div className="text-xs uppercase tracking-wider font-mono text-slate-500 dark:text-slate-400 mb-3 font-medium">
-                  Tools Used:
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  {item.technologies.map((tech) => (
-                    <span
-                      key={tech}
-                      className="px-3 py-1 text-xs font-mono rounded-lg bg-slate-50 dark:bg-slate-950/70 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-[#2a9d8f] dark:hover:border-[#1DCD9F] hover:text-[#2a9d8f] dark:hover:text-[#1DCD9F] transition-colors"
-                    >
-                      {tech}
+          <div className="space-y-6">
+            {timelineData.map((item, idx) => (
+              <AnimatedSection key={item.title} delay={idx * 70}>
+                <div className="relative pl-12 sm:pl-16">
+                  {/* Timeline Node */}
+                  <div className="absolute left-4 sm:left-6 top-6 -translate-x-1/2 flex items-center justify-center">
+                    <span className="relative flex h-4 w-4">
+                      <span className="relative inline-flex rounded-full h-4 w-4 bg-white dark:bg-[#080C0A] border-2 border-[#16A34A] dark:border-[#00E676] shadow-[0_0_10px_rgba(0,230,118,0.4)]" />
                     </span>
-                  ))}
+                  </div>
+
+                  {/* Timeline Card */}
+                  <div className="rounded-2xl bg-white/95 dark:bg-[#111814] border border-slate-200 dark:border-[#24332A] hover:border-[#16A34A]/60 dark:hover:border-[#00E676]/50 p-5 sm:p-6 transition-all duration-300 shadow-sm dark:shadow-black/30 group">
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-[#0D120F] border border-emerald-200 dark:border-[#24332A] text-[#16A34A] dark:text-[#00E676] text-[11px] font-mono font-semibold">
+                        <Award className="w-3.5 h-3.5" />
+                        {item.type}
+                      </span>
+                      <span className="inline-flex items-center gap-1.5 text-xs font-mono text-slate-500 dark:text-[#9CA3AF]">
+                        <GraduationCap className="w-3.5 h-3.5 text-[#16A34A] dark:text-[#00E676]" />
+                        {item.organization}
+                      </span>
+                    </div>
+
+                    <h3 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white mb-2 group-hover:text-[#16A34A] dark:group-hover:text-[#00E676] transition-colors">
+                      {item.title}
+                    </h3>
+
+                    <p className="text-sm text-slate-600 dark:text-[#9CA3AF] leading-relaxed">
+                      {item.description}
+                    </p>
+                  </div>
                 </div>
-              </div>
-              </div>
-            </AnimatedSection>
+              </AnimatedSection>
+            ))}
           </div>
         </div>
 

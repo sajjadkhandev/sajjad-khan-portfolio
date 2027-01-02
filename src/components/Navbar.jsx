@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
-import { Menu, X, Sun, Moon } from 'lucide-react';
+import { Menu, X, Sun, Moon, ArrowUpRight } from 'lucide-react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { GithubIcon, LinkedinIcon } from './Icons';
@@ -29,13 +29,13 @@ export default function Navbar() {
     try {
       localStorage.setItem('portfolio-theme', theme);
     } catch {
-      // Ignore storage errors in restricted environments
+      // Ignore storage errors
     }
   };
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
+      setScrolled(window.scrollY > 24);
 
       const sections = navLinks.map((link) => link.href.substring(1));
       const scrollPosition = window.scrollY + 180;
@@ -59,8 +59,8 @@ export default function Navbar() {
 
     gsap.fromTo(
       navRef.current,
-      { y: -24, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.7, ease: 'power3.out', clearProps: 'transform' }
+      { y: -20, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.65, ease: 'power3.out', clearProps: 'transform' }
     );
   }, { scope: navRef });
 
@@ -77,37 +77,36 @@ export default function Navbar() {
     <header
       ref={navRef}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? 'bg-white/90 dark:bg-[#080d1a]/88 backdrop-blur-xl border-b border-slate-200/80 dark:border-slate-800/80 shadow-lg shadow-slate-200/25 dark:shadow-black/50 py-3'
-          : 'bg-white/60 dark:bg-[#080d1a]/65 backdrop-blur-md border-b border-transparent dark:border-slate-800/30 py-3.5'
+        scrolled ? 'pt-2.5 px-3 sm:px-6' : 'pt-3.5 px-3 sm:px-6'
       }`}
     >
-      {/* Compositor-only scroll progress bar */}
+      {/* Floating Premium Glassmorphism Navbar Container */}
       <div
-        aria-hidden="true"
-        className="scroll-progress-bar absolute top-0 left-0 right-0 h-[2.5px] bg-gradient-to-r from-[#2a9d8f] via-[#10e870] to-[#1DCD9F] origin-left scale-x-0 pointer-events-none"
-      />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between gap-4">
-          {/* Brand Logo: SK + Sajjad Khan */}
+        className={`max-w-7xl mx-auto rounded-2xl transition-all duration-300 ${
+          scrolled
+            ? 'bg-white/90 dark:bg-[#0D120F]/90 backdrop-blur-xl border border-slate-200/90 dark:border-[#24332A] shadow-lg shadow-slate-200/30 dark:shadow-black/50 px-4 sm:px-5 py-2.5'
+            : 'bg-white/75 dark:bg-[#0D120F]/75 backdrop-blur-md border border-slate-200/60 dark:border-[#24332A]/70 px-4 sm:px-5 py-3'
+        }`}
+      >
+        <div className="flex items-center justify-between gap-3">
+          {/* Custom SK Logo */}
           <a
             href="#home"
             onClick={(e) => handleNavClick(e, '#home')}
-            className="group flex items-center gap-2.5 shrink-0"
+            className="group flex items-center gap-2.5 shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00E676] rounded-xl"
           >
-            <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-slate-900 dark:bg-[#0f172a] border border-slate-700 dark:border-[#10e870]/40 text-white font-mono font-extrabold text-sm shadow-sm group-hover:border-[#10e870] transition-colors">
+            <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-slate-900 dark:bg-[#111814] border border-slate-700 dark:border-[#24332A] group-hover:border-[#00E676] text-white font-mono font-extrabold text-sm transition-colors">
               <span>S</span>
-              <span className="text-[#10e870]">K</span>
+              <span className="text-[#00E676]">K</span>
             </div>
-            <span className="font-bold text-lg tracking-tight text-slate-900 dark:text-white">
+            <span className="font-bold text-base sm:text-lg tracking-tight text-slate-900 dark:text-white">
               {personalInfo.firstName}{' '}
-              <span className="text-[#2a9d8f] dark:text-[#10e870]">{personalInfo.lastName}</span>
+              <span className="text-[#16A34A] dark:text-[#00E676]">{personalInfo.lastName}</span>
             </span>
           </a>
 
-          {/* Desktop Navigation Links with active neon green underline */}
-          <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-6">
+          {/* Desktop Navigation Items */}
+          <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-1">
             {navLinks.map((link) => {
               const isActive = activeSection === link.href.substring(1);
               return (
@@ -115,29 +114,26 @@ export default function Navbar() {
                   key={link.name}
                   href={link.href}
                   onClick={(e) => handleNavClick(e, link.href)}
-                  className={`relative py-1.5 text-sm font-medium transition-colors ${
+                  className={`relative px-3 py-1.5 rounded-xl text-xs xl:text-sm font-medium transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00E676] ${
                     isActive
-                      ? 'text-[#2a9d8f] dark:text-white font-semibold'
-                      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                      ? 'text-[#16A34A] dark:text-[#00E676] bg-emerald-50 dark:bg-[#00E676]/10 font-semibold'
+                      : 'text-slate-600 dark:text-[#9CA3AF] hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/70 dark:hover:bg-[#111814]'
                   }`}
                 >
                   {link.name}
-                  {isActive && (
-                    <span className="absolute left-0 right-0 -bottom-0.5 h-0.5 rounded-full bg-[#2a9d8f] dark:bg-[#10e870]" />
-                  )}
                 </a>
               );
             })}
           </nav>
 
-          {/* Right Actions: GitHub, LinkedIn, Theme Toggle, Contact Pill */}
-          <div className="hidden md:flex items-center gap-2.5">
+          {/* Right Controls: Socials, Theme Toggle, Hire Me */}
+          <div className="hidden md:flex items-center gap-2">
             <a
               href={personalInfo.social.github}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub Profile"
-              className="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:text-[#2a9d8f] dark:hover:text-[#10e870] hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors"
+              className="p-2 rounded-xl text-slate-600 dark:text-[#9CA3AF] hover:text-[#16A34A] dark:hover:text-[#00E676] hover:bg-slate-100 dark:hover:bg-[#111814] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00E676]"
             >
               <GithubIcon className="w-4 h-4" />
             </a>
@@ -147,7 +143,7 @@ export default function Navbar() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn Profile"
-              className="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:text-[#2a9d8f] dark:hover:text-[#10e870] hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors"
+              className="p-2 rounded-xl text-slate-600 dark:text-[#9CA3AF] hover:text-[#16A34A] dark:hover:text-[#00E676] hover:bg-slate-100 dark:hover:bg-[#111814] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00E676]"
             >
               <LinkedinIcon className="w-4 h-4" />
             </a>
@@ -157,17 +153,18 @@ export default function Navbar() {
               onClick={toggleTheme}
               aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
               title={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-              className="p-2 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 text-slate-700 dark:text-amber-300 hover:border-[#2a9d8f] dark:hover:border-[#10e870] transition-colors cursor-pointer"
+              className="p-2 rounded-xl bg-slate-100 dark:bg-[#111814] border border-slate-200 dark:border-[#24332A] text-slate-700 dark:text-amber-300 hover:border-[#16A34A] dark:hover:border-[#00E676] transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00E676]"
             >
-              {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4 text-[#2a9d8f]" />}
+              {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4 text-[#16A34A]" />}
             </button>
 
             <a
               href="#contact"
               onClick={(e) => handleNavClick(e, '#contact')}
-              className="inline-flex items-center gap-1.5 px-4.5 py-2 rounded-full text-xs font-bold text-slate-900 dark:text-slate-950 bg-white dark:bg-[#10e870] border border-[#2a9d8f] dark:border-transparent hover:bg-[#2a9d8f] hover:text-white dark:hover:brightness-110 transition-all duration-200 shadow-xs dark:shadow-[0_0_18px_rgba(16,232,112,0.22)]"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-white dark:text-[#080C0A] bg-[#16A34A] dark:bg-[#00E676] hover:brightness-105 transition-all duration-200 shadow-sm dark:shadow-[0_0_20px_rgba(0,230,118,0.2)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00E676]"
             >
-              <span>Let's Talk</span>
+              <span>Hire Me</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
             </a>
           </div>
 
@@ -177,9 +174,9 @@ export default function Navbar() {
               type="button"
               onClick={toggleTheme}
               aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
-              className="p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-amber-300"
+              className="p-2 rounded-xl bg-slate-100 dark:bg-[#111814] border border-slate-200 dark:border-[#24332A] text-slate-700 dark:text-amber-300"
             >
-              {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4 text-[#2a9d8f]" />}
+              {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4 text-[#16A34A]" />}
             </button>
             <button
               type="button"
@@ -187,22 +184,20 @@ export default function Navbar() {
               aria-label="Toggle Navigation Menu"
               aria-expanded={isOpen}
               aria-controls="mobile-navigation"
-              className="p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-100"
+              className="p-2 rounded-xl bg-slate-100 dark:bg-[#111814] border border-slate-200 dark:border-[#24332A] text-slate-800 dark:text-white"
             >
-              {isOpen ? <X className="w-5 h-5 text-[#2a9d8f] dark:text-[#10e870]" /> : <Menu className="w-5 h-5" />}
+              {isOpen ? <X className="w-5 h-5 text-[#00E676]" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
         </div>
-      </div>
 
-      {/* Mobile Drawer */}
-      {isOpen && (
-        <nav
-          id="mobile-navigation"
-          aria-label="Mobile navigation"
-          className="md:hidden bg-white/95 dark:bg-[#080d1a]/95 border-b border-slate-200 dark:border-slate-800 shadow-xl backdrop-blur-xl animate-fade-in-up"
-        >
-          <div className="px-4 pt-2 pb-5 space-y-1.5">
+        {/* Animated Mobile Menu */}
+        {isOpen && (
+          <nav
+            id="mobile-navigation"
+            aria-label="Mobile navigation"
+            className="lg:hidden mt-3 pt-3 border-t border-slate-200 dark:border-[#24332A] space-y-1 animate-fade-in-up"
+          >
             {navLinks.map((link) => {
               const isActive = activeSection === link.href.substring(1);
               return (
@@ -210,23 +205,23 @@ export default function Navbar() {
                   key={link.name}
                   href={link.href}
                   onClick={(e) => handleNavClick(e, link.href)}
-                  className={`block px-4 py-2.5 rounded-xl text-sm font-medium transition-colors ${
+                  className={`block px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors ${
                     isActive
-                      ? 'text-[#2a9d8f] dark:text-[#10e870] bg-slate-100 dark:bg-slate-900 font-semibold'
-                      : 'text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-900/60'
+                      ? 'text-[#16A34A] dark:text-[#00E676] bg-emerald-50 dark:bg-[#00E676]/10 font-semibold'
+                      : 'text-slate-700 dark:text-[#9CA3AF] hover:bg-slate-100 dark:hover:bg-[#111814]'
                   }`}
                 >
                   {link.name}
                 </a>
               );
             })}
-            <div className="pt-2 flex items-center gap-3 px-2">
+            <div className="pt-2 flex items-center gap-2.5">
               <a
                 href={personalInfo.social.github}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub Profile"
-                className="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300"
+                className="p-2.5 rounded-xl bg-slate-100 dark:bg-[#111814] border border-slate-200 dark:border-[#24332A] text-slate-700 dark:text-white"
               >
                 <GithubIcon className="w-4 h-4" />
               </a>
@@ -235,21 +230,21 @@ export default function Navbar() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn Profile"
-                className="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300"
+                className="p-2.5 rounded-xl bg-slate-100 dark:bg-[#111814] border border-slate-200 dark:border-[#24332A] text-slate-700 dark:text-white"
               >
                 <LinkedinIcon className="w-4 h-4" />
               </a>
               <a
                 href="#contact"
                 onClick={(e) => handleNavClick(e, '#contact')}
-                className="flex-1 text-center px-4 py-2.5 rounded-xl text-xs font-bold text-slate-950 bg-[#10e870]"
+                className="flex-1 text-center px-4 py-2.5 rounded-xl text-xs font-bold text-white dark:text-[#080C0A] bg-[#16A34A] dark:bg-[#00E676]"
               >
-                Let's Talk
+                Hire Me
               </a>
             </div>
-          </div>
-        </nav>
-      )}
+          </nav>
+        )}
+      </div>
     </header>
   );
 }
